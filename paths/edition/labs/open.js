@@ -35,10 +35,6 @@ function choices(root,action){
  function use(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));action(i,bs[i].dataset.option)}
  bs.forEach((b,i)=>b.onclick=()=>use(i));use(0)
 }
-all('.fieldwork .record').forEach(box=>choices(box,(i,str)=>{
- const values=JSON.parse(str)
- all('[data-value]',box).forEach((cell,j)=>cell.textContent=values[j])
-}))
 all('.inkStudy').forEach(box=>{
  const {a,b,pixels,ids}=window.inkModel, canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d')
  const select=box.querySelector('select')
