@@ -70,3 +70,9 @@ main figure img[role=button]{cursor:zoom-in}
 #zoom img{display:block;min-width:100%;max-width:max(850px,100%);height:auto;margin:auto}
 #zoom .pixel{image-rendering:pixelated;width:100%;max-width:550px;min-width:0;background:black}
 html:has(#zoom[open]){overflow:hidden}
+.related{border-top:1px solid var(--line);margin-top:3em;padding-top:1.3em}
+.related p{margin:0 0 .5em}
+.related a{font:15px/1.7 var(--sans);text-decoration:none}
+.papers>a b{font-weight:500}
+footer a:last-child{text-align:right}
+footer a:first-child{flex:none}

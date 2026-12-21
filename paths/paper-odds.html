@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报出九成把握，能认对九成吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 11 至 14 章</small><h1>报出九成把握，能认对九成吗？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报出九成把握，能认对九成吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 11 至 14 章</small><h1>报出九成把握，能认对九成吗？</h1>
 <p>假设手写数字识别器把一个 8 读成了 9，给 9 的概率高达 93%。一次猜错就能断定它过于自信吗？即使每次报出的概率都很准，报 93% 的一百次里，也该有约七次猜错。</p>
 <h2>怎样检验这句“有九成把握”</h2>
 <p>识字机每看一个字，就给 0 到 9 各分一份概率，十份加起来是 100%。概率最大的数字是它的答案，那一份概率叫作<strong>置信度</strong>。我们希望它报九成把握时，平均每十次能认对九次。这种吻合程度叫<strong>校准</strong>。</p>
@@ -42,7 +42,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="paper-errors.html">下一篇 · 误报率与召回率 →</a><a href="course.html#odds">回到课程 · 第 11 章 →</a></footer><script>
+<footer><a href="paper-errors.html">下一篇 · 误报率只有 1%，为什么一半警报都错了？ →</a><a href="course.html#odds">回到课程 · 第 11 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=11&&from<=14){

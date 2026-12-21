@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工智能　/　图文故事 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　图文故事</span></header><main><small>视觉识别</small><h1>机器认得出这两个字吗？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器认得出这两个字吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　探索</span></header><main><small><a href="explore.html">探索目录</a></small><h1>机器认得出这两个字吗？</h1>
 <p>左边这个字，上面有个圈，下面拖着一条尾巴。右边这个字，拦腰有一道很亮的横笔。要是出现在信封上，你会把它们读成同一个数字吗？</p>
-<figure><div class="digits"><img src="../6aa8fb6d2f92e3a4.png" alt="第一张手迹"><img src="../46db13f4f8278a8e.png" alt="第二张手迹"></div><figcaption>两张手迹都只剩下 8 行、8 列。每一格的灰度就是机器能看到的全部信息。</figcaption></figure>
+<figure><div class="digits"><img src="../6aa8fb6d2f92e3a4.png" alt="第一张手迹"><img src="../46db13f4f8278a8e.png" alt="第二张手迹"></div></figure>
 <p>在这份手写数字档案里，两张图都标作 8。第一台机器把左边认成了 9，右边认对了。我们换了一台成绩更好的机器，结果正好相反。</p>
 <table><tr><th>识别结果</th><th>左图</th><th>右图</th></tr><tr><td>第一台</td><td><strong>9</strong></td><td>8</td></tr><tr><td>第二台</td><td>8</td><td><strong>7</strong></td></tr></table>
 <h2>机器看得见一个圈吗？</h2>
@@ -10,5 +10,26 @@
 <h2>分拣员会在意哪几封信？</h2>
 <p>在全部 360 张手迹里，新机器纠正了七处错误，同时又读错了三张原先能读对的字。上面这对 8，分别来自这两组。</p>
 <p>成绩单上只写着「多认对四张」。如果你负责查找寄错的信，那三张刚刚出错的手迹，恐怕更值得摊开来看。</p>
-<p class="credit">手迹取自 <a href="course.html#about">UCI 手写数字集</a>，样本 1468、1666。两次预测均来自同一组对照实验。</p></main>
-<footer><a href="./">返回专题</a><a href="course.html#hidden">隐藏层怎样组合特征 →</a></footer></body></html>
+<aside class="related"><p>怎样把分散的笔画组合成一个圈？</p><a href="course.html#hidden">标准课 · 第 19 章　隐藏层与特征变换 →</a></aside></main><footer><a href="explore.html">探索目录</a><a href="mail.html">下一篇　少看 29 张手迹，要付出什么代价？ →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script></body></html>

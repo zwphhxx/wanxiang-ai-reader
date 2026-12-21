@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多认对四张，值得换模型吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 24 章</small><h1>多认对四张，值得换模型吗？</h1><p>邮局准备换一台读邮编的机器。拿 360 张手写数字试了试，旧机器认对 319 张，新机器认对 323 张。翻到两张写着 8 的图片，才发现新机器也把原本认得的字读错了。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多认对四张，值得换模型吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 24 章</small><h1>多认对四张，值得换模型吗？</h1><p>邮局准备换一台读邮编的机器。拿 360 张手写数字试了试，旧机器认对 319 张，新机器认对 323 张。翻到两张写着 8 的图片，才发现新机器也把原本认得的字读错了。</p>
 <figure class="digitsProof"><div class="digits"><img src="../6aa8fb6d2f92e3a4.png" alt="8，被旧模型看成了 9"><img src="../46db13f4f8278a8e.png" alt="8，被新模型看成了 7"></div><figcaption>两张都是 8。左边，旧模型认成 9，新模型改对了。右边，旧模型原本认对，新模型却改成了 7。取自课程实验，样本 1468 和 1666。</figcaption></figure>
 <p>只抽出这两张来算，两台机器都是一对一错。比较总分看不出它们在哪些图片上交换了胜负。把同一张图片上的两次回答放在一起比，叫作<strong>配对</strong>。如果两台机器一样好，碰巧多赢四次有多常见？这就是 Dietterich 讨论的一类统计检验要回答的问题。</p>
 <h2>让两台机器做同一张试卷</h2>
@@ -50,7 +50,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#retrain">回到课程 · 第 24 章 →</a></footer><script>
+<footer><a href="lab.html">研究课</a><a href="course.html#retrain">回到课程 · 第 24 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=24&&from<=24){

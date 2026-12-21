@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同时看几千张照片，为什么反而要慢慢调？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 23 章</small><h1>同时看几千张照片，为什么反而要慢慢调？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同时看几千张照片，为什么反而要慢慢调？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 23 章</small><h1>同时看几千张照片，为什么反而要慢慢调？</h1>
 <p>假设一台识图程序看了两张猫的照片。第一张它认对了，第二张却认成了狗。我们希望它下次给第二张照片的“猫”多打几分，又怕影响第一张。</p>
 <p>程序里参与打分的数叫<strong>参数</strong>。每看一张照片，程序就算一算，稍微调高某个参数，错误的代价会增加还是减少、变化有多快。这个变化率是梯度在该参数上的分量。两张图各算一次，取平均再调，算是用一批两张图做了一次更新。</p>
 <p>Goyal 团队想让许多台机器分头看图，缩短训练时间。可机器越多，一次交上来的图片也越多。</p><p>每批用 256 张图，读完 8,192 张，参数已经更新了 32 次。把这批图交给许多台机器一起算，合起来只更新一次。程序每次从参数里减去“学习率 × 平均梯度”。学习率越大，同样的梯度就让参数改得越多。把学习率乘 32，一次更新能抵得上原先的 32 次吗？</p>
@@ -36,7 +36,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="paper-retrain.html">下一篇 · 配对比较与统计检验 →</a><a href="course.html#batches">回到课程 · 第 23 章 →</a></footer><script>
+<footer><a href="paper-retrain.html">下一篇 · 多认对四张，值得换模型吗？ →</a><a href="course.html#batches">回到课程 · 第 23 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=23&&from<=23){

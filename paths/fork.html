@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一笔墨迹，怎么会帮了两个数字？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　探索</span></header><main><small><a href="explore.html">探索目录</a></small><h1>同一笔墨迹，怎么会帮了两个数字？</h1><p>手写的 8 和 9，上半截都可能有个圈。假如识字机里有个单元专门响应这个圈，负责给 8 打分的单元用得上它，给 9 打分的单元也用得上。</p><p>给它看一个 8，它却把 9 排在第一。训练时，如果一看到 9 得分太高就把那个圈的信号调弱，8 也许会跟着吃亏。</p><h2>把同一处改动算两遍</h2><p>先假定我们能单独沿每条路算出影响。把圈的信号往上调一点，沿着通向 8 的那一路，扣分少了 3 分。沿着通向 9 的另一路，扣分多了 2 分。两路合起来，少扣 1 分。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../b38aeec903eca544.jpeg"><img loading="lazy" src="../34ad68352e20d762.webp" alt="左边的圆分出两条线。顺着其中一条看完，再看另一条，起点是同一个。"></picture></figure><p>假如只跟着认错的 9 往回找，就会得到完全相反的建议。图里每一条路都有各自的影响，传回同一个圆时，要把它们带着正负号加起来。实际程序算的是极小改动带来的变化率。</p><h2>把纸条往回传</h2><p>一张网络里，同一个信号可能经过很多站才到达最后的分数。所幸，后面的人可以先把自己收到的影响合好，再把合计数交给前面的人。前面只需用这个数算一次，不用沿着每条长路从头重算。</p><p>这就是反向传播里容易忽略的一步。那一笔到底该加强还是减弱，要等所有用过它的地方都算完，才有答案。</p><aside class="related"><p>一条连接同时影响两个判断，怎样合并它们的影响？</p><a href="course.html#backward">标准课 · 第 22 章　反向传播与梯度累加 →</a></aside></main><footer><a href="explore.html">探索目录</a><a href="mars.html">下一篇　谁在给火星车带路？ →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script></body></html>

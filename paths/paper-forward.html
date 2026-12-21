@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多加十六层，为什么连练过的照片也认错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 20 至 22 章</small><h1>多加十六层，为什么连练过的照片也认错了？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多加十六层，为什么连练过的照片也认错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 20 至 22 章</small><h1>多加十六层，为什么连练过的照片也认错了？</h1>
 <p>要在照片里认出自行车，可以先找明暗交界，再找弧线，最后看两个圆轮之间有没有车架。神经网络也能分几步处理照片。每一步接过一组数，算出一组新数交给下一步。这样的一步就是一层。具体用哪些线索，由程序在训练中学出来。</p>
 <p>多加几层，就多了几次组合线索的机会。假设有一台训练好的 18 层网络，我们在中间插入 16 层。如果多出来的层能把收到的数字原样传下去，新网络至少可以保住原来的成绩。可何恺明等人把两个网络从头训练，反倒是浅的那个做得好。</p>
 <h2>多加几层，训练时就已经落后了</h2>
@@ -39,7 +39,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="paper-batches.html">下一篇 · 批量与学习率 →</a><a href="course.html#forward">回到课程 · 第 20 章 →</a></footer><script>
+<footer><a href="paper-batches.html">下一篇 · 同时看几千张照片，为什么反而要慢慢调？ →</a><a href="course.html#forward">回到课程 · 第 20 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=20&&from<=22){

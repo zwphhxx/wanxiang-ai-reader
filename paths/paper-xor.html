@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能认出笔画边缘的规则，机器学得会吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 16 章，延伸至第 18 章</small><h1>能认出笔画边缘的规则，机器学得会吗？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能认出笔画边缘的规则，机器学得会吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 16 章，延伸至第 18 章</small><h1>能认出笔画边缘的规则，机器学得会吗？</h1>
 <p>在一张黑白手迹上选相邻两格。一个黑一个白，说明两格之间有一道笔画边缘。两个都黑或都白，这里就没有明暗交界。把有墨记作 1，没墨记作 0，这条规则叫异或。</p>
 <p>把两格的数加起来，记作 <var>s</var>。只要能在 <var>s</var> 为 1 时亮起来，在 0 和 2 时都熄灭，异或就解开了。</p>
 <h2>两个门槛合成一段范围</h2>
@@ -37,7 +37,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="paper-neuron.html">下一篇 · 特征图与神经元 →</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
+<footer><a href="paper-neuron.html">下一篇 · 棋谱里的三千万个局面，来自几盘棋？ →</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=16&&from<=16){
