@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器认得出这两个字吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第二卷　机器怎样做判断</span><a href="explore.html#entry-story">目录</a></header><main class="explorer"><article><h2><span class="chno">07</span> <span>机器认得出这两个字吗？</span></h2>
 <p>左边这个字，上面有个圈，下面拖着一条尾巴。右边这个字，拦腰有一道很亮的横笔。要是出现在信封上，你会把它们读成同一个数字吗？</p>
 <figure><div class="digits"><img src="../6aa8fb6d2f92e3a4.png" alt="第一张手迹"><img src="../46db13f4f8278a8e.png" alt="第二张手迹"></div></figure>
-<p>在这份手写数字档案里，两张图都标作 8。第一台机器把左边认成了 9，右边认对了。我们换了一台成绩更好的机器，结果正好相反。</p>
-<table><tr><th>识别结果</th><th>左图</th><th>右图</th></tr><tr><td>第一台</td><td><strong>9</strong></td><td>8</td></tr><tr><td>第二台</td><td>8</td><td><strong>7</strong></td></tr></table>
+<details class="bench"><summary>对照档案和两台机器的判读</summary><p>在这份手写数字档案里，两张图都标作 8。第一台机器把左边认成了 9，右边认对了。我们换了一台成绩更好的机器，结果正好相反。</p>
+<table><tr><th>识别结果</th><th>左图</th><th>右图</th></tr><tr><td>第一台</td><td><strong>9</strong></td><td>8</td></tr><tr><td>第二台</td><td>8</td><td><strong>7</strong></td></tr></table></details>
 <h3><span class="secno">7.1</span> 机器看得见一个圈吗？</h3>
 <p>试着给第一台机器定一条评分规则。左上角有一笔，给 8 加一分。左下角有一笔，也加一分。哪怕两笔完全断开，它照样加两分。这台机器给每个位置单独计分，最后把分数加起来。</p>
 <p>第二台多了一道工序。它可以先把好几个位置的亮度放在一起算，等几处笔画同时出现，才把信号传下去。这样就有机会区分一段连续的弧线和几处零散的白点。</p>
