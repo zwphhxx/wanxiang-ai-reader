@@ -1,0 +1,54 @@
+@font-face{font-family:WanSong;src:url(serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:WanHei;src:url(sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html:root,body[class]{--serif:Georgia,WanSong,"Songti SC","Noto Serif SC",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,WanHei,"PingFang SC",sans-serif;--bodySize:19px;--titleSize:40px;--level:28px;--sub:23px;--caption:15px;--meta:16px;--measure:694px}
+html body[class] main article,html body[class] main article p,html body .journal p{font:400 var(--bodySize)/1.85 var(--serif);letter-spacing:normal;text-align:left}
+html body[class] main article p{margin:0 0 1.05em}
+html body[class] main article{width:100%;max-width:var(--measure);margin-inline:auto;box-sizing:border-box}
+html body.vol-course main article{width:calc(100% - 40px);padding-inline:0}
+html body[class] main h1,html body.vol-course main article>h2,html body[class] .cover h1{font:600 var(--titleSize)/1.38 var(--serif);letter-spacing:.005em;text-wrap:balance}
+html body[class] main article h2,html body.vol-course main article h3,html body[class] main.journal h2{font:600 var(--level)/1.5 var(--serif);margin:1.65em 0 .65em;letter-spacing:normal}
+html body[class] main article h3,html body[class] main article h4,html body[class] .route b,html body[class] .journal a b{font:600 var(--sub)/1.5 var(--serif);letter-spacing:normal}
+html body[class] main article :is(figcaption,figure figcaption.reading,p.by,p.credit,p.studyRef,.observation),html body[class] .journal .topicrow em,html body[class] .journal p.volumeBrief{font:400 var(--caption)/1.7 var(--sans);text-align:left;color:var(--dim,#65635e);letter-spacing:normal;background:none;opacity:1;margin:.6em 0 0;padding:0}
+html body[class] main figure:is(.plate,.evidence,.original,.lessonPlot,.evidenceTable,.photo){background:none;border:0;padding:0;margin:1.65em auto}
+html body[class] main article :is(table,button,input,label,output),html body[class] header,html body[class] footer,html body[class] .journal a,html body[class] .route{font:400 var(--meta)/1.7 var(--sans);font-variant-numeric:tabular-nums}
+html body[class] main article table{width:100%;margin:1.2em auto;border-collapse:collapse}
+html body[class] main article :is(td,th){font:inherit;text-align:right;padding:.65em .45em;vertical-align:middle}
+html body[class] main article th{font-weight:600}
+html body[class] main article tr>:first-child{text-align:left}
+body main .original{max-width:620px}
+main .original>img{width:100%;height:auto;display:block;max-height:none;object-fit:contain}
+body main .original.portraits{display:grid;grid-template-columns:40fr 60fr;gap:0 6px;max-width:100%}
+html body main .portraits img{min-width:0;width:100%;height:100%;object-fit:cover}
+main .portraits figcaption{grid-column:1/-1}
+html body main figure.original img[data-loop]{max-width:530px;margin:auto}
+html body main .lessonPlot svg,html body main .experiment svg{background:#f7f7f0;font-family:var(--sans);border-radius:0}
+html body main :is(.lessonPlot,.experiment) svg text{font-family:var(--sans)}
+html body main :is(.lessonPlot,.experiment,.original) button:not([data-observe]){font:inherit;border:none;background:none;float:right;margin:0 0 0 .8em;color:inherit}
+html body main .proof{font-size:1em;overflow-x:auto;padding:.25em 0;margin:1em auto}
+html body main .proof .katex{font-size:1.14em}
+html body main .proof .katex-display{width:max-content;min-width:100%;margin:.4em auto}
+html body .katex .cjk_fallback{font-family:var(--serif)}
+.words{margin:1.6em 0 2em;padding:1em 0;border-block:1px solid var(--line)}
+.words label{display:block;margin-bottom:.55em}
+.words textarea{display:block;width:100%;resize:vertical;box-sizing:border-box;border:1px solid var(--line);padding:.5em .75em;background:transparent;color:inherit;font:inherit;border-radius:3px}
+.words textarea:focus{outline:2px solid #388879;outline-offset:1px}
+#split{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.1;font:500 1.25em/2.1 var(--serif);margin:.7em 0 .35em}
+#split span{background:#68998a34;padding:.1em 0}
+#split span:nth-child(even){background:#e6a15347}
+#split span[data-size]{text-decoration:underline;text-underline-offset:.2em}
+html body .words output{font-size:var(--caption);color:var(--dim)}
+@media(max-width:650px){html:root,body[class]{--bodySize:17px;--titleSize:30px;--level:24px;--sub:20px;--caption:14px;--meta:15px}
+html body[class] main article :is(td,th){padding:.5em .25em}
+html body main .proof .katex{font-size:1em}
+html body main .original.wideplate{overflow-x:auto}
+html body main .original.wideplate img{min-width:560px}
+html body main .original.wideplate figcaption{position:sticky;left:0}}
+@media(prefers-color-scheme:dark){body:not(.vol-course){--dim:#c5c4bb}html body main .lessonPlot svg,html body main .experiment svg{background:#e8e9df}}
+
+html body main .portraits img{height:auto;aspect-ratio:auto;max-width:100%;image-rendering:auto}
+html body.vol-course #odds table{width:100%;table-layout:fixed;overflow-wrap:anywhere}
+html body.vol-course #odds .work{max-width:100%;overflow-x:auto}
+html body main .proof{container-type:inline-size}
+html body.vol-theory-attend main .proof .katex{font-size:min(1.14em,4.65cqw)}
+html body main article .katex-display{margin-block:.35em}
+@media(max-width:400px){html body main .proof .katex{font-size:min(1em,5.4cqw)}}
