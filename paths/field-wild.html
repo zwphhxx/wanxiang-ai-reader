@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>草原上的三百万张照片 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>羚羊走出镜头以后 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
 .bench summary{cursor:pointer;color:var(--red)}
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
@@ -13,10 +13,34 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第二卷　机器怎样做判断</span><a href="explore.html#entry-field-wild">目录</a></header><main class="explorer"><article><h2><span class="chno">05</span> <span>草原上的三百万张照片</span></h2><p>相机响了三下。头一张拍到一只羚羊，后两张只剩草。志愿者看过这一组，记下“有羚羊”。如果把这一行答案抄在每张照片背面，机器就要对着两张空草地学认羚羊。</p><section id="scene-9"><h3><span class="secno">5.1</span> 三张照片，一份答案</h3><p>这是研究人员在塞伦盖蒂碰到的实际问题。225 台野外相机积累了约 120 万组、320 万张照片。志愿者按组登记，程序却一张张学。照片上有没有动物、它属于哪一种、画面里有几只，各自需要一份合适的答案。</p><div class="bench"><label>翻看同一次连拍的三张照片<input type="range" min="1" max="3" value="1" step="1"></label><div class="strip"><img src="media/trap1.jpg" alt="连拍照片，第一张有动物，后两张是草地"></div><output aria-live="polite"></output></div>
+</style><style>body:has(.journal){width:min(91%,980px)}
+.journal{max-width:none;margin:2em auto}
+.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
+.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
+.journal img{width:34%;height:auto}
+#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
+#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
+#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
+.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article>p:first-of-type{font-size:1.09em}
+.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
+.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
+.orbit[open] summary{margin-bottom:1em}
+@media(max-width:670px){
+.journal a{font-size:15px;gap:1em}
+.journal a:has(img){align-items:flex-start;flex-direction:column}
+#entry-mars img,#entry-field-kepler img{width:100%}
+#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
+}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>照片里的线索</span><a href="explore.html#entry-field-wild">目录</a></header><main class="explorer"><article><h1>羚羊走出镜头以后</h1><p>第一张照片的右边，羚羊只剩下半个身子。第二张和第三张里，草地一直延伸到画面边缘。志愿者翻过这三张照片，在记录表上勾了「有羚羊」。</p><section id="scene-9"><p>这三张照片来自坦桑尼亚的塞伦盖蒂。草原上架着 225 台相机，一共留下约 120 万组、320 万张照片。志愿者翻看照片时，一次给一整组填一张记录表。</p><div class="bench"><label>翻看同一次连拍的三张照片<input type="range" min="1" max="3" value="1" step="1"></label><div class="strip"><img src="media/trap1.jpg" alt="连拍照片，第一张有动物，后两张是草地"></div><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);el('img').style.transform='translateX('+((1-x)*100/3)+'%)';out.textContent=['','第一张，画面右边还有半个身子。','第二张，动物已经走出镜头。','第三张，只剩草地。'][x]}
-box.oninput=draw;draw()})()</script></section><section id="scene-10"><h3><span class="secno">5.2</span> 最容易拿高分的办法</h3><p>大约四分之三的拍摄事件被标作空。于是，一台永远回答“空”的机器，按事件判分也能答对约四分之三。它会漏掉每一只动物。研究人员先把有动物和空画面分开，再辨认物种。第一关漏掉的动物，第二关就再也见不到了。</p></section><section id="scene-11"><h3><span class="secno">5.3</span> 哪几张该留给人看</h3><p>夜里拍下的一截腿，和正午拍下的一整群斑马，很难要求机器看得一样准。可以把机器自认为最可靠的照片先挑出来，请熟悉当地动物的人抽查。如果一批自称有九成把握的判断，十次里只有六次正确，把门槛写成九成也没多大用。</p></section><section id="scene-12"><h3><span class="secno">5.4</span> 一张照片能有几种答案</h3><p>同一只动物可以站着，也可以同时吃草。物种只有一个，动作却可能有好几个。放大下面的研究样图，看照片下方三列。物种、数量、行为各有自己的候选答案。若强迫“站着”和“吃草”只能选一个，好端端的一条观察就丢了。</p><figure class="photo"><img loading="lazy" src="media/trap0.jpg" alt="相机照片下分列物种、数量、行为三组候选结果"></figure></section><section id="scene-13"><h3><span class="secno">5.5</span> 同样认错，也有差别</h3><p>假设两台机器把一只角马都认成了水牛。揭晓答案时，一台还给角马留了四成机会，另一台只留了千分之一。若只统计错了几张，两台各记一错。训练时把后一种错误罚得更重，就能让模型也为自己有多肯定负责。</p></section><section id="scene-14"><h3><span class="secno">5.6</span> 条纹该给谁加分</h3><p>想象一台只看条纹的简易相机。发现平行的黑白线，它就给斑马加分。可草茎的影子也会投出一道道暗纹。把认错的草地也拿来练，程序才有机会降低这条线索的分量。真的识别网络还会把同一处纹理同时拿去给许多物种打分。</p></section><section id="scene-15"><h3><span class="secno">5.7</span> 99.3% 说的是工作量</h3><p>论文里有两个容易看串的数字。研究团队估算，按把握大小把疑难照片留给人，物种识别这一步可以自动处理约 99.3% 的数据，同时让自动判断达到志愿者团队约 96.6% 的准确率。前一个百分数回答人还要看多少，后一个回答机器看得怎样。</p></section><section id="scene-16"><h3><span class="secno">5.8</span> 另一片草原</h3><p>一台相机总对着同一棵树。假如树下经常站着角马，机器会不会把树也当成认角马的线索？可以把若干机位的全部照片留出来，训练时一张都不给看。这样再考，比把连拍的三张拆到两边，更接近搬到新地方的那一天。这是一项可以追加的试验。</p></section><aside class="related"><p>给连拍的照片认物种和数动物，是两种不同的任务。</p><a href="course.html#classes">标准课 · 第 9 章　分类与回归 →</a></aside></article></main><footer><a href="explore.html">探索目录</a><a href="fruit.html">下一篇　一条线能分出熟桃子吗？ →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+box.oninput=draw;draw()})()</script></section><section id="scene-10"><h2 class="subhead">空镜头占了四分之三</h2><p>如果把「有羚羊」复制到三张照片上，后两张草地就成了辨认羚羊的样本。把每一帧都登记清楚，志愿者又得多看几百万张照片。研究团队先把问题缩小到一件事，筛掉那些从头到尾都没有动物的连拍。</p></section><section id="scene-11"><p>约四分之三的拍摄记录是空景。哪怕把所有记录都填成「空」，也会有四分之三填对，代价是漏掉每一只动物。要检验这道筛选工序，得从被剔除的照片里抽一批出来，查查还有没有藏在草丛里的腿或尾巴。</p></section><section id="scene-12"><h2 class="subhead">斑马在吃草，也在站着</h2><p>志愿者在同一张表里还要填物种、数量和动作。物种一栏可以填「斑马」，动作一栏却常常要勾好几项。一匹斑马低头吃草，四条腿还站着。只准勾一项，观察记录就少了一半。</p><figure class="photo"><img loading="lazy" src="media/trap0.jpg" alt="相机照片下分列物种、数量、行为三组候选结果"></figure></section><section id="scene-13"><p>照片下面的几组横条，对应这些不同的栏目。看物种一栏，横条最长的是程序排在第一位的答案。再看第二名。如果两条差不多长，换个角度拍一张，也许名次就会反过来。</p></section><section id="scene-14"><p>草原上最容易辨认的斑马，也会碰到麻烦。阳光穿过草茎，在地面投下一排暗纹。假如程序把这样的空地认成了斑马，这张看似没用的空照片，恰好能帮研究者查明它把什么当成了条纹。</p></section><section id="scene-15"><h2 class="subhead">哪些照片还要人看</h2><p>把难认的照片留给人，能省下多少工作？研究团队估算，在这批资料上，物种识别约有 99.3% 的数据可以自动处理，同时保持与志愿者团队相近的准确率，约 96.6%。换成数清一群动物有几只，需要人看的照片就多了。</p></section><section id="scene-16"><p>假如一台相机对准水塘旁的树，角马常来树下喝水，照片里的树也就成了猜中角马的好线索。想知道程序到了别处还认不认得角马，可以留出几个从未参加训练的机位。那棵熟悉的树，这回帮不上忙了。</p></section></article></main><footer><a href="explore.html#entry-field-wild">全部故事</a><a href="edge.html">锐化一张模糊的照片 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

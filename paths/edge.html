@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一张糊掉的照片，锐化能救回多少？ · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>锐化一张模糊的照片 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
 .bench summary{cursor:pointer;color:var(--red)}
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
@@ -13,10 +13,34 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第三卷　神经网络怎样工作</span><a href="explore.html#entry-edge">目录</a></header><main class="explorer"><article><h2><span class="chno">10</span> <span>一张糊掉的照片，锐化能救回多少？</span></h2><p>照片里的字有点糊。点一次「锐化」，字边清楚了，纸上的灰尘也跟着显眼起来。把字边和灰尘各放大几倍，就能看出它们有什么共同之处。</p><p>在黑白照片里，一个灰色小格可以用 100 表示，比它亮一点的格子写 110。现在挑一格，连同上、下、左、右的邻居一起看。</p><h3><span class="secno">10.1</span> 一片灰色和一道边</h3><p>让中间的数乘 5，再把四个邻居的数减掉。假如五格都是 100，算完还是 100。整片颜色均匀的纸面，就这样原封不动地留下来。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../54c58536af640912.jpeg"><img loading="lazy" src="../3c94bc5479cd7fb6.webp" alt="红框每移一格，右边就多出一个结果。留意正中间的 5 和四周的 −1。"></picture></figure><p>到了字的边缘，中间这格是 100，三个邻居也是 100，另一个只有 80。算完得到 120。换到暗的一侧，中间和三个邻居是 80，另一个是 100，算完只剩 60。原来相差 20 的两格，现在相差 60，边缘自然显得清楚了。</p><div class="bench"><label>锐化强度<input type="range" min="0" max="3" value="1" step="0.5"></label><div class="shade"><i></i><i></i></div><output aria-live="polite"></output></div>
+</style><style>body:has(.journal){width:min(91%,980px)}
+.journal{max-width:none;margin:2em auto}
+.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
+.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
+.journal img{width:34%;height:auto}
+#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
+#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
+#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
+.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article>p:first-of-type{font-size:1.09em}
+.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
+.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
+.orbit[open] summary{margin-bottom:1em}
+@media(max-width:670px){
+.journal a{font-size:15px;gap:1em}
+.journal a:has(img){align-items:flex-start;flex-direction:column}
+#entry-mars img,#entry-field-kepler img{width:100%}
+#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
+}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>照片里的线索</span><a href="explore.html#entry-edge">目录</a></header><main class="explorer"><article><h1>锐化一张模糊的照片</h1><p>照片里的字有点糊。点一次「锐化」，字边清楚了，纸上的灰尘也跟着显眼起来。把字边和灰尘各放大几倍，就能看出它们有什么共同之处。</p><p>在黑白照片里，一个灰色小格可以用 100 表示，比它亮一点的格子写 110。现在挑一格，连同上、下、左、右的邻居一起看。</p><h2 class="subhead">一片灰色和一道边</h2><p>让中间的数乘 5，再把四个邻居的数减掉。假如五格都是 100，算完还是 100。整片颜色均匀的纸面，就这样原封不动地留下来。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../54c58536af640912.jpeg"><img loading="lazy" src="../3c94bc5479cd7fb6.webp" alt="红框每移一格，右边就多出一个结果。留意正中间的 5 和四周的 −1。"></picture></figure><p>到了字的边缘，中间这格是 100，三个邻居也是 100，另一个只有 80。算完得到 120。换到暗的一侧，中间和三个邻居是 80，另一个是 100，算完只剩 60。原来相差 20 的两格，现在相差 60，边缘自然显得清楚了。</p><div class="bench"><label>锐化强度<input type="range" min="0" max="3" value="1" step="0.5"></label><div class="shade"><i></i><i></i></div><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);let a=80-20*x,b=100+20*x;el('i').style.background='rgb('+[a,a,a]+')';el('i+i').style.background='rgb('+[b,b,b]+')';out.textContent='左边 '+a+'，右边 '+b+'，相差 '+(b-a)+'。'}
-box.oninput=draw;draw()})()</script><h3><span class="secno">10.2</span> 放大一粒灰尘</h3><p>麻烦的是，只要周围有明暗差，这个算法就会起作用。纸面一粒灰尘也会被强调。要是两笔之间的空隙在拍摄时就糊成了一片相同的灰，刚才那道算式只会把同样的灰还给我们。</p><p>识图网络也会把这样的小窗口移遍整张照片。这里的 5 和 −1 是人写好的，训练网络时，窗口里的数可以由它在认错后慢慢调整。</p><aside class="related"><p>同一组数字在照片上移动，逐处寻找某一种形状。</p><a href="course.html#hidden">标准课 · 第 19 章　隐藏层与特征变换 →</a></aside></article></main><footer><a href="explore.html">探索目录</a><a href="fork.html">下一篇　同一笔墨迹，怎么会帮了两个数字？ →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+box.oninput=draw;draw()})()</script><h2 class="subhead">放大一粒灰尘</h2><p>麻烦的是，只要周围有明暗差，这个算法就会起作用。纸面一粒灰尘也会被强调。要是两笔之间的空隙在拍摄时就糊成了一片相同的灰，刚才那道算式只会把同样的灰还给我们。</p><p>识图网络也会把这样的小窗口移遍整张照片。这里的 5 和 −1 是人写好的，训练网络时，窗口里的数可以由它在认错后慢慢调整。</p></article></main><footer><a href="explore.html#entry-edge">全部故事</a><a href="story.html">信封上的两个字 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
