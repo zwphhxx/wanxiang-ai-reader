@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给每一枚硬币描边 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>计算机怎样看图</span><a href="explore.html#entry-segmentation">目录</a></header><main class="explorer"><article><h1>给每一枚硬币描边</h1><p>桌上摊着几排硬币。要把数目报准，一种办法是先给每枚硬币描一圈，再数圈。照片里哪几处会让这件事变难？</p><figure class="evidence"><img loading="lazy" src="media/atlas/coins.webp" alt="从左上往右下看，背景的明暗也在变。有些硬币的暗部和别处的桌面几乎一样亮。"><figcaption class="observation">从左上往右下看，背景的明暗也在变。有些硬币的暗部和别处的桌面几乎一样亮。</figcaption></figure><h2 class="subhead">一条亮度线不够</h2><p>假如比某个灰度亮的地方一律算硬币，调高门槛，暗处的硬币会缺一块。调低门槛，桌面又会连成一片。把每个像素判成“硬币”或“背景”，属于图像分割。</p><p>可以换个办法。先估计每枚硬币附近桌面的亮度，再比较它与周围的差异。还可以从比较肯定的内部和外部开始，沿着亮度变化大的地方找轮廓。机器学习也能用人画好的轮廓练习。</p><h2 class="subhead">两枚靠在一起怎么办</h2><p>两个圆碰到一起，即使硬币和桌面分得完全正确，仍可能只数到一块连在一起的区域。要把数量报准，还得给每一枚单独编号。前一个任务关心这里是什么，后一个任务还要知道它属于哪一个。</p></article></main><p class="artsource"><a href="sources.html">图像出处与许可</a></p><footer><a href="explore.html#entry-segmentation">探索目录</a><a href="earth.html">图像配准 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script><script src="atlas.js"></script></body></html>

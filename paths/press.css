@@ -115,6 +115,22 @@ main.explorer, main.catalog{max-width:720px;margin:46px auto 54px}
 }
 .catalog a[id]{scroll-margin-top:90px}
 .catalog a:target{color:var(--red);font-weight:600}
+body:has(.seminar){width:min(100% - 40px,720px)}
+.seminar .by{font:15px/1.65 var(--sans);color:var(--dim)}
+main.seminar article h1{font-size:clamp(28px,5vw,41px);margin-bottom:12px}
+main.seminar h2{font-size:clamp(22px,3.4vw,26px)}
+main.seminar .theorem{font:clamp(17px,2.25vw,22px)/1.65 Georgia,var(--serif);text-align:center;margin:1em 0 1.4em;text-wrap:balance;color:var(--red)}
+.seminar .credit{font:14px/1.8 var(--sans);color:var(--dim);overflow-wrap:anywhere}
+.seminar .source{border-top:1px solid var(--line);padding-top:1.4em}
+.seminar .replicate{margin:1.4em 0;font:16px/1.75 var(--sans)}
+.replicate label{display:block}
+.replicate input,.replicate button{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;font:16px var(--sans);margin:8px 0}
+.replicate input{display:block;width:100%}
+.replicate button{margin:0 12px 5px 0;border-color:var(--red);color:var(--red);cursor:pointer}
+.seminar article table{table-layout:fixed;overflow-wrap:anywhere}
+.seminar .photo img{max-height:440px;object-fit:contain}
+.seminar .plate img{max-width:100%;height:auto}
+.seminar .plate{max-width:100%}
 /* One type scale for chapter, section and prose across the three editions. */
 main article h2, main article h3{
  display:flex;align-items:baseline;gap:.48em;letter-spacing:.005em;text-wrap:pretty;
@@ -128,3 +144,28 @@ main article p{margin:0 0 .93em}
  main article h2{font-size:clamp(27px,8vw,30px);margin-bottom:14px}
  main article h3{font-size:22px}
 }
+main article figure.evidence,main figure.evidence{max-width:620px;margin:1.65em auto;background:transparent;overflow:visible}
+main figure.evidence img{width:100%;max-height:420px;object-fit:contain;display:block;margin:auto;height:auto;background:white}
+main figure.evidence figcaption,.artsource{font:14px/1.75 var(--sans);color:var(--soft,var(--dim));padding:0;margin:.7em 0 0;background:none}
+.artsource{margin:20px auto;width:min(100%,720px)}
+.artsource a{text-decoration:underline;text-underline-offset:4px}
+main .experiment{margin:1.8em 0;border-block:1px solid var(--line,var(--rule));padding:1.1em 0;font:16px/1.75 var(--sans);font-variant-numeric:tabular-nums}
+.experiment button{color:var(--red,var(--rubric));background:none;padding:9px 15px;border:1px solid currentColor;font:inherit;cursor:pointer;margin:6px 8px 6px 0}
+.experiment button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.experiment output{display:block;margin-top:.65em}
+.experiment .bar{height:12px;background:var(--line,var(--rule));margin:.75em 0}
+.experiment .bar i{display:block;height:100%;background:#26857d;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.experiment .bar i{transition:none}}
+main .worked{margin:2em 0 0}
+main .worked h4{font:700 1.16em/1.55 var(--serif);margin:.8em 0 .55em}
+main .roadmap{padding-left:1em;border-left:2px solid var(--rubric)}
+dialog.spotlight{width:min(96vw,1250px);margin:auto;padding:0;border:0;background:var(--paper);color:var(--ink)}
+.spotlight::backdrop{background:#000a}
+.spotlight form{text-align:right}
+.spotlight button{font:16px var(--sans);padding:12px;background:none;color:inherit;border:none}
+.spotlight div{max-height:78dvh;overflow:auto;background:white}
+.spotlight img{min-width:100%;max-width:max(840px,100%);height:auto}
+.evidence img{cursor:zoom-in}
+
+.motionChoice{float:right;margin:0 0 .4em 1em;padding:0 4px;background:none;color:inherit;font:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.motionChoice{display:none}}

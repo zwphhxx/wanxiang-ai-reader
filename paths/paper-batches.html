@@ -1,7 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同时看几千张照片，为什么反而要慢慢调？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 23 章</small><h1>同时看几千张照片，为什么反而要慢慢调？</h1>
-<p>假设一台识图程序看了两张猫的照片。第一张它认对了，第二张却认成了狗。我们希望它下次给第二张照片的“猫”多打几分，又怕影响第一张。</p>
-<p>程序里参与打分的数叫<strong>参数</strong>。每看一张照片，程序就算一算，稍微调高某个参数，错误的代价会增加还是减少、变化有多快。这个变化率是梯度在该参数上的分量。两张图各算一次，取平均再调，算是用一批两张图做了一次更新。</p>
-<p>Goyal 团队想让许多台机器分头看图，缩短训练时间。可机器越多，一次交上来的图片也越多。</p><p>每批用 256 张图，读完 8,192 张，参数已经更新了 32 次。把这批图交给许多台机器一起算，合起来只更新一次。程序每次从参数里减去“学习率 × 平均梯度”。学习率越大，同样的梯度就让参数改得越多。把学习率乘 32，一次更新能抵得上原先的 32 次吗？</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大批量训练与学习率预热 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>深度网络与实验设计</span><a href="lab.html#topic-batches">目录</a></header><main class="explorer seminar"><article><h1>大批量训练与学习率预热</h1><p class="by">Goyal 等 · 2017</p><p>把一台机器连续完成的 32 次更新合到一起，能否只花一次更新的时间，走完原来的距离？</p><p>Goyal 团队想让许多台机器分头看图，缩短训练时间。可机器越多，一次交上来的图片也越多。</p><p>每批用 256 张图，读完 8,192 张，参数已经更新了 32 次。把这批图交给许多台机器一起算，合起来只更新一次。程序每次从参数里减去“学习率 × 平均梯度”。学习率越大，同样的梯度就让参数改得越多。把学习率乘 32，一次更新能抵得上原先的 32 次吗？</p>
 <h2>先把三十二步缩成两步</h2>
 <p>假如前后两小批算出的梯度都是 3，学习率是 0.1，分别更新会一共减去 0.6。合起来取平均梯度 3，学习率改成 0.2，也减去 0.6。</p>
 <p>但第一小步已经改了参数。假如第二批在旧位置算出 3，在新位置只算出 1，两小步总共只减 0.4。合并计算仍减 0.6。训练刚开始，模型变化快，这个近似最容易失效。</p>
@@ -13,7 +10,7 @@
 <table><tr><th>每批</th><th>开始时的办法</th><th>验证错误率</th></tr><tr><td>256</td><td>基准学习率 0.1</td><td>23.60%</td></tr><tr><td>8,192</td><td>直接用 3.2</td><td>24.84%</td></tr><tr><td>8,192</td><td>保持小步再跳升</td><td>25.88%</td></tr><tr><td>8,192</td><td>逐步升到 3.2</td><td>23.74%</td></tr></table>
 <p class="credit">论文表 1，ImageNet 上的 ResNet-50。列出 5 次试验的均值，第一名猜错的比例越低越好。</p>
 <p>先小步走再突然跳升，效果甚至比直接用 3.2 更差。把学习率在前五轮逐渐升上去，结果才接近基准。这段渐增过程叫预热。最后一行与第一行相差 0.14 个百分点，不能据此保证换一种网络、再把批量翻倍也有同样效果。</p>
-<p class="credit source">Goyal 等 · 2017<br><cite>Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour</cite><br>arXiv 1706.02677　·　第 2 节、表 1</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>线性缩放省略了什么</h2><p>把每小批的平均梯度写成 gᵢ。顺序更新在每一步使用新的参数，大批量只在起点求一次各小批梯度。换成 k 倍学习率后，平均中的 k 被约掉。</p><div class="theorem">顺序改变量 − 合并改变量 = −η Σ [gᵢ(wᵢ) − gᵢ(w₀)]</div><p>只有在沿途各批的梯度变化都很小时，右边才接近零。最初几轮参数正在快速变化，先让学习率慢慢升上去，可以减小一次跨得太远的风险。</p><h2>结论的适用范围</h2><p>批量大小与学习率同时改变时，单看最后一次的准确率无法判断训练早期是否稳定。还应比较初期损失曲线和不同随机起点下的波动。</p><p>保持预热后的学习率相同，比较直接起步、突然跳升和逐渐增加。先看前几轮，再核对终点。相近的终点可能隐藏不同的训练代价。</p><h2>复算与核对</h2><p class="by">论文表 1，单位为百分点</p><form class="replicate" data-expected="1.10" data-reason="24.84 − 23.74 = 1.10。"><label>逐渐预热比直接用 3.2 少错多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="0.14" data-reason="23.74 − 23.60 = 0.14。"><label>逐渐预热的结果比 256 张基准高多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://arxiv.org/abs/1706.02677"><cite>Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour</cite><br>arXiv 1706.02677　·　第 2 节、表 1</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -35,13 +32,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-retrain.html">下一篇 · 多认对四张，值得换模型吗？ →</a><a href="course.html#batches">回到课程 · 第 23 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=23&&from<=23){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-batches">研究目录</a><a href="paper-retrain.html">配对检验与训练不确定性 →</a></footer><script src="replicate.js"></script></body></html>

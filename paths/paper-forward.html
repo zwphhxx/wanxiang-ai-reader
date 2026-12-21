@@ -1,6 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多加十六层，为什么连练过的照片也认错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 20 至 22 章</small><h1>多加十六层，为什么连练过的照片也认错了？</h1>
-<p>要在照片里认出自行车，可以先找明暗交界，再找弧线，最后看两个圆轮之间有没有车架。神经网络也能分几步处理照片。每一步接过一组数，算出一组新数交给下一步。这样的一步就是一层。具体用哪些线索，由程序在训练中学出来。</p>
-<p>多加几层，就多了几次组合线索的机会。假设有一台训练好的 18 层网络，我们在中间插入 16 层。如果多出来的层能把收到的数字原样传下去，新网络至少可以保住原来的成绩。可何恺明等人把两个网络从头训练，反倒是浅的那个做得好。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>残差连接与深层网络退化 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>深度网络与实验设计</span><a href="lab.html#topic-forward">目录</a></header><main class="explorer seminar"><article><h1>残差连接与深层网络退化</h1><p class="by">He 等 · CVPR 2016</p><p>一套 18 层网络已经能认出自行车。再加 16 层，理论上只要让新层原样传递输入，就能保留原来的答案。为什么训练结果反而更差？</p><p>在普通网络中，每一层都要重新算出下一层接收的数。若增加的层能学成恒等映射，理论上较深的网络就有能力重现原来的解。</p><p>多加几层，就多了几次组合线索的机会。假设有一台训练好的 18 层网络，我们在中间插入 16 层。如果多出来的层能把收到的数字原样传下去，新网络至少可以保住原来的成绩。可何恺明等人把两个网络从头训练，反倒是浅的那个做得好。</p>
 <h2>多加几层，训练时就已经落后了</h2>
 <p>训练时，网络每读一批照片就调整一次内部的数值。这些可以调整的数叫参数。图中横轴每增加 1，表示调整了一万次。纵轴是认错的百分比，越低越好。只看左半幅，青色代表 18 层，红色代表 34 层。细线是练习用的照片上认错的比例，粗线是另留一批照片做验证时认错的比例。</p>
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="495" src="media/guides/deeper.webp" alt="左边用普通网络，红线大多在青线上方。右边给网络加了一条直连通路，再看两种颜色的上下顺序。"><figcaption><b>图 4</b>　左边用普通网络，红线大多在青线上方。右边给网络加了一条直连通路，再看两种颜色的上下顺序。</figcaption></figure>
@@ -16,7 +14,7 @@
 <h2>回到表 2，分别比较两种网络</h2>
 <figure class="comparison"><b>普通网络</b><div><span>18 层</span><i><em style="width:93.1333%"></em></i><span>27.94%</span></div><div><span>34 层</span><i><em style="width:95.1333%"></em></i><span>28.54%</span></div><b>残差网络</b><div><span>18 层</span><i><em style="width:92.9333%"></em></i><span>27.88%</span></div><div><span>34 层</span><i><em style="width:83.4333%"></em></i><span>25.03%</span></div><figcaption>原文表 2，ImageNet 验证集的第一名错误率。每张图取十个裁剪区域。满格为 30%，越短越好。</figcaption></figure>
 <p>从 18 层加到 34 层，普通网络的错误率升了 0.60 个百分点，残差网络却降了 2.85 个百分点。改用残差结构以后，深网络也能把训练题做得更好了。这个对照支持直连有助于训练这组深网络。要分清作用有多少来自梯度传递，还需要单独的实验。</p>
-<p class="credit source">He 等 · CVPR 2016<br><cite>Deep Residual Learning for Image Recognition</cite><br>arXiv 1512.03385　·　图 2、图 4 与表 2</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>沿两条路径求导</h2><p>取一个输入输出同维、捷径是恒等映射的残差块。令主分支的变换为 F，损失为 L。在相加处暂不计后续激活。</p><div class="theorem">y = x ＋ F(x)　　dL/dx = (dL/dy) [1 ＋ F′(x)]</div><p>在标量例子里，若主分支斜率是 0.02，直接堆叠这一层只剩上游梯度的 2%。加上捷径，比例变为 1.02。多维情形的 1 对应单位矩阵。若主分支斜率接近 −1，两路就会抵消，捷径也无法保证梯度始终足够大。</p><h2>结论的适用范围</h2><p>要把深度的影响和连接方式的影响分开，需分别在普通网络与残差网络内部比较深浅两组。一次对照无法给出所有任务都适用的最优深度。</p><p>先比较相同深度下有无捷径，再比较各自加深的效果。固定数据增强、训练轮数和评估裁剪方式，重复多个随机种子。原表给出的是点估计，不能把两行的差直接当成所有任务上的收益。</p><h2>复算与核对</h2><p class="by">原文表 2，单位为百分点</p><form class="replicate" data-expected="0.60" data-reason="28.54 − 27.94 = 0.60。"><label>普通网络从 18 到 34 层，错误率升高多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="3.51" data-reason="28.54 − 25.03 = 3.51。"><label>在 34 层固定深度下，换成残差连接下降多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://arxiv.org/abs/1512.03385"><cite>Deep Residual Learning for Image Recognition</cite><br>arXiv 1512.03385　·　图 2、图 4 与表 2</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -38,13 +36,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-batches.html">下一篇 · 同时看几千张照片，为什么反而要慢慢调？ →</a><a href="course.html#forward">回到课程 · 第 20 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=20&&from<=22){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-forward">研究目录</a><a href="paper-batches.html">大批量训练与学习率预热 →</a></footer><script src="replicate.js"></script></body></html>

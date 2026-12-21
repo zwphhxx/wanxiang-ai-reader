@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相机拍了三百万张，究竟省下多少人工？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 9、10 章</small><h1>相机拍了三百万张，究竟省下多少人工？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>连拍数据与自动识别 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>分类与统计推断</span><a href="lab.html#topic-classes">目录</a></header><main class="explorer seminar"><article><h1>连拍数据与自动识别</h1><p class="by">Norouzzadeh 等 · PNAS 2018</p><p>野外相机留下的大部分画面都是空景。同一套自动筛选程序，部署到动物更多的保护区，还能省下同样多的复核时间吗？</p>
 <p>在坦桑尼亚的塞伦盖蒂，研究人员架了 225 台相机，收回来约 320 万张照片。哪怕每张只看一秒钟，一个人每天看八小时，也得连续看上三个多月。有时动物只在第一张照片里露了一面，第二张就走了。研究人员要给整批相片登记物种，首先得决定，究竟给一张照片打分，还是给一整组连拍打分。</p>
-<figure class="photo"><img src="media/trap1.jpg" alt="三张连拍只有第一张出现羚羊"><figcaption>原论文图 4。整组标为羚羊，逐张继承标签会把后两张空景也标成羚羊。Norouzzadeh 等，CC BY-NC-ND 4.0，原图未改。</figcaption></figure>
+<figure class="photo"><img loading="lazy" src="media/trap1.jpg" alt="三张连拍只有第一张出现羚羊"><figcaption>原论文图 4。整组标为羚羊，逐张继承标签会把后两张空景也标成羚羊。Norouzzadeh 等，CC BY-NC-ND 4.0，原图未改。</figcaption></figure>
 <h2>机器在哪一步可以交给人</h2>
 <p>假设机器看见一只动物，给羚羊、斑马和其他动物分别打了 70、20 和 10 分。一定要选一个，它会选羚羊。可要是规定最高分至少达到 90 分才准自动登记，这组照片就得交给人。这里的 90 分叫<strong>分类阈值</strong>。</p>
 <p>Norouzzadeh 团队把任务分成两关。第一关把空景和动物分开，第二关给动物辨认物种。物种判断最有把握的一项如果仍低于门槛，照片就留给志愿者。改变门槛会改变哪些照片通过，同一张照片得到的分数依旧一样。</p>
@@ -10,7 +10,7 @@
 <h2>为什么改成数动物，省下的工夫就少了</h2>
 <p>在计数任务上，作者以志愿者约 90% 的准确率为参照。达到这一水平时，非空照片只有约 44.5% 能自动处理。于是全体的自动处理比例降到 75% + 25% × 44.5% ≈ 86.1%。看得出是斑马，未必数得清后排还藏着几只。</p>
 <p>还有一个假设影响结论。空景这一步缺少专家答案，团队暂用物种识别的 96.6% 作为人工基准。若换到草更高的地点，应先抽查被扔进空景堆的照片。漏掉的动物到不了第二关。</p>
-<p class="credit source">Norouzzadeh 等 · PNAS 2018<br><cite>Automatically identifying, counting, and describing wild animals in camera-trap images with deep learning</cite><br>10.1073/pnas.1719367115　·　图 4 与自动分类实验</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>先算需要走第二关的比例</h2><p>在空景都交给机器的简化条件下，记空景比例为 p，非空记录中能自动完成的比例为 q。两类互不重叠，可直接相加。</p><div class="theorem">自动处理率 = p ＋ (1 − p)q</div><p>计数任务 q 约为 44.5%。若空景降至一半，自动处理率就只有 72.25%。这一比例描述工作量，不能代替对漏掉多少动物的估计。</p><h2>结论的适用范围</h2><p>自动处理比例取决于任务、人工基准和数据构成。将这一结果用于另一保护区前，需重新抽查空景比例和各物种的识别误差。</p><p>另从自动判空的记录中随机抽查，保留夜间和白天的比例。若只复核机器主动送出的疑难照片，就看不到第一关丢失的动物。</p><h2>复算与核对</h2><p class="by">论文自动处理估计，空景按 75% 折算</p><form class="replicate" data-expected="70" data-reason="2,500 × 2.8% = 70。"><label>非空物种识别自动处理率 97.2%，一万组有多少组交给人？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="55.5" data-reason="100 − 44.5 = 55.5。"><label>改做计数时，非空记录中有百分之几需要人看？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://doi.org/10.1073/pnas.1719367115"><cite>Automatically identifying, counting, and describing wild animals in camera-trap images with deep learning</cite><br>10.1073/pnas.1719367115　·　图 4 与自动分类实验</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -32,13 +32,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-odds.html">下一篇 · 报出九成把握，能认对九成吗？ →</a><a href="course.html#classes">回到课程 · 第 9 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=9&&from<=10){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-classes">研究目录</a><a href="paper-odds.html">置信度校准与温度缩放 →</a></footer><script src="replicate.js"></script></body></html>

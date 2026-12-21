@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从星光里找行星，为什么要看两种尺度？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 2、3 章</small><h1>从星光里找行星，为什么要看两种尺度？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多尺度输入与行星识别 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>学习与泛化</span><a href="lab.html#topic-pixels">目录</a></header><main class="explorer seminar"><article><h1>多尺度输入与行星识别</h1><p class="by">Shallue 与 Vanderburg · AJ 2018</p><p>一次短暂的变暗，放大了才看得出形状。只看这几小时，又可能漏掉半个周期以后的第二次变暗。怎样检验两种观察尺度是否真的互补？</p>
 <p>开普勒望远镜每隔一段时间，记下恒星有多亮。行星从它面前经过，会挡住一点光。天文学家管这件事叫<strong>凌日</strong>。</p>
 <p>如果每隔几天就暗一次，会不会是同一颗行星又绕回来了？还有一种可能，两颗恒星互相绕着转，也会定期挡住彼此。</p>
 <p>天文学家已经查明了许多次变暗的原因。Shallue 和 Vanderburg 把这些记录用来教机器认行星。每次先给机器看一颗星的亮度记录，让它猜，再用已知答案纠正它。这种学法叫<strong>监督学习</strong>。</p>
@@ -24,7 +24,7 @@
 <p>竖着看最后一列，三个模型拿到的材料相同，卷积模型能把同一组权重用在邻近的不同位置，找相似的形状。这张表能比较三种模型的表现。要确定优势有多少来自共享权重，还得控制参数数量和训练办法。</p>
 <h2>新发现的行星有多大把握是真的</h2>
 <p>96% 的分母是测试集里所有候选信号。若问筛出的新目标有几个真是行星，分母就得换成被选中的信号。搜索更微弱的信号时，假警报的比例还会变。这也解释了为什么团队在筛选之后仍要逐个核查。</p>
-<p class="credit source">Shallue 与 Vanderburg · AJ 2018<br><cite>Identifying Exoplanets with Deep Learning: A Five-planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90</cite><br>10.3847/1538-3881/aa9e09　·　图 3、表 1</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>把准确率换成错误数</h2><p>以同一测试集上的卷积网络为例。全局输入的错误率为 4.6%，双路输入为 4.0%。在同一个分母上比较，两者相差 0.6 个百分点。若关心原来那些错误减少了几成，要除以原错误率。</p><div class="theorem">相对降幅 = (4.6 − 4.0) / 4.6 ≈ 13.0%</div><p>这是总体错误数的相对变化。模型可能改对了十个又改错四个，只看两行准确率无法恢复那份清单。</p><h2>结论的适用范围</h2><p>要判断局部窗口是否有用，应在相同候选集上比较只保留全局输入与同时使用两种输入的结果。筛选后的天体确认还需要独立的观测检验。</p><p>两路输入同时增加了可调参数。再训练一个参数量相当的全局网络，固定训练与测试恒星的划分。若双路仍占优，局部信息的解释就更可信。</p><h2>复算与核对</h2><p class="by">原文表 1，单位为百分点</p><form class="replicate" data-expected="3.6" data-reason="96.0 − 92.4 = 3.6。"><label>卷积网络由单用局部改成双路，准确率提高多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="8.5" data-reason="95.4 − 86.9 = 8.5。"><label>只用全局时，卷积比线性模型高多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://arxiv.org/abs/1712.05044"><cite>Identifying Exoplanets with Deep Learning: A Five-planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90</cite><br>10.3847/1538-3881/aa9e09　·　图 3、表 1</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -46,13 +46,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-calibrate.html">下一篇 · 温度计报低了，测一次就调，还是测完再调？ →</a><a href="course.html#pixels">回到课程 · 第 2 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=2&&from<=3){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-pixels">研究目录</a><a href="paper-calibrate.html">随机梯度与参数平均 →</a></footer><script src="replicate.js"></script></body></html>

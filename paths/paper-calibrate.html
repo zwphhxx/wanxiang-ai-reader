@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>温度计报低了，测一次就调，还是测完再调？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 4 至 7 章</small><h1>温度计报低了，测一次就调，还是测完再调？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>随机梯度与参数平均 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>学习与泛化</span><a href="lab.html#topic-calibrate">目录</a></header><main class="explorer seminar"><article><h1>随机梯度与参数平均</h1><p class="by">Bottou · COMPSTAT 2010</p><p>处理相同数量的样本，逐条更新和整批更新可以走到两个不同的位置。比较训练算法时，横轴究竟应该记算了几次、读了几条，还是花了多少秒？</p>
 <p>把一支电子探头和一支校准过的温度计放进同一杯水。探头报 10 度，温度计显示 11 度。如果以后把探头的读数一律加 1 度，这杯水就测准了。换一杯水呢？</p>
 <p>这里的“加几度”就是程序可以调整的数，叫<strong>参数</strong>。用测量记录来决定这个数，便是在训练一个只有一个参数的模型。Bottou 研究的是训练要花多少时间。他用文本分类等任务做实验。我们先用三杯水看清楚，什么时候改参数会影响结果。</p>
 <h2>校准温度计，往上调还是往下调</h2>
@@ -17,7 +17,7 @@
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1268" height="498" src="media/guides/sgd.webp" alt="ALPHA 分类实验。右图蓝色的 ASGD 很快降到约 22%，此后变化小得多。左图按损失计分，下降也集中在开始阶段。"><figcaption><b>图 2</b>　ALPHA 分类实验。右图蓝色的 ASGD 很快降到约 22%，此后变化小得多。左图按损失计分，下降也集中在开始阶段。</figcaption></figure>
 <p>红线是普通随机梯度下降，蓝线的办法还把训练途中得到的多组参数取平均。逐条更新难免受眼前这条记录影响，取平均能减轻一部分来回波动。这张图比较的是三种随机方法，并没有给出全量训练的成绩。</p>
 <p class="credit">原论文给出一般更新规则。三组温度、固定斜率与学习率为课程演算。</p>
-<p class="credit source">Bottou · COMPSTAT 2010<br><cite>Large-Scale Machine Learning with Stochastic Gradient Descent</cite><br>10.1007/978-3-7908-2604-3_16　·　第 2 节，式 2 与随机更新</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>最后一条记录的权重</h2><p>把第 i 杯的目标修正量记作 aᵢ。损失为差的平方的一半，学习率为 η。每次新截距是旧截距和目标修正量的加权平均。</p><div class="theorem">bᵢ = (1 − η)bᵢ₋₁ ＋ ηaᵢ</div><p>当 η = 0.5 时，三次更新后，最早一杯的系数为 1/8，最后一杯为 1/2。这里的权重来自样本顺序。论文里的参数平均另做一步，把历次得到的参数再平均，不能和一次更新前的梯度平均混为一谈。</p><h2>结论的适用范围</h2><p>探头数据用来解释更新机制。论文中的训练曲线来自另一项任务。比较效率时需同时说明处理了多少样本、做了多少次更新。</p><p>记录总样本量、参数更新次数和实际耗时。固定数据遍历次数，换几次顺序，比较末次参数和平均参数的波动。</p><h2>复算与核对</h2><p class="by">按论文更新式复算温度探头算例，初值为 0</p><form class="replicate" data-expected="2.375" data-reason="三次依次得到 0.5、0.75、2.375。"><label>把目标顺序换成 1、1、4，步长 0.5，最后的截距是多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="1.208" data-reason="3.625 ÷ 3 ≈ 1.208。"><label>取上述三个更新后截距的平均数，保留三位小数。<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://doi.org/10.1007/978-3-7908-2604-3_16"><cite>Large-Scale Machine Learning with Stochastic Gradient Descent</cite><br>10.1007/978-3-7908-2604-3_16　·　第 2 节，式 2 与随机更新</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -39,13 +39,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-generalize.html">下一篇 · 换一批图，名次还算数吗？ →</a><a href="course.html#calibrate">回到课程 · 第 4 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=4&&from<=7){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-calibrate">研究目录</a><a href="paper-generalize.html">测试集重建与分布变化 →</a></footer><script src="replicate.js"></script></body></html>

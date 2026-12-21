@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能认出笔画边缘的规则，机器学得会吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 16 章，延伸至第 18 章</small><h1>能认出笔画边缘的规则，机器学得会吗？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>表达能力与梯度饱和 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>分类与统计推断</span><a href="lab.html#topic-xor">目录</a></header><main class="explorer seminar"><article><h1>表达能力与梯度饱和</h1><p class="by">Glorot 与 Bengio · AISTATS 2010</p><p>知道一组权重可以分开四个点，并不保证从任意一组初值出发都能找到它。训练刚开始，误差沿着多层网络传回来时还剩多少？</p>
 <p>在一张黑白手迹上选相邻两格。一个黑一个白，说明两格之间有一道笔画边缘。两个都黑或都白，这里就没有明暗交界。把有墨记作 1，没墨记作 0，这条规则叫异或。</p>
 <p>把两格的数加起来，记作 <var>s</var>。只要能在 <var>s</var> 为 1 时亮起来，在 0 和 2 时都熄灭，异或就解开了。</p>
 <h2>两个门槛合成一段范围</h2>
@@ -14,7 +14,7 @@
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="935" height="321" src="media/guides/saturation.webp" alt="靠近输出端的隐藏层先降到接近零，后来又慢慢离开。留意它离开底部以前，横轴已经走了多远。"><figcaption><b>图 2</b>　靠近输出端的隐藏层先降到接近零，后来又慢慢离开。留意它离开底部以前，横轴已经走了多远。</figcaption></figure>
 <p>沿黑线看，最靠近输出端的第 4 层很早就贴近了 0，直到约第 100 轮才逐渐离开。上面的蓝线在同一段时间里却保持着较高的平均值。若把所有层混在一起算一个均值，这段停滞就不容易看见了。</p>
 <p>前面的两道门槛说明存在合适的参数。论文实验追问从训练起点能否顺利找到它们。检查网络时，可以按层记下有多少输出挤在两端，再对照各层的梯度。仅凭损失暂时不降，无法认定模型太小。</p>
-<p class="credit source">Glorot 与 Bengio · AISTATS 2010<br><cite>Understanding the difficulty of training deep feedforward neural networks</cite><br>PMLR 9, 249–256　·　第 3.1 节、图 2</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>局部斜率的连乘</h2><p>记 sigmoid 的输出为 s。对输入求导，局部斜率为 s(1−s)。将它配方，便能直接读出上界。</p><div class="theorem">s(1 − s) = ¼ − (s − ½)² ≤ ¼</div><p>沿一条串行路径，若四层权重都为 1，四次激活的斜率相乘至多为 1/256。真实网络还要乘上权重矩阵，并把并行路径相加。这个界只对给定的简化路径成立。</p><h2>结论的适用范围</h2><p>异或算例给出可行的权重构造。论文考察训练过程中的激活分布，两者分别回答解是否存在和训练能否找到解。</p><p>固定层数和训练数据，换几种初始化，同时记录各层输出分布与梯度大小。只看最终准确率，无法确定是哪层最早进入饱和。</p><h2>复算与核对</h2><p class="by">用论文讨论的 sigmoid 复核斜率</p><form class="replicate" data-expected="0.0099" data-reason="0.01 × 0.99 = 0.0099。"><label>输出 0.01 时，局部斜率是多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="0.0625" data-reason="0.25 × 0.25 = 0.0625。"><label>两层输出均为 0.5，中间权重为 1，合成斜率是多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://proceedings.mlr.press/v9/glorot10a.html"><cite>Understanding the difficulty of training deep feedforward neural networks</cite><br>PMLR 9, 249–256　·　第 3.1 节、图 2</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -36,13 +36,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-neuron.html">下一篇 · 棋谱里的三千万个局面，来自几盘棋？ →</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=16&&from<=16){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-xor">研究目录</a><a href="paper-neuron.html">棋局抽样与价值估计 →</a></footer><script src="replicate.js"></script></body></html>

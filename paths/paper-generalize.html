@@ -1,7 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>换一批图，名次还算数吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 8 章</small><h1>换一批图，名次还算数吗？</h1>
-<p>教电脑认字时，我们通常把手迹分成两份。一份附着答案，程序边认边改，叫训练集。另一份留到训练结束才拿出来，叫<strong>测试集</strong>。电脑在没练过的字上也认得准，说明它学到的本领能用到新例子上。这种能力叫<strong>泛化</strong>。</p>
-<p>假设我们留下 360 张图做测试。试了十几种识字程序，挑出成绩最好的一种。它也许恰好擅长认这批人的字。要知道它能不能一直领先，最直接的办法是再找一批字。</p>
-<p>Recht 等人做过一次规模更大的复试。他们尽量沿用原来的采集办法，给两套常用的照片分类题库 CIFAR-10 和 ImageNet 各做了一份新测试集，再请已有的图像分类模型来考一遍。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测试集重建与分布变化 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>学习与泛化</span><a href="lab.html#topic-generalize">目录</a></header><main class="explorer seminar"><article><h1>测试集重建与分布变化</h1><p class="by">Recht 等 · ICML 2019</p><p>排行榜上领先的模型，换一份试卷还领先吗？即便名次没有换，原来承诺的准确率也可能交不出来。</p><p>Recht 等人做过一次规模更大的复试。他们尽量沿用原来的采集办法，给两套常用的照片分类题库 CIFAR-10 和 ImageNet 各做了一份新测试集，再请已有的图像分类模型来考一遍。</p>
 <p>在新版 ImageNet 测试集上，模型的准确率普遍下降了约 11 到 14 个百分点。可把各模型在新旧两次考试中的得分画在一起，点又大致排成一条上升的直线。原先成绩更好的模型，换了考题往往依然领先。</p>
 <p><strong>估计一台机器能认对多少张，和判断两台机器谁更准，需要分别看结果。</strong>作者进一步比较了样本筛选方式，认为新旧测试集在选图时的细微差别，很可能解释了相当一部分降幅。</p>
 
@@ -17,7 +14,7 @@
 <p>先固定两台机器和评分办法，再请一批没参加过训练的人各写一遍 0 到 9。给每个人留一行，记下两台机器各认对几个字、纠正几个、又错了几个。这样就能查出，总成绩的提高是不是主要来自某一两个人的笔迹。</p>
 <p>如果要估计差距的波动范围，可以把每个人的名字写在一张纸条上。抽到谁就记下谁的成绩，放回纸条再抽，抽满原来的人数为止。这样有人可能出现两次，有人一次也没出现。统计学里叫有放回抽样。每次都把同一个人的十张图一起取出。反复抽出许多份试卷，比较两台机器的准确率差在多大范围内变动。课程现有的逐张预测记录没有书写者编号，这一步须另采数据。论文里的降幅也不能拿来预测这批手迹的成绩。</p>
 
-<p class="credit source">Recht 等 · ICML 2019<br><cite>Do ImageNet Classifiers Generalize to ImageNet?</cite><br>arXiv 1902.10811　·　图 1、表 1 与第 3 节</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>难度和构成要分开</h2><p>把照片按容易和困难分层。令 p 为容易照片的占比，a 与 b 为模型在两组的准确率。</p><div class="theorem">总准确率 = pa ＋ (1 − p)b</div><p>当 a = 0.95，b = 0.60，容易照片占比从八成变为六成，准确率会从 88% 降到 81%。即使每一组的表现都没变，也会有七个百分点的损失。这里只演示构成变化，不能据此推定原论文的降幅全部来自这个原因。</p><h2>结论的适用范围</h2><p>模型的相对次序较稳定，仍可伴随整体准确率下降。要区分样本难度变化与长期选型的影响，还需核对两批图像的采集和筛选过程。</p><p>按相同筛选标准对两批照片重新分层，用旧样本的比例加权新结果。剩余差异再按类别、来源和标注分歧查找。</p><h2>复算与核对</h2><p class="by">原文表 1 的 ImageNet 节选，单位为百分点</p><form class="replicate" data-expected="12.5" data-reason="56.5 − 44.0 = 12.5。"><label>AlexNet 的准确率下降了多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="1.7" data-reason="67.0 − 65.3 = 1.7。"><label>新图集上 ResNet-152 领先 DenseNet-161 多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://arxiv.org/abs/1902.10811"><cite>Do ImageNet Classifiers Generalize to ImageNet?</cite><br>arXiv 1902.10811　·　图 1、表 1 与第 3 节</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -39,13 +36,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-classes.html">下一篇 · 相机拍了三百万张，究竟省下多少人工？ →</a><a href="course.html#generalize">回到课程 · 第 8 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=8&&from<=8){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-generalize">研究目录</a><a href="paper-classes.html">连拍数据与自动识别 →</a></footer><script src="replicate.js"></script></body></html>

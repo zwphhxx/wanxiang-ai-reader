@@ -1,6 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋谱里的三千万个局面，来自几盘棋？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 17 至 19 章</small><h1>棋谱里的三千万个局面，来自几盘棋？</h1>
-<p>AlphaGo 要从高手的棋谱里学下围棋。一页棋谱摊在面前，可以考它两道不同的题。棋手下一步落在哪里，翻一页就知道。眼下这一方最后能不能赢，要翻到棋谱末尾。两种答案，适合的取样办法也不一样。</p>
-<h2>先把一颗棋子拆开看</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋局抽样与价值估计 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>深度网络与实验设计</span><a href="lab.html#topic-neuron">目录</a></header><main class="explorer seminar"><article><h1>棋局抽样与价值估计</h1><p class="by">Silver 等 · Nature 2016</p><p>同一盘棋的相邻局面几乎一样，最后的胜负也相同。把一盘棋拆成一百个训练样本，能带来一百份独立信息吗？</p><h2>先把一颗棋子拆开看</h2>
 <p>围棋下在横线和竖线的交叉点上。假设棋盘中央有一颗孤立的黑子，上、下、左都紧挨着白子，只有右边空着。这个空位叫作它的一口“气”。白棋再占住这里，就能提走这颗黑子。</p>
 <p>轮到黑棋时，可以照着棋盘做两张方格表。第一张在有黑子的地方填 1，其余填 0。第二张只在剩一口气的棋子所在处填 1。刚才那颗黑子在两张表里都是 1。拿掉上面的白子，黑子还在原位，但现在有两口气，第二张表里的 1 就变成了 0。这样一张记录某种信息的表叫<strong>特征图</strong>。</p>
 <p>网络里的一个计算单元叫<strong>神经元</strong>。它读取附近几格，把每个数乘上各自的权重再加起来。权重越大，对应格子从 0 变成 1 时，给总分加得越多。把同一组权重移到别处，就能在新位置找相同的局部棋形。后一层接收许多这样的结果，观察范围也跟着扩大。</p>
@@ -13,7 +11,7 @@
 <table><tr><th>训练材料</th><th>训练误差</th><th>测试误差</th></tr><tr><td>整盘棋的连续局面</td><td>0.19</td><td>0.37</td></tr><tr><td>自我对弈每局抽一处</td><td>0.226</td><td>0.234</td></tr></table>
 <p class="credit">原文价值网络训练段落。数值为均方误差，越小越好。第二组用了三千万个局面，各来自不同的一盘棋。</p>
 <p>第二次训练误差反而上升，测试误差却降了。两边的差距从 0.18 缩到 0.008。更换数据时，对局的来源也变了，不能把全部改善归功于少抽几步。要单独检验取样方式，可以从同一批自我对弈棋谱里抽出同样多的训练局面，仅改变每盘抽几步，另留整盘新棋测试。</p>
-<p class="credit source">Silver 等 · Nature 2016<br><cite>Mastering the game of Go with deep neural networks and tree search</cite><br>10.1038/nature16961　·　策略网络与价值网络的训练</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>局面相关性与估计方差</h2><p>假设各盘棋相互独立，同盘 m 个局面的误差方差都为 σ²，任意两项的相关系数都是 ρ。展开均值的方差，有 m 个方差项和 m(m−1) 个协方差项。</p><div class="theorem">Var(均值) = σ² [1 ＋ (m−1)ρ] / m</div><p>取 m = 10、ρ = 0.5，均值方差是单项的 0.55 倍。若十项独立，本应只有 0.1 倍。这里的相关系数用来说明机制，论文没有据此测定棋局的有效样本量。</p><h2>结论的适用范围</h2><p>检验抽样效应时，可固定对局来源、训练样本量与测试对局，再改变每盘抽取的局面数。来自同一盘的局面应当留在同一数据分组中。</p><p>把训练和测试按整盘分开。固定局面总数，对比同盘多抽与跨盘少抽，再分别报告预测落子与估计胜负的误差。</p><h2>复算与核对</h2><p class="by">按论文两组训练和测试误差复算</p><form class="replicate" data-expected="0.18" data-reason="0.37 − 0.19 = 0.18。"><label>连续局面组，测试误差减训练误差是多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="0.008" data-reason="0.234 − 0.226 = 0.008。"><label>每盘抽一处时，差值是多少？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://doi.org/10.1038/nature16961"><cite>Mastering the game of Go with deep neural networks and tree search</cite><br>10.1038/nature16961　·　策略网络与价值网络的训练</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -35,13 +33,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-forward.html">下一篇 · 多加十六层，为什么连练过的照片也认错了？ →</a><a href="course.html#neuron">回到课程 · 第 17 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=17&&from<=19){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-neuron">研究目录</a><a href="paper-forward.html">残差连接与深层网络退化 →</a></footer><script src="replicate.js"></script></body></html>

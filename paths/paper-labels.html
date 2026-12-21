@@ -1,8 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把猫标成卡车，机器也能学会吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 1 章</small><h1>把猫标成卡车，机器也能学会吗？</h1><p>给电脑看一张猫的照片，让它从十个名字里挑一个。照片是<strong>输入</strong>，人给照片写下的答案“猫”叫<strong>标签</strong>。训练时，电脑先给十个名字分别打分，再看标签。如果它给“卡车”的分数最高，训练程序就会调整打分用的数，让“猫”下次更有机会排在前面。</p>
-<p>这样的照片和答案放在一起，叫<strong>训练集</strong>。把整套照片练完一遍，叫一轮。练了许多轮以后，即使每张照片都答对了，我们也还不知道它是怎么认出猫的。</p>
-<h2>换掉答案，照片照旧</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>记忆与泛化 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>学习与泛化</span><a href="lab.html#topic-labels">目录</a></header><main class="explorer seminar"><article><h1>记忆与泛化</h1><p class="by">Zhang 等 · ICLR 2017</p><p>同一张照片，原标签说它是猫，抽签的标签却说它是卡车。一个能把两份答案分别背熟的网络，是否也一定能认出陌生的猫？</p><h2>换掉答案，照片照旧</h2>
 <p>研究人员用的是 CIFAR-10，一套分成十类的照片。把同一批照片交给两组网络。甲组照原来的标签练习，乙组每张照片都从十个类别里抽一个名字。假设其中两张抽到了下面的结果。</p>
-<table><thead><tr><th>训练照片</th><th>甲组的答案</th><th>乙组的答案</th></tr></thead><tbody><tr><td>窗边的猫</td><td>猫</td><td>卡车</td></tr><tr><td>树下的猫</td><td>猫</td><td>青蛙</td></tr></tbody></table>
+<figure class="evidence"><img loading="lazy" src="media/atlas/chelsea.webp" alt="拿这张猫的照片做个假想实验。若第一次抽到“卡车”，以后的每轮训练都以“卡车”为准。这里用的是公开样图。"><figcaption class="observation">拿这张猫的照片做个假想实验。若第一次抽到“卡车”，以后的每轮训练都以“卡车”为准。这里用的是公开样图。</figcaption></figure><table><thead><tr><th>训练照片</th><th>甲组的答案</th><th>乙组的答案</th></tr></thead><tbody><tr><td>窗边的猫</td><td>猫</td><td>卡车</td></tr><tr><td>树下的猫</td><td>猫</td><td>青蛙</td></tr></tbody></table>
 <p>第二天再看到窗边那张照片，乙组仍然得答“卡车”。<strong>每张照片只抽一次。</strong>认得猫耳朵和胡须，对甲组很有用。可要答对乙组这两道题，得分得清是哪一张猫的照片，还得记得它抽到了什么。</p>
 <h2>只用旧照片考试，两组都能拿满分</h2>
 <p>假设指定答案是“卡车”，机器给它的概率从 20% 升到 40%，但“青蛙”仍排第一。按对错计，机器两次都错。要看出这点进步，作者还用一个连续的分数衡量预测离指定答案有多远，叫<strong>损失</strong>。指定答案得到的概率越大，损失就越小。</p>
@@ -15,7 +13,7 @@
 <p>十个类别里随便猜一个，平均每十张也能猜对一张。乙组练过的照片几乎全对，一换新照片，就只剩下这个水平。</p>
 <h2>如果每轮都重新抽呢？</h2>
 <p>假如十个标签每次等可能地重新抽，机器即使记得上一轮给猫贴了“卡车”，下一轮猜中它的机会仍只有十分之一。原实验让答案固定，才有办法单独检验记忆能力。</p>
-<p class="credit source">Zhang 等 · ICLR 2017<br><cite>Understanding deep learning requires rethinking generalization</cite><br>arXiv 1611.03530　·　图 1a、1c</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>重抽与错标的差别</h2><p>图 1c 的横轴是参加重抽的比例 r。设有 K 类，抽签独立、每类等可能。参加重抽的照片仍有 1/K 的概率碰巧抽中原名。把“参加重抽”和“抽中别名”两个条件相乘，得到期望错标率。</p><div class="theorem">P(错标) = r × (1 − 1/K)</div><p>十类里，随机抽一半重标，平均有 45% 的标签真正改变。若规定必须换个名字，错标率才是 50%。两项研究若只说用了“一半噪声”，还得查清抽签办法。</p><h2>结论的适用范围</h2><p>该实验表明，所测网络有能力拟合没有稳定分类规律的训练标签。正常标签下，网络在多大程度上依靠记忆，仍需另行测量。</p><p>把标签按类别统一置换，例如所有猫都改叫卡车，所有卡车都改叫猫。留出的照片也用同一张置换表评分。这样保留了图像与类别的一致关系。若网络在新图上仍然表现好，就能把改名和逐图随机化的影响分开。</p><h2>复算与核对</h2><p class="by">图 1c 的十分类设定</p><form class="replicate" data-expected="45" data-reason="一半参加抽签，其中九成改名。"><label>重抽 50% 时预计错标百分之几？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="10" data-reason="十类等可能，100 × 1/10 = 10。"><label>全数重抽后，每 100 张预计仍有几张保留原名？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://arxiv.org/abs/1611.03530"><cite>Understanding deep learning requires rethinking generalization</cite><br>arXiv 1611.03530　·　图 1a、1c</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -37,13 +35,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-pixels.html">下一篇 · 从星光里找行星，为什么要看两种尺度？ →</a><a href="course.html#labels">回到课程 · 第 1 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=1&&from<=1){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><p class="artsource"><a href="sources.html">图像出处与许可</a></p><footer><a href="lab.html#topic-labels">研究目录</a><a href="paper-pixels.html">多尺度输入与行星识别 →</a></footer><script src="replicate.js"></script><script src="atlas.js"></script></body></html>

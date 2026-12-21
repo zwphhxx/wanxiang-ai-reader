@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>误报率只有 1%，为什么一半警报都错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">研究课</a>　/　第 15 章</small><h1>误报率只有 1%，为什么一半警报都错了？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>基准比例与精确率 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>分类与统计推断</span><a href="lab.html#topic-errors">目录</a></header><main class="explorer seminar"><article><h1>基准比例与精确率</h1><p class="by">Saito 与 Rehmsmeier · PLOS ONE 2015</p><p>同一套告警规则搬到另一家网点，误报率和召回率都没动，复核员却抱怨一半时间在白忙。两张评价曲线分别会怎样记录这次变化？</p>
 <p>分拣机把疑似写错邮编的信件交给人复核。试运行时，每十封警报里大约九封真有问题。换到另一家网点，十封警报里只有五封是真的。两家用的机器和报警门槛都一样，差别出在哪里？</p>
 <h2>同一封误报，算在哪一组里</h2>
 <p>先拿一封邮编正确、却被机器拦下的信来说。维修人员想知道，每一百封正常信里，有几封会像它一样被拦下。这个比例叫<strong>误报率</strong>。复核员想知道的却是，桌上一百封被拦下的信里，到底有几封真写错了。后一个比例叫<strong>精确率</strong>。</p>
@@ -15,7 +15,7 @@
 <p>这里横轴是召回率，纵轴是精确率。两个网点都能找回九成问题信，纵坐标却从 90.9% 降到了 50%。把报警门槛一点点放宽，每个门槛各画一个点，便能连成论文里的曲线。上表是课程算例，图 5 展示的是作者的模拟结果。</p>
 <h2>读图前还得问网点要一个数</h2>
 <p>那就是正常信和问题信各占多少。假如为了测试方便，特意把两类各抽一半，算出的精确率就很难代表柜台上的实际工作量。只有在两类内部的识别表现保持不变时，才可以像上表这样只换数量来估算。</p>
-<p class="credit source">Saito 与 Rehmsmeier · PLOS ONE 2015<br><cite>The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</cite><br>10.1371/journal.pone.0118432　·　图 5 的 A、D 两行</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<h2>从总体构成还原复核箱</h2><p>设目标占比为 π，召回率为 t，误报率为 f。每单位样本里，真正的告警有 πt，错误的告警有 (1−π)f。两者相加才是全部告警。</p><div class="theorem">精确率 = πt / [πt ＋ (1 − π)f]</div><p>固定 t 和 f，把目标占比降低，分母中误报所占的份额就会上升。不同网点即使用同一个门槛，也可能需要不同人数复核。</p><h2>结论的适用范围</h2><p>将测试结果换算到另一网点时，需假设两类样本各自的判别表现保持稳定。若新网点的字迹更潦草，单改类别占比就不够了。</p><p>分层抽样时若人为增加了正例，直接汇报精确率会夸大部署时的表现。可先分别估计两类条件概率，再按部署地比例重算。</p><h2>复算与核对</h2><p class="by">依原文图 5 计数复算，百分数保留一位小数</p><form class="replicate" data-expected="75.8" data-reason="500 ÷ 660 ≈ 75.8%。"><label>找对 500 个，误报 160 个，精确率为百分之几？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><form class="replicate" data-expected="23.8" data-reason="500 ÷ 2,100 ≈ 23.8%。"><label>误报增加到 1,600 个，精确率为百分之几？<input type="text" inputmode="decimal" required autocomplete="off"></label><button>核对</button><output aria-live="polite"></output></form><p class="credit source"><a href="https://doi.org/10.1371/journal.pone.0118432"><cite>The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</cite><br>10.1371/journal.pone.0118432　·　图 5 的 A、D 两行</a></p></article></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -37,13 +37,4 @@
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script>
-<footer><a href="paper-xor.html">下一篇 · 能认出笔画边缘的规则，机器学得会吗？ →</a><a href="course.html#errors">回到课程 · 第 15 章 →</a></footer><script>
-const from=Number(new URLSearchParams(location.search).get('from'))
-const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
-if(Number.isInteger(from)&&from>=15&&from<=15){
- const back=document.querySelector('footer a:last-child')
- back.href='course.html#'+chapters[from-1]
- back.textContent='回到课程 · 第 '+from+' 章 →'
-}
-</script></body></html>
+</script><footer><a href="lab.html#topic-errors">研究目录</a><a href="paper-xor.html">表达能力与梯度饱和 →</a></footer><script src="replicate.js"></script></body></html>

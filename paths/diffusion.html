@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 怎样从雪花点里画出一幅画 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>听懂语音与生成图像</span><a href="explore.html#entry-diffusion">目录</a></header><main class="explorer"><article><h1>AI 怎样从雪花点里画出一幅画</h1><p>在一张照片上撒一点随机的彩色小点，还能看清原来的景物。再撒一层，又一层，直到满眼都是雪花点。倘若最后只留这一张，你还能找出原来的照片吗？</p><figure class="evidence"><img loading="lazy" src="media/atlas/Example_of_Forward_Diffusion_Models.webp" alt="沿箭头看，越往后，画面的细节越难分辨。每一步究竟添了什么噪声，做这件事的程序自己知道。"><figcaption class="observation">沿箭头看，越往后，画面的细节越难分辨。每一步究竟添了什么噪声，做这件事的程序自己知道。</figcaption></figure><h2 class="subhead">先练习一道有答案的题</h2><p>训练时取一幅清晰图，选一个噪声强度，混入程序刚刚抽出的噪声。把混合结果和强度交给模型，让它估计混进来的那一部分。程序手里有当初加进去的数，因而能量出估得准不准。</p><p>只加一点噪声时，纹理和边缘还能帮忙。噪声很多时，同一片灰色可能来自云，也可能来自墙。这时，训练里见过的画面和文字提示都能影响判断。</p><h2 class="subhead">从一团新噪声出发</h2><figure class="evidence"><img loading="lazy" src="media/atlas/rcv-still.webp" data-loop="media/atlas/rcv.webp" alt="左边是一段描述小兔子的文字。盯住右边的画面，看轮廓和颜色在多次更新中怎样出现。"><figcaption class="observation">左边是一段描述小兔子的文字。盯住右边的画面，看轮廓和颜色在多次更新中怎样出现。</figcaption></figure><p>生成新图时，起点可以是一团随机噪声。模型估计一次，程序依照这次估计往清晰的方向挪一点，再请模型重新估计。像 Stable Diffusion 这样的系统通常先在一份压缩的图像表示上做这些计算，最后才把结果还原成像素。</p><p>换一个随机起点，即使还要画同一只兔子，耳朵的姿态也可能变。最初那团雪花里并没有藏好一幅唯一正确的兔子图。</p></article></main><p class="artsource"><a href="sources.html">图像出处与许可</a></p><footer><a href="explore.html#entry-diffusion">探索目录</a><a href="guidance.html">画面为什么会听提示词的话 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script><script src="atlas.js"></script></body></html>

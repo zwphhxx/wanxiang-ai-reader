@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>语音识别怎样听清一句话 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>听懂语音与生成图像</span><a href="explore.html#entry-voice">目录</a></header><main class="explorer"><article><h1>语音识别怎样听清一句话</h1><p>隔着门也能认出谁在说话。可把一句话录下来，屏幕上只有一串上下起伏的波形。要从里面找到一个“妈”字，从哪里看起？</p><h2 class="subhead">同时响起的几个音</h2><p>按下钢琴上两个键，麦克风在同一时刻只记录一个合起来的数。要分辨按下了哪两个键，可以拿不同频率的波去和录音比较，找出哪些频率留下的痕迹最强。</p><figure class="evidence"><img loading="lazy" src="media/atlas/Fourier_series_and_transform-still.webp" data-loop="media/atlas/Fourier_series_and_transform.webp" alt="这是一个规则波形的例子。红线的起伏可以从频率成分来描述。人声变化更快，需要一小段一小段地看。"><figcaption class="observation">这是一个规则波形的例子。红线的起伏可以从频率成分来描述。人声变化更快，需要一小段一小段地看。</figcaption></figure><h2 class="subhead">让时间也留在图里</h2><p>取几十毫秒的声音，把各个频率的强弱排成一列。往后挪一点，再排一列。横着读是时间，竖着读是频率，颜色深浅记下强弱。这样得到的图叫声谱图。</p><p>许多识别系统从这种随时间变化的图里学习语音线索。读“妈”和“骂”时，嘴形相近，音高的走向却不同。把整句话压成一列，先后次序便丢了。</p><p>单听一声“shì”，该写“是”还是“市”？有了“超……里买的”这段上下文，选择就少多了。声音告诉系统可能听到了什么，前后文又帮它排除一部分写法。</p></article></main><p class="artsource"><a href="sources.html">图像出处与许可</a></p><footer><a href="explore.html#entry-voice">探索目录</a><a href="diffusion.html">AI 怎样从雪花点里画出一幅画 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script><script src="atlas.js"></script></body></html>

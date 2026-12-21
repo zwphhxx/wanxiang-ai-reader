@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>画面为什么会听提示词的话 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>听懂语音与生成图像</span><a href="explore.html#entry-guidance">目录</a></header><main class="explorer"><article><h1>画面为什么会听提示词的话</h1><p>画一只兔子，再给它加一顶花冠。人可以在纸上补几笔。文生图程序却能在兔子的耳朵还没画清楚时，就让花冠影响画面的走向。</p><figure class="evidence"><img loading="lazy" src="media/atlas/trg-still.webp" data-loop="media/atlas/trg.webp" alt="先看左边的英文提示。文字经过绿色方框后变成一组数字，右边处理图像的程序可以读取这些数。"><figcaption class="observation">先看左边的英文提示。文字经过绿色方框后变成一组数字，右边处理图像的程序可以读取这些数。</figcaption></figure><h2 class="subhead">同一张半成品，估计两次</h2><p>有一种常用做法。把同一张带噪声的半成品交给模型，一次给它看提示词，一次给空提示。两次给出的修改建议有些地方相同，有些地方差异很大。</p><p>相同的部分，可能都认为这里的颜色应当连成一块。两次差得多的部分，反映了加上文字以后，模型希望画面往哪边变化。生成程序可以把这个差别放大，再用来决定下一步。</p><figure class="evidence"><img loading="lazy" src="media/atlas/imagerefine-still.webp" data-loop="media/atlas/imagerefine.webp" alt="留意绿色的 guidance scale，也就是引导强度。中间的回路展示每次更新图像表示时，文字怎样参与噪声估计。"><figcaption class="observation">留意绿色的 guidance scale，也就是引导强度。中间的回路展示每次更新图像表示时，文字怎样参与噪声估计。</figcaption></figure><h2 class="subhead">把引导调得更强</h2><p>试验时先固定随机起点和其他设置，只改引导强度。花冠也许更醒目，颜色却可能变得刺眼。若连起点也换了，就很难说花的变化究竟来自哪一项设置。</p></article></main><p class="artsource"><a href="sources.html">图像出处与许可</a></p><footer><a href="explore.html#entry-guidance">探索目录</a><a href="field-wild.html">给照片贴标签 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script><script src="atlas.js"></script></body></html>
