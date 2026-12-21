@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工智能　/　实验复算 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　实验复算</span></header><main><small>模型评估　·　配对比较</small><h1>多认对四张，值得换模型吗？</h1>
+<p>一份 360 张图的测试集上，线性模型答对 319 张，带隐藏层的模型答对 323 张。假如新增的错误恰好集中在一个数字上，换模型以后，某些邮编的识别率可能反而下降。</p>
+<h2>比较对象与控制条件</h2>
+<p>两组模型接收相同的 64 个像素值。基线直接计算十类得分，实验组先经过 32 个 tanh 隐藏单元。两组共享样本顺序和学习率安排。模型容量也随结构改变，因此实验无法单独估计非线性激活的作用。</p>
+<p>按原始顺序划出 1,200 张训练、237 张验证、360 张测试。各训练 12 轮，按验证集正确数选轮次，并列时选较早的一轮。三个随机种子各跑一次配对实验。</p>
+<table><tr><th>种子</th><th>基线答对</th><th>实验组答对</th><th>纠正</th><th>新增错</th></tr><tr><td>17</td><td>319</td><td>323</td><td>7</td><td>3</td></tr><tr><td>29</td><td>315</td><td>324</td><td>10</td><td>1</td></tr><tr><td>41</td><td>316</td><td>321</td><td>6</td><td>1</td></tr></table>
+<p>种子 17 对应的两列正确数相差 4，但有 10 张图的对错发生变化。两边都答对或都答错的图，对准确率差的贡献为零。</p>
+<h2>复算一次</h2>
+<p>下载<a href="predictions.csv" download>逐张预测记录（CSV）</a>，按 seed 筛选 17。每行一个样本，label 为标注，linear 和 hidden 为两种预测。先把两列预测分别与标注比较，再按标注数字分组。</p>
+<p><strong>用数字 8 检查你的计算。</strong>编号 1468 从错变对，1666 从对变错。两项相抵，这一类的正确数没有增加。若直接统计两列预测不同的次数，还会把两边都答错、却猜了不同数字的样本算进去。</p>
+<h2>这份证据还缺什么？</h2>
+<p>三个种子的平均增益为 6 张，约 1.67 个百分点。三次实验重复使用同一批图，不能把 1,080 行记录当成 1,080 个独立样本。当前结果支持在这批图上继续评估新模型。要推断它对陌生书写者的效果，还需按书写者划分数据，重新训练并测试。</p>
+<p class="credit">数据来自 E. Alpaydin 与 C. Kaynak 的 <a href="course.html#about">UCI 手写数字集与课程实验</a>。记录含三个随机种子下的模型输出，样本编号从零开始。</p></main><footer><a href="./">返回专题</a><a href="course.html#retrain">对照实验的训练方法 →</a></footer></body></html>
