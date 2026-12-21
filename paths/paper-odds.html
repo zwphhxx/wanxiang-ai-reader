@@ -1,12 +1,14 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报出九成把握，能认对九成吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 11 至 14 章</small><h1>报出九成把握，能认对九成吗？</h1><p class="credit">Guo 等 · ICML 2017　·　图 1 与第 4 节</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报出九成把握，能认对九成吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 11 至 14 章</small><h1>报出九成把握，能认对九成吗？</h1>
 <p>假设手写数字识别器把一个 8 读成了 9，给 9 的概率高达 93%。一次猜错就能断定它过于自信吗？即使每次报出的概率都很准，报 93% 的一百次里，也该有约七次猜错。</p>
 <h2>先给课程里的识字机分组</h2>
 <p>把带隐藏层的模型每次给出的最高概率记下来，按大小分成四组。第三行有 29 张图，模型平均报出 92.8% 的把握，实际认对了 25 张。</p>
 <table><tr><th>最高概率</th><th>平均把握</th><th>答对 / 总数</th><th>正确率</th></tr><tr><td>低于 80%</td><td>59.0%</td><td>31 / 60</td><td>51.7%</td></tr><tr><td>80% 至 90%</td><td>85.6%</td><td>23 / 27</td><td>85.2%</td></tr><tr><td>90% 至 95%</td><td>92.8%</td><td>25 / 29</td><td>86.2%</td></tr><tr><td>95% 以上</td><td>99.0%</td><td>244 / 244</td><td>100.0%</td></tr></table>
 <p class="credit"><a href="confidence.csv" download>下载 360 张手迹的预测与置信度</a>。课程实验，随机种子 17。分界值归入较高一组。这里按手迹数据重新分组，论文使用另一套数据和分组。</p>
 <p>25 除以 29 约为 86.2%，比模型报出的把握低了约 6.6 个百分点。可这一组再多认对两张，正确率就成了 93.1%。只凭这 29 张，还很难认定偏差有多稳定。</p>
-<h2>为什么论文图 1 同时给出样本量和正确率</h2>
-<p>论文把每组有多少张图画在上排，把实际答对的比例画在下排。沿用这个办法，把手迹分组的数量写在组名旁，下面两条色带分别表示模型报出的把握和答对的比例。</p>
+<h2>哪一组的偏差影响最大</h2>
+<p>Guo 等人比较了两个深度相差很大的网络。左列只有 5 层，右列有 110 层。两边做的都是把照片分成 100 类的题。先看右上角，最高的一根蓝柱靠近 1，说明这台网络有很多次都觉得自己几乎不会错。</p>
+<figure class="plate" style="max-width:510px"><img loading="lazy" width="939" height="940" src="media/guides/confidence.webp" alt="下排蓝柱表示每组实际答对的比例。右下角最靠右的蓝柱上方还空出一段红色，这一组的把握报高了。"><figcaption><b>图 1</b>　下排蓝柱表示每组实际答对的比例。右下角最靠右的蓝柱上方还空出一段红色，这一组的把握报高了。</figcaption></figure>
+<p>再对照左边。浅网络错得更多，报出的把握却和实际成绩比较接近。回到手迹实验，把同样的两项读数排在一起。</p>
 <figure class="comparison"><b>低于 80% · 60 张</b><div><span>把握</span><i><em style="width:59.0000%"></em></i><span>59%</span></div><div><span>答对</span><i><em style="width:51.7000%"></em></i><span>51.7%</span></div><b>80% 至 90% · 27 张</b><div><span>把握</span><i><em style="width:85.6000%"></em></i><span>85.6%</span></div><div><span>答对</span><i><em style="width:85.2000%"></em></i><span>85.2%</span></div><b>90% 至 95% · 29 张</b><div><span>把握</span><i><em style="width:92.8000%"></em></i><span>92.8%</span></div><div><span>答对</span><i><em style="width:86.2000%"></em></i><span>86.2%</span></div><b>95% 以上 · 244 张</b><div><span>把握</span><i><em style="width:99.0000%"></em></i><span>99%</span></div><div><span>答对</span><i><em style="width:100.0000%"></em></i><span>100%</span></div><figcaption>用本课数据复算。两条色带的满格都是 100%。同一组里第一条比第二条长，表示模型高估了自己。</figcaption></figure>
 <p>最后一组两条几乎一样长，却占了整批的三分之二以上。如果只算一次总分，前几组的偏差就容易被它盖过去。</p>
 <h2>只改把握，不换答案</h2>
@@ -16,7 +18,29 @@
 <p>每组先算平均把握和实际正确率相差多少，取绝对值，再按该组样本占比加权平均。这是论文里用的校准误差 ECE。手迹例子中，第三组对总误差的贡献约为 6.6 × 29 ÷ 360 = 0.53 个百分点。</p>
 <table><tr><th>原论文表 1</th><th>调温前</th><th>调温后</th></tr><tr><td>CIFAR-10</td><td>4.60%</td><td>0.83%</td></tr><tr><td>CIFAR-100</td><td>16.53%</td><td>1.26%</td></tr></table>
 <p>论文将置信度分为 15 组。两行都是 ResNet-110 的校准误差。两者都变小了，分类排名没有变。训练时更新权重矩阵的一行，可能把某一类推到第一名。调温只把所有类别的得分按同一比例缩放，解决不了名次排错的问题。</p>
-<p class="credit source">Guo 等 · ICML 2017<br><cite>On Calibration of Modern Neural Networks</cite><br>PMLR 70, 1321–1330</p></main>
+<p class="credit source">Guo 等 · ICML 2017<br><cite>On Calibration of Modern Neural Networks</cite><br>PMLR 70, 1321–1330　·　图 1、表 1 与第 4 节</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script>
 <footer><a href="lab.html">全部论文</a><a href="course.html#odds">回到课程 · 第 11 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']

@@ -1,16 +1,42 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读完所有样本，再改一次参数？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 4 至 7 章</small><h1>读完所有样本，再改一次参数？</h1><p class="credit">Bottou · COMPSTAT 2010　·　第 2 节，式 2 与随机更新</p>
-<p>如果每改一次温度探头的校准值，都要先读完一亿条记录，一天能试多少次？Bottou 把计算时间也算进了学习问题。拿到更多数据的同时，我们用来反复读每条记录的时间反倒少了。</p>
-<h2>先把论文里的一个梯度拆开</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读完所有样本，再改一次参数？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 4 至 7 章</small><h1>读完所有样本，再改一次参数？</h1>
+<p>Bottou 在论文里讨论了一个很实际的选择。预算只够把全部记录读一遍，程序可以等读完再改一次参数，也可以每读一条就改一次。哪种办法更早用上已经读到的信息？</p><p>论文用文本分类等任务测试训练速度。要弄清两种算法究竟差在哪儿，用三次温度测量就能把每一步算清楚。</p>
+<h2>校准温度计，往上调还是往下调</h2>
 <p>用课程中的三次读数做一个小实验。电压每升 1 伏，预测温度升 10 度。先只改截距 <var>b</var>，即每次预测都要加上的数。取 <var>b</var> = 0，误差按预测减实测计算。</p>
 <table><tr><th>电压</th><th>实测</th><th>预测</th><th>误差</th></tr><tr><td>1 V</td><td>11</td><td>10</td><td>−1</td></tr><tr><td>2 V</td><td>24</td><td>20</td><td>−4</td></tr><tr><td>3 V</td><td>31</td><td>30</td><td>−1</td></tr></table>
-<p>每条记录的损失取误差平方的一半。把截距增加一点 <var>h</var>，每项误差 <var>e</var> 都变成 <var>e</var> + <var>h</var>。展开平方，损失增加了 <var>eh</var> + <var>h</var>²/2。除以这一步的长度，让步长趋近零，剩下的就是 <var>e</var>。</p>
+<p>三次都报低了，应该把截距往上调。调多少，取决于损失对截距有多敏感。这里用误差平方的一半来计分，算起来方便。</p><p>把截距增加一点 <var>h</var>，每项误差 <var>e</var> 都变成 <var>e</var> + <var>h</var>。展开平方，损失增加了 <var>eh</var> + <var>h</var>²/2。除以这一步的长度，让步长趋近零，剩下的就是 <var>e</var>。</p>
 <h2>先平均，还是先走一步</h2>
 <p>原文式 2 先收齐每条记录的梯度再平均。上表平均为 −2。学习率取 0.5，新的截距为 0 − 0.5 × (−2) = 1。若随机抽一条就走，抽到第二条会走到 2，另两条只会走到 0.5。</p>
 <p>三个落点平均为 1。<strong>从同一个起点出发，均匀抽取一条，平均更新方向和全量更新相同。</strong>但连续走三步时，每一步都会换起点，走出来的结果通常不同。</p>
 <h2>同样读三条，算一遍就知道</h2>
 <p>按表中顺序逐条更新，截距先变成 0.5。第二次预测变为 20.5，误差 −3.5，截距升到 2.25。第三次预测变为 32.25，最后回到 1.625。全量更新只走了一步，停在 1。这个小例子展示计算次数的差别，不能靠一个次序就断定哪种算法总能更快收敛。</p>
+<h2>把五轮训练放在同一张图里</h2>
+<p>论文还比较了三种逐条更新的算法。看右图，横轴每走一格，表示全部训练数据又读过一遍。纵轴是测试时分错的百分比，越低越好。先沿着蓝色叉号看最初的一轮，再看后面四轮。</p>
+<figure class="plate" style="max-width:680px"><img loading="lazy" width="1268" height="498" src="media/guides/sgd.webp" alt="ALPHA 分类实验。右图蓝色的 ASGD 很快降到约 22%，此后变化小得多。左图按损失计分，下降也集中在开始阶段。"><figcaption><b>图 2</b>　ALPHA 分类实验。右图蓝色的 ASGD 很快降到约 22%，此后变化小得多。左图按损失计分，下降也集中在开始阶段。</figcaption></figure>
+<p>红线是普通随机梯度下降，蓝线的办法还把训练途中得到的多组参数取平均。逐条更新难免受眼前这条记录影响，取平均能减轻一部分来回波动。这张图比较的是三种随机方法，并没有给出全量训练的成绩。</p>
 <p class="credit">原论文给出一般更新规则。三组温度、固定斜率与学习率为课程演算。</p>
-<p class="credit source">Bottou · COMPSTAT 2010<br><cite>Large-Scale Machine Learning with Stochastic Gradient Descent</cite><br>10.1007/978-3-7908-2604-3_16</p></main>
+<p class="credit source">Bottou · COMPSTAT 2010<br><cite>Large-Scale Machine Learning with Stochastic Gradient Descent</cite><br>10.1007/978-3-7908-2604-3_16　·　第 2 节，式 2 与随机更新</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script>
 <footer><a href="lab.html">全部论文</a><a href="course.html#calibrate">回到课程 · 第 4 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']

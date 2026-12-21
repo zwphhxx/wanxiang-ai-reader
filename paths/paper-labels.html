@@ -1,14 +1,40 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>打乱标签，训练误差还能降到零吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 1 章</small><h1>打乱标签，训练误差还能降到零吗？</h1><p class="credit">Zhang 等 · ICLR 2017　·　图 1a、1c</p><p>假如把一本看图识字练习册的答案剪下来，打乱后贴回去，一张猫的照片可能配上“卡车”，另一张猫却配上“青蛙”。照着这本书练习，能把每一页都答对吗？</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>打乱标签，训练误差还能降到零吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 1 章</small><h1>打乱标签，训练误差还能降到零吗？</h1><p>给图片贴上随机抽来的标签，两张猫的照片就可能一张写着“卡车”，另一张写着“青蛙”。Zhang 等人真做了一次这样的实验。他们想知道，把几万张图片的答案全部打乱，网络还能把训练题做对多少。</p>
 <h2>为什么要故意给错答案</h2>
 <p>一台机器在训练集上全答对了。它可能认出了猫耳朵和胡须，也可能记住了这几万张照片各自的答案。只看训练成绩，两种解释都说得通。</p>
-<p>Zhang 等人保留 CIFAR-10 的图片，把训练标签随机化。这里有个关键细节。<strong>每张照片只抽一次答案，以后每轮都用这一个。</strong>这样，机器还有机会记住某张照片分到的词，但猫耳朵再也不能可靠地提示它该选哪个词。</p>
-<h2>训练时和考试时，分别发生了什么</h2>
-<table><tr><th>训练用的答案</th><th>训练错误率</th><th>新图片上的表现</th></tr><tr><td>原标签</td><td>0%</td><td>明显优于猜测</td></tr><tr><td>全部随机</td><td>0%</td><td>约九成答错</td></tr></table><p class="credit">图 1a、1c 与正文的对照结果，CIFAR-10 实验。测试用的标签始终保留原样。</p><p>真实标签和随机标签两组的训练损失最后都很低，后者花的时间更长。作者另行报告，网络最终连随机标签也能全部分对。损失和错题数是两种读数，曲线贴近底部只说明损失很小。</p>
-<p>图 1c 换了横轴。往右走，训练集中被随机改写的标签越来越多。纵轴也换成了新图片上的错误率。最右端接近九成错误。十个类别里，瞎猜平均也能对一成。</p>
+<p>研究用的是 CIFAR-10，一套分成十类的小照片。研究者让两组网络看同样的照片，一组用原来的答案，一组用随机抽出的答案。这里有个关键细节。<strong>每张照片只抽一次答案，以后每轮都用这一个。</strong>这样，机器还有机会记住某张照片分到的词，但猫耳朵再也不能可靠地提示它该选哪个词。</p>
+<h2>只用旧照片考试，两组都能拿满分</h2>
+<p>只跟两条线。蓝线用原来的标签，红线用打乱的标签。往右走，训练的步数增加。往下走，模型给指定答案的概率总体上越来越高，训练损失越来越低。</p>
+<figure class="plate" style="max-width:380px"><img loading="lazy" width="532" height="523" src="media/guides/fit.webp" alt="蓝线很快下降，红线在高处停了几千步，最后也降到了底部。横轴以千步为单位。"><figcaption><b>图 1a</b>　蓝线很快下降，红线在高处停了几千步，最后也降到了底部。横轴以千步为单位。</figcaption></figure>
+<p>作者同时核对了判错的张数。两种情况下，训练集上最后都能做到一张也不错。光看这个结果，分不出哪台网络学到了有用的东西。</p>
+<h2>换上新照片，差距才显出来</h2>
+<p>这次横轴表示训练时被随机改写的标签比例。左端全部保留，右端全部重抽。测试用的照片始终保留正确答案。纵轴改成认错的比例。</p>
+<figure class="plate" style="max-width:380px"><img loading="lazy" width="520" height="522" src="media/guides/test.webp" alt="三种网络的结果都向右上方靠拢。右边那条高为 0.9 的红色虚线，表示十选一随机猜测时约九成会错。"><figcaption><b>图 1c</b>　三种网络的结果都向右上方靠拢。右边那条高为 0.9 的红色虚线，表示十选一随机猜测时约九成会错。</figcaption></figure>
 <p>网络有本事把一套任意的答案记下来。至于正常训练时学到多少可以用在新图上的规律，仍要拿新图来量。</p>
 <h2>如果每轮都重新抽呢？</h2>
 <p>假如十个标签每次等可能地重新抽，机器即使记得上一轮给猫贴了“卡车”，下一轮猜中它的机会仍只有十分之一。原实验让答案固定，才有办法单独检验记忆能力。</p>
-<p class="credit source">Zhang 等 · ICLR 2017<br><cite>Understanding deep learning requires rethinking generalization</cite><br>arXiv 1611.03530</p></main>
+<p class="credit source">Zhang 等 · ICLR 2017<br><cite>Understanding deep learning requires rethinking generalization</cite><br>arXiv 1611.03530　·　图 1a、1c</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script>
 <footer><a href="lab.html">全部论文</a><a href="course.html#labels">回到课程 · 第 1 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']

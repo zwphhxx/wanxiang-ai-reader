@@ -58,3 +58,15 @@ main cite{font-family:Georgia,var(--serif)}
 .comparison em{background:var(--red)}
 .comparison div+div em{background:#308884}
 .comparison figcaption{margin-top:1.2em}
+.plate{margin:1.4em auto 1.7em}
+.plate img{display:block;width:100%;height:auto;background:white}
+.plate b{color:var(--red);white-space:nowrap;font-weight:600}
+main figure img[role=button]{cursor:zoom-in}
+#zoom{width:96vw;max-width:1440px;max-height:94dvh;background:var(--paper);padding:0;border:0;color:var(--ink)}
+#zoom::backdrop{background:#000b}
+#zoom form{text-align:right}
+#zoom button{font:16px var(--sans);background:none;color:inherit;border:0;cursor:pointer;padding:14px 20px}
+#zoom div{overflow:auto;max-height:calc(94dvh - 56px);overscroll-behavior:contain;background:white}
+#zoom img{display:block;min-width:100%;max-width:max(850px,100%);height:auto;margin:auto}
+#zoom .pixel{image-rendering:pixelated;width:100%;max-width:550px;min-width:0;background:black}
+html:has(#zoom[open]){overflow:hidden}

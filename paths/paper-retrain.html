@@ -1,13 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多认对四张，值得换模型吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 24 章</small><h1>多认对四张，值得换模型吗？</h1><p class="credit">Dietterich · Neural Computation 1998　·　McNemar 检验与重复训练</p><p>一份 360 张图的测试集上，线性模型答对 319 张，带隐藏层的模型答对 323 张。假如新增的错误恰好集中在一个数字上，换模型以后，某些邮编的识别率可能反而下降。</p>
-<h2>比较对象与控制条件</h2>
-<p>两组模型接收相同的 64 个像素值。基线直接计算十类得分，实验组先经过 32 个 tanh 隐藏单元。两组共享样本顺序和学习率安排。模型容量也随结构改变，因此实验无法单独估计非线性激活的作用。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多认对四张，值得换模型吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 24 章</small><h1>多认对四张，值得换模型吗？</h1><p>邮局准备换一台读邮编的机器。拿 360 张手写数字试了试，旧机器认对 319 张，新机器认对 323 张。翻到两张写着 8 的图片，才发现新机器也把原本认得的字读错了。</p>
+<figure class="digitsProof"><div class="digits"><img src="../6aa8fb6d2f92e3a4.png" alt="8，被旧模型看成了 9"><img src="../46db13f4f8278a8e.png" alt="8，被新模型看成了 7"></div><figcaption>两张都是 8。左边，旧模型认成 9，新模型改对了。右边，旧模型原本认对，新模型却改成了 7。取自课程实验，样本 1468 和 1666。</figcaption></figure>
+<p>只抽出这两张来算，两台机器都是一对一错。比较总分看不出它们在哪些图片上交换了胜负。Dietterich 讨论的配对检验，恰好从这些分出胜负的题开始。</p>
+<h2>让两台机器做同一张试卷</h2>
+<p>每个字只有 8 行 8 列，共 64 个亮度值。旧模型直接把这些数加权相加，给十个数字各打一个分。新模型在中间多算出 32 个笔画组合的信号，再用它们打分。两组共享样本顺序和学习率安排。模型容量也随结构改变，因此实验无法单独估计非线性激活的作用。</p>
 <p>按原始顺序划出 1,200 张训练、237 张验证、360 张测试。各训练 12 轮，按验证集正确数选轮次，并列时选较早的一轮。三个随机种子各跑一次配对实验。</p>
 <table><tr><th>种子</th><th>基线答对</th><th>实验组答对</th><th>纠正</th><th>新增错</th></tr><tr><td>17</td><td>319</td><td>323</td><td>7</td><td>3</td></tr><tr><td>29</td><td>315</td><td>324</td><td>10</td><td>1</td></tr><tr><td>41</td><td>316</td><td>321</td><td>6</td><td>1</td></tr></table>
 <p>种子 17 对应的两列正确数相差 4，但有 10 张图的对错发生变化。两边都答对或都答错的图，对准确率差的贡献为零。</p>
-<h2>复算一次</h2>
-<p>下载<a href="predictions.csv" download>逐张预测记录（CSV）</a>，按 seed 筛选 17。每行一个样本，label 为标注，linear 和 hidden 为两种预测。先把两列预测分别与标注比较，再按标注数字分组。</p>
+<h2>总分里少了哪几张图</h2>
+<p>看第一行。新模型纠正了七张，也新错了三张。七减三得到的是净增的四张，七加三得到的是两台机器分出胜负的十张。下文要用到这十张。</p>
 <p><strong>用数字 8 检查你的计算。</strong>编号 1468 从错变对，1666 从对变错。两项相抵，这一类的正确数没有增加。若直接统计两列预测不同的次数，还会把两边都答错、却猜了不同数字的样本算进去。</p>
-<p>三个种子下，实验组平均多认对 6 张，约 1.67 个百分点。三次用的都是同一批图，不能把 1,080 行记录当成 1,080 个独立样本。</p>
+<p><a href="predictions.csv" download>逐张预测记录（CSV）</a>里，每个随机种子对应一次训练。三个种子下，实验组平均多认对 6 张，约 1.67 个百分点。三次用的都是同一批图，不能把 1,080 行记录当成 1,080 个独立样本。</p>
 
 <h2>论文为什么先问能训练几次</h2>
 <p>假如两台识字机已经交货，邮局要比较手头这两台，在同一批新信上各考一次就能得到成对的结果。如果邮局打算每个月用新收到的信重练，关心的就是换一批训练样本之后，哪种训练办法更可靠。</p>
@@ -24,7 +26,29 @@
 <h2>邮局还有一笔账要算</h2>
 <p>假设纠正一封错信能省一次人工处理，但新增的错误都发生在加急件上，每件要多花三倍工夫。省下七份工夫，赔进去九份。即使新模型多认对四张，邮局也会犹豫。</p>
 <p>这是另设的成本条件。现有记录只列出数字和预测，没有加急件标记。若要按处理成本选模型，下一次试用时就得把这项信息一起记下来。</p>
-<p class="credit source">Dietterich · Neural Computation 1998<br><cite>Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms</cite><br>10.1162/089976698300017197</p></main>
+<p class="credit source">Dietterich · Neural Computation 1998<br><cite>Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms</cite><br>10.1162/089976698300017197　·　McNemar 检验与重复训练</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script>
 <footer><a href="lab.html">全部论文</a><a href="course.html#retrain">回到课程 · 第 24 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']

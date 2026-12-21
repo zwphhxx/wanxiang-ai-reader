@@ -1,14 +1,39 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋谱里的三千万个局面，来自几盘棋？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 17 至 19 章</small><h1>棋谱里的三千万个局面，来自几盘棋？</h1><p class="credit">Silver 等 · Nature 2016　·　策略网络与价值网络的训练</p>
-<p>同一张棋盘可以配两种答案。棋手下一步落在哪里，翻一页就知道。眼下这一方最后能不能赢，要翻到棋谱末尾。两种答案，适合的取样办法也不一样。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋谱里的三千万个局面，来自几盘棋？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 17 至 19 章</small><h1>棋谱里的三千万个局面，来自几盘棋？</h1>
+<p>AlphaGo 要从高手的棋谱里学下围棋。一页棋谱摊在面前，可以考它两道不同的题。棋手下一步落在哪里，翻一页就知道。眼下这一方最后能不能赢，要翻到棋谱末尾。两种答案，适合的取样办法也不一样。</p>
 <h2>先把一颗棋子拆开看</h2>
 <p>同一个交叉点可以同时属于“己方有子”和“这串子只剩一口气”两张特征图。一个神经元读取附近几格，把每个数乘上各自的权重再加起来。把同一组权重移到别处，就能在新位置找相同的局部棋形。后一层接收许多这样的结果，观察范围也跟着扩大。</p>
 <p>论文的监督策略网络预测高手下一手，完整特征下答对 57.0%，只用棋盘位置与落子历史时答对 55.7%。两者相差 1.3 个百分点。这里比的是预测人类落子，赢棋还得另测。</p>
+<h2>棋谱和自我对弈各教了什么</h2>
+<p>看左半幅底下的两张棋盘。左边是高手下过的棋，右边是程序自己下的棋。顺着箭头读，第一批棋教程序模仿高手落子，再让不同版本的程序彼此对弈，用输赢改进策略。对弈途中留下的局面，还能拿来训练另一张网络。</p>
+<figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="562" src="media/guides/policy.webp" alt="看右半幅最上方。策略网络给出一盘棋上各处的落子概率。价值网络把整个棋盘归结为一个数，估计这一方的胜负前景。"><figcaption><b>图 1</b>　看右半幅最上方。策略网络给出一盘棋上各处的落子概率。价值网络把整个棋盘归结为一个数，估计这一方的胜负前景。</figcaption></figure>
 <h2>一盘棋的结局只有一个</h2>
 <p>如果黑棋获胜，取这盘棋中几十个轮到黑方的相邻回合，都能配上相同的胜负答案。网络可能记住这场棋的特点，碰到新棋局却判断不好。论文记录了两次尝试。</p>
 <table><tr><th>训练材料</th><th>训练误差</th><th>测试误差</th></tr><tr><td>整盘棋的连续局面</td><td>0.19</td><td>0.37</td></tr><tr><td>自我对弈每局抽一处</td><td>0.226</td><td>0.234</td></tr></table>
 <p class="credit">原文价值网络训练段落。数值为均方误差，越小越好。第二组用了三千万个局面，各来自不同的一盘棋。</p>
 <p>第二次训练误差反而上升，测试误差却降了。两边的差距从 0.18 缩到 0.008。更换数据时，对局的来源也变了，不能把全部改善归功于少抽几步。要单独检验取样方式，可以从同一批自我对弈棋谱里抽出同样多的训练局面，仅改变每盘抽几步，另留整盘新棋测试。</p>
-<p class="credit source">Silver 等 · Nature 2016<br><cite>Mastering the game of Go with deep neural networks and tree search</cite><br>10.1038/nature16961</p></main>
+<p class="credit source">Silver 等 · Nature 2016<br><cite>Mastering the game of Go with deep neural networks and tree search</cite><br>10.1038/nature16961　·　策略网络与价值网络的训练</p></main><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script>
 <footer><a href="lab.html">全部论文</a><a href="course.html#neuron">回到课程 · 第 17 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
