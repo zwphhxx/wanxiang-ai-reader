@@ -1,4 +1,19 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>厨房秤为什么越称越不准？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第一卷　从观测中找规律</span><a href="explore.html#entry-scale">目录</a></header><main class="explorer"><article><h2><span class="chno">03</span> <span>厨房秤为什么越称越不准？</span></h2><p>一包面粉，袋上印着净重 500 克，倒进刚去过皮的碗里，秤上显示 510 克。单凭这一次称量，很难说多出来的 10 克是面粉，还是秤的误差。</p><p>手边有两台秤，放上同一枚 500 克的标准砝码，都显示 510 克。换上 100 克砝码，两台秤的读数就不同了。取下砝码，给空秤去皮，再称一次。</p><div class="bench"><label>砝码重量（克）<input type="range" min="0" max="500" value="500" step="50"></label><div class="scales"><div>秤甲 · 托盘重 10 克<b></b></div><div>秤乙 · 刻度偏高 2%<b></b></div></div><label><input type="checkbox"> 放砝码前先给空秤去皮</label><output aria-live="polite"></output></div>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>厨房秤为什么越称越不准？ · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+.bench summary{cursor:pointer;color:var(--red)}
+.bench input{accent-color:var(--red)}
+.bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
+.bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
+.scales,.shade{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:.8em 0;font-size:.88em}
+.scales b{display:block;font:600 clamp(22px,5vw,34px)/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.scales div+div{border-left:1px solid var(--line)}
+.shade i{height:6rem}
+.bench .strip{overflow:hidden;max-width:420px;margin:auto}
+.bench .strip img{width:300%;max-width:none;display:block}
+.sun{background:radial-gradient(circle,#ffdf8e,#e89032);width:9rem;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
+.sun i{aspect-ratio:1;border-radius:50%;background:#222}
+.pass{background:var(--line);height:.75em}
+.pass i{display:block;background:var(--red);height:100%}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第一卷　从观测中找规律</span><a href="explore.html#entry-scale">目录</a></header><main class="explorer"><article><h2><span class="chno">03</span> <span>厨房秤为什么越称越不准？</span></h2><p>一包面粉，袋上印着净重 500 克，倒进刚去过皮的碗里，秤上显示 510 克。单凭这一次称量，很难说多出来的 10 克是面粉，还是秤的误差。</p><p>手边有两台秤，放上同一枚 500 克的标准砝码，都显示 510 克。换上 100 克砝码，两台秤的读数就不同了。取下砝码，给空秤去皮，再称一次。</p><div class="bench"><label>砝码重量（克）<input type="range" min="0" max="500" value="500" step="50"></label><div class="scales"><div>秤甲 · 托盘重 10 克<b></b></div><div>秤乙 · 刻度偏高 2%<b></b></div></div><label><input type="checkbox"> 放砝码前先给空秤去皮</label><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);let a=x+(el('[type=checkbox]').checked?0:10),b=x*102/100;
         el('b').textContent=a+' g';el('div+div b').textContent=b+' g';

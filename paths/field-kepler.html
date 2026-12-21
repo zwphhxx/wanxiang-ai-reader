@@ -1,4 +1,19 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第八颗行星藏在哪儿？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第一卷　从观测中找规律</span><a href="explore.html#entry-field-kepler">目录</a></header><main class="explorer"><article><h2><span class="chno">01</span> <span>第八颗行星藏在哪儿？</span></h2><p>开普勒 90 的第八颗行星，藏在望远镜早已传回地球的观测记录里。恒星每隔约 14.4 天就会暗一点。此前，天文学家已经从同一颗恒星的亮度变化中认出了另外七颗行星。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第八颗行星藏在哪儿？ · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+.bench summary{cursor:pointer;color:var(--red)}
+.bench input{accent-color:var(--red)}
+.bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
+.bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
+.scales,.shade{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:.8em 0;font-size:.88em}
+.scales b{display:block;font:600 clamp(22px,5vw,34px)/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.scales div+div{border-left:1px solid var(--line)}
+.shade i{height:6rem}
+.bench .strip{overflow:hidden;max-width:420px;margin:auto}
+.bench .strip img{width:300%;max-width:none;display:block}
+.sun{background:radial-gradient(circle,#ffdf8e,#e89032);width:9rem;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
+.sun i{aspect-ratio:1;border-radius:50%;background:#222}
+.pass{background:var(--line);height:.75em}
+.pass i{display:block;background:var(--red);height:100%}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第一卷　从观测中找规律</span><a href="explore.html#entry-field-kepler">目录</a></header><main class="explorer"><article><h2><span class="chno">01</span> <span>第八颗行星藏在哪儿？</span></h2><p>开普勒 90 的第八颗行星，藏在望远镜早已传回地球的观测记录里。恒星每隔约 14.4 天就会暗一点。此前，天文学家已经从同一颗恒星的亮度变化中认出了另外七颗行星。</p>
 <figure class="photo"><img src="media/kepler.jpg" alt="开普勒 90 系统八颗行星的艺术想象图"></figure><section id="scene-1"><h3><span class="secno">1.1</span> 天文学家给机器看什么</h3><p>示意图里，从左边的恒星往右数，第三颗就是开普勒 90i。望远镜当初传回来的却是一长串时间和亮度。行星正好从恒星前方经过时，会挡掉一点光。研究人员从过去的观测中找出约一万五千个已经核查过的信号。有些来自行星，有些只是看起来很像。每条记录旁边的判断，才是给机器的答案。</p></section><section id="scene-2"><h3><span class="secno">1.2</span> 让几次微弱的变暗叠在一起</h3><p>开普勒 90i 绕恒星一周约需 14.4 天。假如按这个时间间隔，把亮度记录一段段叠起来，同一颗行星留下的浅坑就有机会重合。偶尔出现的波动，位置却未必相同。寻找未知行星时，先要从记录里试出可能的周期。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/transit.jpg"><img loading="lazy" width="720" height="405" src="media/transit.webp" alt="行星经过恒星前方，观测到的亮度随之降低再恢复"></picture></figure></section><section id="scene-3"><h3><span class="secno">1.3</span> 把浅坑放大</h3><p>如果把整个周期挤进一张小图，一次短暂的凌日可能只剩下一个点。研究者给同一条记录做了两种取景。一张保留整圈，另一张放大变暗前后的一小段。细看坑底的宽窄，再看半圈之外有没有另一次变暗，有助于排查两颗恒星互相遮挡的情形。</p></section><section id="scene-4"><h3><span class="secno">1.4</span> 星光少了一点，行星有多大</h3><p>为了算得简单，先假设恒星表面处处一样亮，行星又完整地移到了星面以内。挡住百分之一的光，大致相当于遮住百分之一的圆面。圆的面积跟半径的平方成正比，所以行星半径约是恒星的十分之一。</p><div class="bench"><label>行星半径占恒星半径的比例<input type="range" min="1" max="20" value="10" step="1"></label><div class="sun"><i></i></div><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);el('i').style.width=x+'%';out.textContent='半径比 '+x+'%，挡住圆面面积的 '+Number((x*x/100).toFixed(2))+'%。假设恒星表面亮度均匀，行星完全进入圆面。'}
