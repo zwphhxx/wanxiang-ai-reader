@@ -1,0 +1,36 @@
+main figure.lessonPlot,main article figure.lessonPlot{display:block;width:100%;max-width:500px;background:transparent;margin:1.65em auto;padding:0;overflow:visible;border:0}
+main figure.lessonPlot svg,main .experiment svg{display:block;width:100%;max-width:500px;height:auto;margin:auto;background:#f1f1e9;color:#233734;border-radius:3px;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main figure.lessonPlot figcaption{display:block;background:none;color:inherit;font:15px/1.72 system-ui,sans-serif;opacity:.87;margin:.65em 0;padding:0}
+.lessonPlot svg text,.experiment svg text{font-family:system-ui,sans-serif;letter-spacing:0}
+main article .experiment{background:none;padding:1em 0;border:0;margin:1em auto 2em;max-width:500px}
+main .experiment .paramRow{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center;margin:.5em 0}
+main article .experiment button{background:none;color:inherit;opacity:.75;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.55em .28em;font:inherit;margin:0;min-height:44px}
+main article .experiment button[aria-pressed=true]{opacity:1;color:inherit;font-weight:bold;border-color:#bc5d36}
+main article .experiment output{font:inherit;line-height:1.75;min-height:3.5em}
+main .lessonPlot button,main .experiment .playback{float:right;color:inherit;font:14px/1.65 system-ui;border:0;background:none;padding:0 0 0 12px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:24px}
+main .lessonPlot button{margin:0}
+main .lessonPlot figcaption:after{content:'';display:block;clear:both}
+main .theory{color:inherit;font-size:1em}
+main .theory .proof{font:1.11em/1.85 'STIX Two Math','Times New Roman',serif;padding:.55em 0;text-align:center;overflow-wrap:anywhere;color:inherit}
+main .theory .proof math{font-size:1.05em}
+main .theory h2{margin:1.9em 0 .55em}
+main .theory .by,main .chapterNote{font:15px/1.75 system-ui;color:inherit;opacity:.78}
+main .theory a{color:inherit;text-underline-offset:4px}
+main .theory .studyRef{border-top:1px solid #a59a8880;padding:1em 0;font:15px/1.7 system-ui}
+main.journal .volumeBrief{font:16px/1.8 system-ui;margin:.7em 0 1em}
+main.journal .topicrow{display:flex;gap:1em;align-items:baseline}
+main.journal .topicrow i{font:16px Georgia;color:#99502b}
+main.journal .topicrow span{min-width:0}
+main.journal .topicrow b{display:block;margin-bottom:.15em}
+main.journal .topicrow em{font:15px/1.65 system-ui;color:inherit;opacity:.8}
+@media(max-width:480px){main article .experiment .paramRow{gap:0 8px;font-size:14px}main figure.lessonPlot figcaption{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.lessonPlot svg g.enter{animation:reveal .55s ease-out both}@keyframes reveal{from{opacity:.15;transform:translateY(4px)}to{opacity:1;transform:none}}}
+main article figure.evidenceTable{margin:1.75em auto;max-width:570px;background:none}
+main .evidenceTable table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}
+main .evidenceTable :is(td,th,caption){text-align:left;padding:10px 5px;border:0;border-bottom:1px solid #86877460;background:transparent;color:inherit;overflow-wrap:anywhere}
+main .evidenceTable caption{font:bold 1.12em/1.5 var(--serif);text-align:left}
+main .evidenceTable thead th{color:#096961}
+main .evidenceTable figcaption{font:14px/1.72 system-ui;margin-top:.8em;color:inherit;opacity:.8}
+main article .experiment .paramRow button[aria-pressed="true"]{background:transparent;color:inherit;border-color:#b85635}
+main .lessonPlot figcaption.reading{clear:both}
+main .experiment .paramRow{min-height:45px}
