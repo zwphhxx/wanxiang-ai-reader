@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今天就吃，还是再放两天？ · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分类的边界 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,31 +13,37 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>日常小实验</span><a href="explore.html#entry-fruit">目录</a></header><main class="explorer"><article><h1>今天就吃，还是再放两天？</h1><p>果园要把桃子分两批。一批今天就送到附近的店，另一批得坐两天车。只看颜色，红透了的有些还很硬。只看软硬，有些碰伤的桃子又会被当成熟桃。</p><p>假设每个桃子都测两次，记下果皮有多红、轻轻一压能陷下去多少。把红的程度从左往右排，把压痕的深浅从下往上排。一只桃子就有了自己的位置。</p><h2 class="subhead">先尝一批，再来画线</h2><p>从每个位置附近挑几只切开尝。适合今天吃的，给它们画实心点，还需要放两天的画空心点。下面这段动画用两种点演示怎样移动分界线。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../84bd3a2ab2c15403.jpeg"><img loading="lazy" src="../1bc5eb6fb14e3cb6.webp" alt="先挑一个靠近绿线的点。线转过去时，这个点本身没有动，判断却变了。"></picture></figure><p>一只已经很红的桃子，哪怕还稍硬，也可能被分到今天吃的一边。另一只颜色浅，压痕得更深些才行。线倾斜的程度，恰好说明颜色可以抵得上多少软硬差别。</p><details class="bench"><summary>果园的试吃记录</summary><p>假设同样红、同样软的十只桃子里，七只熟了，三只有碰伤。只凭这两项读数，十只桃子在图上叠成一个点。分界线从哪边绕过去，都得把它们一起送走。增加一次碰伤检查，才可能把其中三只挑出来。</p></details><h2 class="subhead">切开的两只桃子</h2><p>最麻烦的情形是两只桃子读数完全一样。切开才发现，一只甜而多汁，另一只皮下有一块碰伤。图里两个点正好重叠。</p><p>换一条弯曲的线也分不开它们。也许该再测一次，把桃子转过半圈，在另一侧轻压。两侧都软和只有一侧软，终于能在记录里区别开了。</p></article></main><footer><a href="explore.html#entry-fruit">全部故事</a><a href="mail.html">分拣员省下的 145 秒 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>预测与决策</span><a href="explore.html#entry-fruit">目录</a></header><main class="explorer"><article><h1>分类的边界</h1><p>果园要把桃子分两批。一批今天就送到附近的店，另一批得坐两天车。只看颜色，红透了的有些还很硬。只看软硬，有些碰伤的桃子又会被当成熟桃。</p><p>假设每个桃子都测两次，记下果皮有多红、轻轻一压能陷下去多少。把红的程度从左往右排，把压痕的深浅从下往上排。一只桃子就有了自己的位置。</p><h2 class="subhead">先尝一批，再来画线</h2><p>从每个位置附近挑几只切开尝。适合今天吃的，给它们画实心点，还需要放两天的画空心点。下面这段动画用两种点演示怎样移动分界线。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../84bd3a2ab2c15403.jpeg"><img loading="lazy" src="../1bc5eb6fb14e3cb6.webp" alt="先挑一个靠近绿线的点。线转过去时，这个点本身没有动，判断却变了。"></picture></figure><p>一只已经很红的桃子，哪怕还稍硬，也可能被分到今天吃的一边。另一只颜色浅，压痕得更深些才行。线倾斜的程度，恰好说明颜色可以抵得上多少软硬差别。</p><h3>果园的试吃记录</h3><p>假设同样红、同样软的十只桃子里，七只熟了，三只有碰伤。只凭这两项读数，十只桃子在图上叠成一个点。分界线从哪边绕过去，都得把它们一起送走。增加一次碰伤检查，才可能把其中三只挑出来。</p><h2 class="subhead">切开的两只桃子</h2><p>最麻烦的情形是两只桃子读数完全一样。切开才发现，一只甜而多汁，另一只皮下有一块碰伤。图里两个点正好重叠。</p><p>换一条弯曲的线也分不开它们。也许该再测一次，把桃子转过半圈，在另一侧轻压。两侧都软和只有一侧软，终于能在记录里区别开了。</p></article></main><footer><a href="explore.html#entry-fruit">探索目录</a><a href="mail.html">自动分拣的代价 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

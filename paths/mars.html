@@ -1,60 +1,54 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谁在给火星车带路？ · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
-.bench input{accent-color:var(--red)}
-.bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
-.bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
-.scales,.shade{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:.8em 0;font-size:.88em}
-.scales b{display:block;font:600 clamp(22px,5vw,34px)/1.6 var(--sans);font-variant-numeric:tabular-nums}
-.scales div+div{border-left:1px solid var(--line)}
-.shade i{height:6rem}
-.bench .strip{overflow:hidden;max-width:420px;margin:auto}
-.bench .strip img{width:300%;max-width:none;display:block}
-.sun{background:radial-gradient(circle,#ffdf8e,#e89032);width:9rem;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
-.sun i{aspect-ratio:1;border-radius:50%;background:#222}
-.pass{background:var(--line);height:.75em}
-.pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>火星车的路径规划 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>远方的眼睛</span><a href="explore.html#entry-mars">目录</a></header><main class="explorer"><article><h1>谁在给火星车带路？</h1>
-<p>2025 年 12 月 10 日，毅力号在火星上走了 246 米。地球上的工程师把行车记录叠在卫星照片上，得到了下面这张图。紫红线是出发前定的路线，橙线是车轮实际走过的路。</p>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>预测与决策</span><a href="explore.html#entry-mars">目录</a></header><main class="explorer"><article><h1>火星车的路径规划</h1>
+<p>图上有两条路线。紫红色的那条，是语言模型 Claude 在地球上协助规划的。橙色的那条，是毅力号在火星上实际走过的。2025 年 12 月 10 日这段 246 米的行程里，两条线有时分开，过一会儿又合到了一起。</p>
 <figure class="photo"><img src="media/route.png" width="1366" height="1019" alt="杰泽罗陨石坑边缘的轨道影像上，橙色行迹与紫红色规划路线局部错开"></figure>
-<h2 class="subhead">在地球上选好途经点</h2>
+<h2 class="subhead">先定途经点，再选车轮走的路</h2>
 <p>给毅力号安排一天的行程，工程师通常要对着地形图，找出车子能穿过去的空隙，再选几个沿途要经过的位置。两个位置之间隔着一片沙地还是一块斜坡，关系到这辆车能不能安全抵达。</p>
 <p>这次，工程师把轨道照片和坡度资料交给了能读图的语言模型 Claude。它标出可能有危险的地形，选出一串途经点。工程师先在地球上用虚拟的毅力号试走，检查通过，才把指令发往火星。</p>
-<p>可卫星拍到的路面，哪有车前的相机看得细？下面是按当天行驶记录重现的画面，浅蓝色标出走过的路，黑线是备选路线。留意车头前方那些弯曲的黑线。</p>
+<p>车到了跟前，两块岩石之间到底能不能过，得靠车上的相机重新判断。下面是按当天行驶记录重现的画面，浅蓝色标出走过的路，黑线是备选路线。留意车头往前挪的时候，黑线如何随之改变。</p>
 <figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/still.jpg"><img loading="lazy" src="media/drive.webp" width="800" height="450" alt="毅力号前方出现多条候选路径，车轮后留下浅蓝色轨迹"></picture></figure>
-<p>车子驶向下一个途经点时，车载导航系统会根据眼前的地形选路。两条线分开，单凭这一点还不能说车走错了。要查清某一次绕行的原因，得把那一刻车前的地形和它考虑过的几条路线对起来看。</p>
+<h2 class="subhead">一条绕远的路为什么更好</h2>
+<p>假设前面有三条路。直走 8 米，但两块岩石间的空隙比车身还窄。左转走 10 米，坡很陡。右转走 12 米，地面平坦。要是只比距离，第一条最短，偏偏车过不去。</p>
+<p>做路径规划，先要把“不能走”和“不太想走”分开。过窄的路直接排除。对剩下两条，假设每走一米计一分，爬这段陡坡另加五分，分数越低越好。左路是 15 分，右路是 12 分。把陡坡的代价改成一分，选出来的就会是左路。</p>
+<p>这里的分数是举例用的。真要解释图上某一次转弯，还得查当时车载相机拍到了什么、系统考虑过哪些走法。相机把地形变化告诉程序，这一步叫感知。程序据此重新比较可行的路线，这一步叫重新规划。只发来几个途经点，车就能一边走一边做这两件事。</p>
 
-<details class="bench"><summary>在路线图上找一次绕行</summary><p>沿橙线找到它离开紫红线、随后又靠近的一段。路线图能告诉我们车在哪里转了弯。想知道它为什么转弯，还得查当时车载相机拍下的地形和备选路径。</p></details><h2 class="subhead">一块岩石，哪里值得多看几秒？</h2>
+<h2 class="subhead">一块岩石，哪里值得多看几秒？</h2>
 <figure class="photo"><img loading="lazy" src="media/arm.jpg" width="1280" height="960" alt="毅力号机械臂末端的白色 PIXL 仪器"></figure>
 <p>科学家选好一块岩石，机械臂把仪器送到岩面跟前。接下来，即使只查一块邮票大小的地方，也要测上千个点。每个点都多测几秒，整趟检查就得多花上好几十分钟。</p>
 <figure class="photo"><img loading="lazy" src="media/rock.jpg" width="1280" height="848" alt="Thunderbolt Peak 岩面照片上叠有密集的蓝色测点"></figure>
 <p>假如研究的是火星上的水，科学家会特别留心碳酸盐。扫描途中，一旦某个点的读数显出这类矿物的特征，仪器就可以在那里多停一会儿，收集更充分的信号。等地球上的人看到数据再决定，探头可能早已移开了。</p>
 <p>这两次决定相差很远。选路时，车子得判断几米外哪一段能走。分析岩石时，探头只挪一点点，程序就得判断眼下这个点值不值得再测几秒。</p>
 
-</article></main><footer><a href="explore.html#entry-mars">全部故事</a><a href="field-kepler.html">第八颗行星 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+</article></main><footer><a href="explore.html#entry-mars">探索目录</a><a href="field-go.html">AlphaGo 的两种预测 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

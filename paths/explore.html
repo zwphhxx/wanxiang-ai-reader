@@ -1,25 +1,31 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探索 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探索 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>探索</span></header><main class="journal"><h1>人工智能漫游</h1><section><h2>远方的眼睛</h2><a id="entry-mars" href="mars.html"><img src="media/arm.jpg" alt=""><span><b>谁在给火星车带路？</b>地球上的工程师圈好了路标。到了火星，两块石头之间的那道缝，还得由车自己判断能不能过。</span></a><a id="entry-field-kepler" href="field-kepler.html"><img src="media/kepler.jpg" alt=""><span><b>第八颗行星</b>同一颗恒星，每隔十四天多就会暗一点。</span></a><a id="entry-earth" href="earth.html"><span><b>从太空寄来的无名照片</b>知道快门按下时空间站在哪里，为什么还会把照片的位置标错两千多公里？</span></a></section><section><h2>照片里的线索</h2><a id="entry-field-wild" href="field-wild.html"><span><b>羚羊走出镜头以后</b>相机拍了三张，志愿者只填了一份记录。</span></a><a id="entry-edge" href="edge.html"><span><b>锐化一张模糊的照片</b>字迹清楚了，纸上的灰尘也跟着显眼起来。</span></a><a id="entry-story" href="story.html"><span><b>信封上的两个字</b>先认一认这两张手迹，再揭开档案里的答案。</span></a><a id="entry-fork" href="fork.html"><span><b>8 和 9 共用的那个圈</b>要让机器少认错几个 9，削弱这笔墨迹的作用会怎样？</span></a></section><section><h2>日常小实验</h2><a id="entry-scale" href="scale.html"><span><b>厨房秤多出来的十克</b>同一枚砝码，两台秤报出同样的数，毛病却出在不同地方。</span></a><a id="entry-fruit" href="fruit.html"><span><b>今天就吃，还是再放两天？</b>果皮的颜色和手指留下的压痕，能替人尝出几分熟？</span></a><a id="entry-mail" href="mail.html"><span><b>分拣员省下的 145 秒</b>少检查 29 个字，算上把信追回来的时间，这笔账还划算吗？</span></a></section><section><h2>棋局和意外</h2><a id="entry-field-go" href="field-go.html"><img src="media/go.jpg" alt=""><span><b>首尔，第二局第 37 手</b>围棋程序估计，职业棋手几乎不会把子落在这里。随后，它自己下在了这里。</span></a><a id="entry-valley" href="valley.html"><span><b>同一段程序跑了两遍</b>照片一张没换，程序也一行没改，两次训练却从不同的地方出发。</span></a></section></main><footer><a href="./">返回万象</a><a href="sources.html">资料与图片</a></footer></body></html>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>探索</span></header><main class="journal"><h1>图解人工智能</h1><section><h2>语言模型</h2><a id="entry-chatgpt" href="chatgpt.html"><span><b>ChatGPT 怎样写出一句话</b>同一句话，换一个字，后半句的写法也跟着变了。</span></a><a id="entry-transformer" href="transformer.html"><span><b>Transformer 怎样读懂上下文</b>“苹果”出现在果园和维修单里，含义有什么不同？</span></a></section><section><h2>神经网络与训练</h2><a id="entry-backprop" href="backprop.html"><span><b>反向传播怎样算出每个权重的影响</b>预测值多了两度，两个参数该各调多少？</span></a><a id="entry-fork" href="fork.html"><span><b>神经元的两条出路</b>8 和 9 都有一个圈。一笔墨迹同时影响两个判断。</span></a><a id="entry-valley" href="valley.html"><span><b>训练的起点</b>用同一批照片训练两次，为什么结果会不同？</span></a><a id="entry-scale" href="scale.html"><span><b>线性回归与校准</b>厨房秤多报了十克，换个重一点的砝码再称一次。</span></a></section><section><h2>图像识别</h2><a id="entry-field-wild" href="field-wild.html"><span><b>给照片贴标签</b>羚羊只在第一张照片里露了面，志愿者却给三张照片填了同一个答案。</span></a><a id="entry-edge" href="edge.html"><span><b>边缘检测</b>照片上的字迹变清楚了，纸上的灰尘也跟着显眼起来。</span></a><a id="entry-earth" href="earth.html"><span><b>图像配准</b>怎样把航天员拍到的河口对准地图？</span></a><a id="entry-story" href="story.html"><span><b>手写数字识别</b>两张模糊的手迹，两台机器给出了不同的答案。</span></a></section><section><h2>预测与决策</h2><a id="entry-mars" href="mars.html"><span><b>火星车的路径规划</b>路标由地球发来，绕过石头的那一步由谁决定？</span></a><a id="entry-field-go" href="field-go.html"><span><b>AlphaGo 的两种预测</b>职业棋手很少走的一步，为什么值得下？</span></a><a id="entry-field-kepler" href="field-kepler.html"><span><b>从星光里筛选行星信号</b>每隔十四天多，恒星就暗一点。还有什么会留下相似的痕迹？</span></a><a id="entry-fruit" href="fruit.html"><span><b>分类的边界</b>一只桃子，又红又软，熟透了还是碰伤了？</span></a><a id="entry-mail" href="mail.html"><span><b>自动分拣的代价</b>少检查 29 个字，算上把信追回来的时间，还划算吗？</span></a></section></main><footer><a href="./">返回万象</a><a href="sources.html">资料与图片</a></footer></body></html>

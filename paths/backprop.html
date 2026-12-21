@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>反向传播怎样算出每个权重的影响 · 万象</title><link rel="stylesheet" href="press.css"><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
+.journal section+section{margin-top:2.4em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
+.explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>神经网络与训练</span><a href="explore.html#entry-backprop">目录</a></header><main class="explorer"><article><h1>反向传播怎样算出每个权重的影响</h1><p>一支温度探头给出读数 2。程序先把它乘以 3，再乘以 1，报出 6 度。旁边的温度计却只有 4 度。两次乘法都能改变结果，改哪一个更管用？</p>
+<p>把第一个乘数从 3 加到 3.1，结果从 6 变成 6.2。把它还原，再把第二个乘数从 1 加到 1.1，结果变成 6.6。同样加了 0.1，第二处的影响是第一处的三倍。</p>
+<h2 class="subhead">把影响从最后一步往回算</h2>
+<p>把两个可调的乘数叫作权重。为了衡量预测偏了多少，取差值的平方再除以 2，称为损失。现在预测高了 2 度，损失就是 2。要让损失降低，需要知道它随各个权重变化的快慢，也就是梯度。</p>
+<figure class="motion"><svg role="img" aria-label="输入二，先乘三再乘一得到六。反向计算得两个梯度为四和十二。更新后输出更接近四。" viewBox="0 0 340 185"><g class="step"><text x="170" y="25" class="accent">预测值比实测值高 2</text><circle class="track" cx="45" cy="88" r="36"/><text x="45" y="94" class="">2</text><circle class="track" cx="170" cy="88" r="36"/><text x="170" y="94" class="">× 3</text><circle class="track" cx="295" cy="88" r="36"/><text x="295" y="94" class="">× 1</text><path class="flow" d="M82 88h51"/><text x="107" y="78" class="accent">→</text><path class="flow" d="M207 88h51"/><text x="232" y="78" class="accent">→</text><text x="170" y="162" class="">2 × 3 × 1 = 6</text></g><g class="step"><text x="170" y="25" class="accent">从右向左算梯度</text><circle class="track" cx="45" cy="88" r="36"/><text x="45" y="94" class="">输入</text><circle class="track" cx="170" cy="88" r="36"/><text x="170" y="94" class="">4</text><circle class="track" cx="295" cy="88" r="36"/><text x="295" y="94" class="">12</text><path class="flow" d="M133 88h-51"/><text x="107" y="78" class="accent">←</text><path class="flow" d="M258 88h-51"/><text x="232" y="78" class="accent">←</text><text x="170" y="162" class="">先算第二个权重，再算第一个</text></g><g class="step"><text x="170" y="25" class="accent">两个权重各减去梯度的百分之一</text><circle class="track" cx="45" cy="88" r="36"/><text x="45" y="94" class="">2</text><circle class="track" cx="170" cy="88" r="36"/><text x="170" y="94" class="">× 2.96</text><circle class="track" cx="295" cy="88" r="36"/><text x="295" y="94" class="">× 0.88</text><path class="flow" d="M82 88h51"/><text x="107" y="78" class="accent">→</text><path class="flow" d="M207 88h51"/><text x="232" y="78" class="accent">→</text><text x="170" y="162" class="">2 × 2.96 × 0.88 ≈ 5.21</text></g></svg><figcaption class="legend">从左向右算预测，从右向左算梯度。最后一幅用更新后的两个权重再做一次预测。</figcaption></figure>
+<p>先看输出。预测值多出一点点，记作 δ，损失就从 2 变成 (2 ＋ δ)² ÷ 2。展开来是 2 ＋ 2δ ＋ δ² ÷ 2。当 δ 很小时，最后一项比前一项小得多。因此在这里，预测值每变动一点，损失大约变动两倍那么多。</p>
+<h2 class="subhead">第二个权重的梯度为什么是 12</h2>
+<p>进入第二次乘法的数已经是 6。第二个权重增加一点，预测值就增加六倍那么多。再乘上刚算出的 2，得到损失对第二个权重的变化率 12。</p>
+<p>再往前走，第二个权重现在等于 1，传回去的变化率仍是 2 × 1。第一次乘法的输入是 2，所以第一个权重的梯度是 2 × 1 × 2，等于 4。沿途把各步的变化率乘起来，就是微积分里的链式法则。</p>
+<h2 class="subhead">算出梯度以后</h2>
+<p>选 0.01 作步长。两个权重同时减去各自梯度的百分之一，从 3 和 1 变成 2.96 和 0.88。重新预测得到约 5.21 度，损失从 2 降到了约 0.73。反向传播负责算出 4 和 12，利用它们修改权重的这一步叫梯度下降。</p>
+<p>这个例子只有两个乘数，合成一个也行。神经网络里常有许多条路径共用前面的一步。各条路径传回的影响可以先相加，再往前算一次。即使有上百万个权重，也用不着把它们逐个改一遍、每改一个就重跑整个网络。</p></article></main><footer><a href="explore.html#entry-backprop">探索目录</a><a href="fork.html">神经元的两条出路 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<script>
+(() => {
+ const box=document.getElementById('zoom'),pane=box.querySelector('div')
+ document.querySelectorAll('main figure img').forEach(img=>{
+   img.tabIndex=0
+   img.setAttribute('role','button')
+   img.setAttribute('aria-label','放大图片，'+img.alt)
+   const open=()=>{
+     const full=new Image()
+     full.src=img.currentSrc||img.src
+     full.alt=img.alt
+     if(img.closest('.digits'))full.className='pixel'
+     pane.replaceChildren(full)
+     box.showModal()
+     pane.scrollTo(0,0)
+   }
+   img.onclick=open
+   img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+ })
+ box.onclick=e=>{if(e.target===box)box.close()}
+})()
+</script><script>(() => {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const visible=new Set();
+function sync(){for(const el of document.querySelectorAll('.motion')) el.classList.toggle('playing',visible.has(el)&&!reduce.matches&&!document.hidden)}
+const observer=new IntersectionObserver(list=>{for(const item of list) if(item.isIntersecting)visible.add(item.target);else visible.delete(item.target);sync()},{threshold:.15});
+document.querySelectorAll('.motion').forEach(el=>observer.observe(el));
+reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)
+})()</script></body></html>

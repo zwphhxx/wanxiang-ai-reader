@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从太空寄来的无名照片 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图像配准 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,31 +13,37 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>远方的眼睛</span><a href="explore.html#entry-earth">目录</a></header><main class="explorer"><article><h1>从太空寄来的无名照片</h1><p>航天员从国际空间站斜着拍下海岸。根据快门按下的时间，地面人员能查到空间站当时的位置。若把这个位置直接标给照片，海岸很可能会被标到大洋中央。</p><figure class="photo"><img src="media/earth.webp" alt="黄点在空间站正下方，红点在镜头朝向的远处。"></figure><p>图中黄点是空间站正下方的位置，红点是镜头对准的地方。两地相隔约 2,500 公里。长焦镜头只拍下了一小段海岸，档案员要在地图上找出与它相符的轮廓。</p><h2 class="subhead">哪一道弯能认出一座城</h2><p>假设照片里有条河。把一段笔直的河道拿到地图上比，一路上下游都差不多。换一处河湾，旁边恰好有座小岛，岛的尖端又对着一条支流。三个位置得同时对上，能选的地方一下少了许多。</p><p>让电脑配准照片时，也可以先找这样的一组对应点。照片可能倒着拍，地图通常朝北。找到第一对点，只知道两处应该重合。再找到一对相距较远的点，就能估计照片要转多少、缩多小。斜着拍还会近大远小，得靠更多位置校正。</p><details class="bench"><summary>如果只认出了河口</summary><p>在一张透明纸上描出河道，把河口按在地图上。纸还能绕着指尖转。再让上游的一座桥对准地图上的桥，纸的朝向就定了。假如这时岛尖偏了很远，得检查比例尺，或重新核实桥的位置。</p></details><h2 class="subhead">同一座城市，白天和夜晚</h2><p>白天清楚的河流入夜后只剩一片暗色，穿城的道路倒亮起来了。拿白天的卫星图找夜景里的街灯，容易对错地方。研究团队为此把白天和夜间的照片分开，白天一组有 323 张，夜间一组有 363 张。</p><p>要检验一张照片究竟对准了没有，可以故意留下一座桥，配准时不拿它帮忙。等河湾和小岛都对齐，再看看照片里的桥头落在地图上的哪里。</p></article></main><footer><a href="explore.html#entry-earth">全部故事</a><a href="field-wild.html">羚羊走出镜头以后 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>图像识别</span><a href="explore.html#entry-earth">目录</a></header><main class="explorer"><article><h1>图像配准</h1><p>航天员从国际空间站斜着拍下海岸。根据快门按下的时间，地面人员能查到空间站当时的位置。若把这个位置直接标给照片，海岸很可能会被标到大洋中央。</p><figure class="photo"><img src="media/earth.webp" alt="黄点在空间站正下方，红点在镜头朝向的远处。"></figure><p>图中黄点是空间站正下方的位置，红点是镜头对准的地方。两地相隔约 2,500 公里。长焦镜头只拍下了一小段海岸，档案员要在地图上找出与它相符的轮廓。</p><h2 class="subhead">哪一道弯能认出一座城</h2><p>假设照片里有条河。把一段笔直的河道拿到地图上比，一路上下游都差不多。换一处河湾，旁边恰好有座小岛，岛的尖端又对着一条支流。三个位置得同时对上，能选的地方一下少了许多。</p><p>让电脑配准照片时，也可以先找这样的一组对应点。照片可能倒着拍，地图通常朝北。找到第一对点，只知道两处应该重合。再找到一对相距较远的点，就能估计照片要转多少、缩多小。斜着拍还会近大远小，得靠更多位置校正。</p><h3>如果只认出了河口</h3><p>在一张透明纸上描出河道，把河口按在地图上。纸还能绕着指尖转。再让上游的一座桥对准地图上的桥，纸的朝向就定了。假如这时岛尖偏了很远，得检查比例尺，或重新核实桥的位置。</p><h2 class="subhead">同一座城市，白天和夜晚</h2><p>白天清楚的河流入夜后只剩一片暗色，穿城的道路倒亮起来了。拿白天的卫星图找夜景里的街灯，容易对错地方。研究团队为此把白天和夜间的照片分开，白天一组有 323 张，夜间一组有 363 张。</p><p>要检验一张照片究竟对准了没有，可以故意留下一座桥，配准时不拿它帮忙。等河湾和小岛都对齐，再看看照片里的桥头落在地图上的哪里。</p></article></main><footer><a href="explore.html#entry-earth">探索目录</a><a href="story.html">手写数字识别 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

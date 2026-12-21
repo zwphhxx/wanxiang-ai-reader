@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第八颗行星 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从星光里筛选行星信号 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,35 +13,41 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>远方的眼睛</span><a href="explore.html#entry-field-kepler">目录</a></header><main class="explorer"><article><h1>第八颗行星</h1><p>开普勒 90 的第八颗行星，藏在望远镜早已传回地球的观测记录里。恒星每隔约 14.4 天就会暗一点。此前，天文学家已经从同一颗恒星的亮度变化中认出了另外七颗行星。</p>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>预测与决策</span><a href="explore.html#entry-field-kepler">目录</a></header><main class="explorer"><article><h1>从星光里筛选行星信号</h1><p>开普勒 90 的第八颗行星，藏在望远镜早已传回地球的观测记录里。恒星每隔约 14.4 天就会暗一点。此前，天文学家已经从同一颗恒星的亮度变化中认出了另外七颗行星。</p>
 <figure class="photo"><img src="media/kepler.jpg" alt="开普勒 90 系统八颗行星的艺术想象图"></figure><section id="scene-1"><p>从左边的恒星往右数，第三颗就是开普勒 90i。画家能把它画在这里，靠的是一串亮度记录。行星绕到恒星前方，遮住一小部分光，这几小时的记录就会比平时低一点。天文学家把这种现象叫作凌日。</p></section><section id="scene-2"><h2 class="subhead">每隔十四天多，星光暗一次</h2><p>单看一次变暗，很难把它和仪器的波动分开。行星绕了一圈再回来，遮光却会按时重演。把几年的记录剪成等长的纸条，叠在灯下看。如果每条正好是一个公转周期，一次次浅浅的凹口就能排在同一处。纸条该剪多长，起初谁也不知道。开普勒 90i 的周期约为 14.4 天。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/transit.jpg"><img loading="lazy" width="720" height="405" src="media/transit.webp" alt="行星经过恒星前方，观测到的亮度随之降低再恢复"></picture></figure></section><section id="scene-3"><p>两颗恒星互相绕转，也会轮流遮住对方。把整段记录摊开，第一次变暗和下一次之间，有时还能看到一个较浅的凹口。只放大第一个凹口，就很容易把这条线索漏掉。</p><p>研究人员把同一份记录做成两张图，一张看完整的一圈，一张看变暗的那几个小时。过去约一万五千个信号已经有人核查过，哪些像行星，哪些有别的来由，都有记录可查。电脑照着这些例子，学着给新发现的信号打分。</p></section><section id="scene-4"><h2 class="subhead">一个黑点挡住多少光</h2><p>为了算得简单，先假设恒星表面处处一样亮，行星又完整地移到了星面以内。挡住百分之一的光，大致相当于遮住百分之一的圆面。圆的面积跟半径的平方成正比，所以行星半径约是恒星的十分之一。</p><div class="bench"><label>行星半径占恒星半径的比例<input type="range" min="1" max="20" value="10" step="1"></label><div class="sun"><i></i></div><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);el('i').style.width=x+'%';out.textContent='半径比 '+x+'%，挡住圆面面积的 '+Number((x*x/100).toFixed(2))+'%。假设恒星表面亮度均匀，行星完全进入圆面。'}
-box.oninput=draw;draw()})()</script></section><details class="orbit"><summary>从星光推算半径，误差会有多大？</summary><section id="scene-5"><p>假如三次记录分别暗了 1%、1% 和 4%，只取最深的一次，算出的半径会是前两次的两倍。该先看看第三次附近的仪器记录。异常值来自别的天体、观测噪声，还是同一颗行星？这组三个数是为了说明估计的困难，开普勒 90i 的实际判断用到了更多观测。</p></section><section id="scene-6"><p>仍用那颗半径占十分之一的假想行星。把半径比从 0.10 改为 0.11，遮光从 1% 增到 1.21%。换一颗大些的，从 0.20 改为 0.21，遮光从 4% 增到 4.41%。半径加了同样一小截，光却少得不一样多。</p></section><section id="scene-7"><p>假如测到的遮光量是 1%，起先猜的半径比是 0.20，算出来会暗得太多。试着减到 0.15，再算，遮光量就降到了 2.25%。这个简化问题能直接开平方。真的要同时估计行星大小、经过的位置和恒星边缘的亮度，逐次修正就很有用了。</p></section></details><section id="scene-8"><h2 class="subhead">第八颗行星的身份</h2><p>研究小组挑了 670 颗已知有多颗行星的恒星，重新搜寻那些微弱到容易被略过的信号。开普勒 90 的记录里，有一处得分很高。</p><p>还得查清楚究竟是哪颗星在变暗。邻近的星光也可能落进同一片像素，远处的双星彼此遮挡，就会让这颗恒星看起来暗了一点。研究人员逐项排查这些可能，才把开普勒 90i 写进了行星名单。按离恒星的远近，它排第三。按发现的先后，它排第八。</p></section></article></main><footer><a href="explore.html#entry-field-kepler">全部故事</a><a href="earth.html">从太空寄来的无名照片 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+box.oninput=draw;draw()})()</script></section><section id="scene-5"><p>假如三次记录分别暗了 1%、1% 和 4%，只取最深的一次，算出的半径会是前两次的两倍。该先看看第三次附近的仪器记录。异常值来自别的天体、观测噪声，还是同一颗行星？这组三个数是为了说明估计的困难，开普勒 90i 的实际判断用到了更多观测。</p></section><section id="scene-6"><p>仍用那颗半径占十分之一的假想行星。把半径比从 0.10 改为 0.11，遮光从 1% 增到 1.21%。换一颗大些的，从 0.20 改为 0.21，遮光从 4% 增到 4.41%。半径加了同样一小截，光却少得不一样多。</p></section><section id="scene-7"><p>假如测到的遮光量是 1%，起先猜的半径比是 0.20，算出来会暗得太多。试着减到 0.15，再算，遮光量就降到了 2.25%。这个简化问题能直接开平方。真的要同时估计行星大小、经过的位置和恒星边缘的亮度，逐次修正就很有用了。</p></section><section id="scene-8"><h2 class="subhead">第八颗行星的身份</h2><p>研究小组挑了 670 颗已知有多颗行星的恒星，重新搜寻那些微弱到容易被略过的信号。开普勒 90 的记录里，有一处得分很高。</p><p>还得查清楚究竟是哪颗星在变暗。邻近的星光也可能落进同一片像素，远处的双星彼此遮挡，就会让这颗恒星看起来暗了一点。研究人员逐项排查这些可能，才把开普勒 90i 写进了行星名单。按离恒星的远近，它排第三。按发现的先后，它排第八。</p></section></article></main><footer><a href="explore.html#entry-field-kepler">探索目录</a><a href="fruit.html">分类的边界 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -63,4 +69,4 @@ box.oninput=draw;draw()})()</script></section><details class="orbit"><summary>�
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script><script>function revealOrbit(){const node=document.getElementById(location.hash.slice(1));if(node?.closest('.orbit')){node.closest('.orbit').open=true;node.scrollIntoView()}}revealOrbit();addEventListener('hashchange',revealOrbit)</script></body></html>
+</script></body></html>

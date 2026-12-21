@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首尔，第二局第 37 手 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlphaGo 的两种预测 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,31 +13,37 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>棋局和意外</span><a href="explore.html#entry-field-go">目录</a></header><main class="explorer"><article><h1>首尔，第二局第 37 手</h1><p>2016 年，李世石在首尔迎战 AlphaGo。第二局第 37 手，AlphaGo 在第五线上落下一颗黑子。按棋手以往的下法估计，这样下的机会约为万分之一。棋手说的第五线，从棋盘边上往里数就能找到。黑子离边这么远，白棋仍有机会从下面钻进去。</p><figure class="photo board"><img src="media/go.jpg" alt="围棋棋盘上的黑白棋子"></figure><section id="scene-17"><h2 class="subhead">棋盘上的空位</h2><p>职业棋手说“这里气紧”，指的是一串棋子旁边可供喘息的空位不多了。程序可以把己方棋子、对方棋子、空位和气的多少分别记在几张一样大的格纸上。把这些记录叠起来，同一个交叉点就有了好几个数。</p></section><section id="scene-18"><p>设想只看一个空位的左右两边。左边有己方棋子记一分，右边有也记一分。两分都拿到才发出信号，机器就能标出夹在两颗己方棋子中间的空位。这个小例子说明门槛能筛出组合。AlphaGo 真正使用的判断条件要从棋局里学。</p></section><section id="scene-19"><p>棋盘左下角的断点，换到右上角也可能危险。让同一组观察小片棋盘的规则在各处试一遍，许多棋形就不必在每个位置重新学。越到后面，一次判断能参考的范围越大，远一点的援兵也有机会影响结果。</p></section><details class="bench"><summary>同一份棋谱可以出两道题</summary><p>盖住第 37 手以后的棋谱。要考落子位置，揭开第 37 手就能核对。要考黑方最终能否获胜，得翻到终局。即便这一局黑胜，也不能据此断定第 37 手下在别处一定会输。</p></details><section id="scene-20"><h2 class="subhead">猜下一手和猜输赢</h2><p>棋谱上，下一手只有一个落点。下棋的人却能同时想到好几个去处。AlphaGo 的策略网络给这些落点逐一打分，价值网络估计从当前局面下到终局的胜算。搜索时，程序会继续往下试走，比较不同走法的后果。</p></section><section id="scene-21"><p>「万分之一」估计的是人类棋手在这个局面下选择那一手的可能性。至于黑棋落在那里以后能赢几盘，得看白棋怎样应对，再看双方接下来怎么走。单凭李世石输掉了这一局，算不出那个胜率。</p></section><section id="scene-22"><p>隔着几十手再看，一颗原先孤零零的黑子可能刚好接应了远处的一串棋。复盘的人能沿着棋谱找到这次呼应。训练程序得到的胜负记录却只有一个结果，一盘赢棋里的每一步都不能因此算作好棋。</p></section><section id="scene-23"><h2 class="subhead">一盘棋只取一个局面</h2><p>一盘棋中相邻的两个局面，往往只差一颗子。拿一整盘的相邻局面练习，机器会反复看到几乎一样的题。早期 AlphaGo 训练价值网络时，从许多场自我对弈中每局抽一个位置。这也解释了为什么统计练习量时，还得问这些局面来自多少盘棋。</p></section><section id="scene-24"><h2 class="subhead">第四局，轮到李世石</h2><p>到第四局，第 78 手，李世石在黑棋之间落下一颗白子。这一次，出人意料的棋出自人手。李世石拿下了他在这场五番棋中唯一的一胜。</p></section></article></main><footer><a href="explore.html#entry-field-go">全部故事</a><a href="valley.html">同一段程序跑了两遍 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>预测与决策</span><a href="explore.html#entry-field-go">目录</a></header><main class="explorer"><article><h1>AlphaGo 的两种预测</h1><p>2016 年，李世石在首尔迎战 AlphaGo。第二局第 37 手，AlphaGo 在第五线上落下一颗黑子。按棋手以往的下法估计，这样下的机会约为万分之一。棋手说的第五线，从棋盘边上往里数就能找到。黑子离边这么远，白棋仍有机会从下面钻进去。</p><figure class="photo board"><img src="media/go.jpg" alt="围棋棋盘上的黑白棋子"></figure><section id="scene-17"><h2 class="subhead">棋盘上的空位</h2><p>职业棋手说“这里气紧”，指的是一串棋子旁边可供喘息的空位不多了。程序可以把己方棋子、对方棋子、空位和气的多少分别记在几张一样大的格纸上。把这些记录叠起来，同一个交叉点就有了好几个数。</p></section><section id="scene-18"><p>设想只看一个空位的左右两边。左边有己方棋子记一分，右边有也记一分。两分都拿到才发出信号，机器就能标出夹在两颗己方棋子中间的空位。这个小例子说明门槛能筛出组合。AlphaGo 真正使用的判断条件要从棋局里学。</p></section><section id="scene-19"><p>棋盘左下角的断点，换到右上角也可能危险。让同一组观察小片棋盘的规则在各处试一遍，许多棋形就不必在每个位置重新学。越到后面，一次判断能参考的范围越大，远一点的援兵也有机会影响结果。</p></section><h3>同一份棋谱可以出两道题</h3><p>盖住第 37 手以后的棋谱。要考落子位置，揭开第 37 手就能核对。要考黑方最终能否获胜，得翻到终局。即便这一局黑胜，也不能据此断定第 37 手下在别处一定会输。</p><section id="scene-20"><h2 class="subhead">猜下一手和猜输赢</h2><p>棋谱上，下一手只有一个落点。下棋的人却能同时想到好几个去处。AlphaGo 的策略网络给这些落点逐一打分，价值网络估计从当前局面下到终局的胜算。搜索时，程序会继续往下试走，比较不同走法的后果。</p></section><section id="scene-21"><p>「万分之一」估计的是人类棋手在这个局面下选择那一手的可能性。至于黑棋落在那里以后能赢几盘，得看白棋怎样应对，再看双方接下来怎么走。单凭李世石输掉了这一局，算不出那个胜率。</p></section><section id="scene-22"><p>隔着几十手再看，一颗原先孤零零的黑子可能刚好接应了远处的一串棋。复盘的人能沿着棋谱找到这次呼应。训练程序得到的胜负记录却只有一个结果，一盘赢棋里的每一步都不能因此算作好棋。</p></section><section id="scene-23"><h2 class="subhead">一盘棋只取一个局面</h2><p>一盘棋中相邻的两个局面，往往只差一颗子。拿一整盘的相邻局面练习，机器会反复看到几乎一样的题。早期 AlphaGo 训练价值网络时，从许多场自我对弈中每局抽一个位置。这也解释了为什么统计练习量时，还得问这些局面来自多少盘棋。</p></section><section id="scene-24"><h2 class="subhead">第四局，轮到李世石</h2><p>到第四局，第 78 手，李世石在黑棋之间落下一颗白子。这一次，出人意料的棋出自人手。李世石拿下了他在这场五番棋中唯一的一胜。</p></section></article></main><footer><a href="explore.html#entry-field-go">探索目录</a><a href="field-kepler.html">从星光里筛选行星信号 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

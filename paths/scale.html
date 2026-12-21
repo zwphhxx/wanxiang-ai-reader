@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>厨房秤多出来的十克 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>线性回归与校准 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,36 +13,42 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>日常小实验</span><a href="explore.html#entry-scale">目录</a></header><main class="explorer"><article><h1>厨房秤多出来的十克</h1><p>一包面粉，袋上印着净重 500 克，倒进刚去过皮的碗里，秤上显示 510 克。单凭这一次称量，很难说多出来的 10 克是面粉，还是秤的误差。</p><p>手边有两台秤，放上同一枚 500 克的标准砝码，都显示 510 克。换上 100 克砝码，两台秤的读数就不同了。取下砝码，给空秤去皮，再称一次。</p><div class="bench"><label>砝码重量（克）<input type="range" min="0" max="500" value="500" step="50"></label><div class="scales"><div>秤甲 · 托盘重 10 克<b></b></div><div>秤乙 · 刻度偏高 2%<b></b></div></div><label><input type="checkbox"> 放砝码前先给空秤去皮</label><output aria-live="polite"></output></div>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>神经网络与训练</span><a href="explore.html#entry-scale">目录</a></header><main class="explorer"><article><h1>线性回归与校准</h1><p>一包面粉，袋上印着净重 500 克，倒进刚去过皮的碗里，秤上显示 510 克。单凭这一次称量，很难说多出来的 10 克是面粉，还是秤的误差。</p><p>手边有两台秤，放上同一枚 500 克的标准砝码，都显示 510 克。换上 100 克砝码，两台秤的读数就不同了。取下砝码，给空秤去皮，再称一次。</p><div class="bench"><label>砝码重量（克）<input type="range" min="0" max="500" value="500" step="50"></label><div class="scales"><div>秤甲 · 托盘重 10 克<b></b></div><div>秤乙 · 刻度偏高 2%<b></b></div></div><label><input type="checkbox"> 放砝码前先给空秤去皮</label><output aria-live="polite"></output></div>
 <script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
 function draw(){let x=Number(range.value);let a=x+(el('[type=checkbox]').checked?0:10),b=x*102/100;
         el('b').textContent=a+' g';el('div+div b').textContent=b+' g';
         out.textContent='砝码 '+x+' 克。'+(a===b?'两台读数相同。':a===x?'甲称准了，乙多报 '+(b-x)+' 克。':'甲多报 10 克，乙多报 '+(b-x)+' 克。')}
-box.oninput=draw;draw()})()</script><h2 class="subhead">零点和刻度</h2><p>甲秤把托盘也称进去了，称什么都多 10 克。按下去皮键，秤会把空托盘的读数记下来，以后每次扣掉这 10 克。乙秤空着时本来就指着零。它每称 100 克就多报 2 克，称 500 克才多报 10 克。把它的读数除以 1.02，才能还原砝码的重量。</p><p>把砝码重量写在横轴，秤的读数写在纵轴。托盘会让整条线平行地抬高。秤的刻度有问题，线会转动，越往右，偏得越远。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../a4117d43384b67a3.jpeg"><img loading="lazy" src="../28f03e64dab39724.webp" alt="每一个红点代表一次测量。直线转动时，留意离它最远的那个点。"></picture></figure><h2 class="subhead">六次称量，怎样定出一条校准线</h2><p>实际称量很难每次都刚好落在一条线上。看图中六个点，如果把线转到正好穿过最右边的点，另几个点会离它更远。校准时常用的做法，是把每个点到线的竖直距离平方后加起来，找总和最小的那条线。</p><p>校准完还可以拿一枚没用过的砝码来称。尤其值得试的是量程的两端。只用一枚 500 克砝码调到正好读 500，托盘和刻度这两种故障，依然分辨不出来。</p></article></main><footer><a href="explore.html#entry-scale">全部故事</a><a href="fruit.html">今天就吃，还是再放两天？ →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+box.oninput=draw;draw()})()</script><h2 class="subhead">零点和刻度</h2><p>甲秤把托盘也称进去了，称什么都多 10 克。按下去皮键，秤会把空托盘的读数记下来，以后每次扣掉这 10 克。乙秤空着时本来就指着零。它每称 100 克就多报 2 克，称 500 克才多报 10 克。把它的读数除以 1.02，才能还原砝码的重量。</p><p>把砝码重量写在横轴，秤的读数写在纵轴。托盘会让整条线平行地抬高。秤的刻度有问题，线会转动，越往右，偏得越远。</p><figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../a4117d43384b67a3.jpeg"><img loading="lazy" src="../28f03e64dab39724.webp" alt="每一个红点代表一次测量。直线转动时，留意离它最远的那个点。"></picture></figure><h2 class="subhead">六次称量，怎样定出一条校准线</h2><p>实际称量很难每次都刚好落在一条线上。看图中六个点，如果把线转到正好穿过最右边的点，另几个点会离它更远。校准时常用的做法，是把每个点到线的竖直距离平方后加起来，找总和最小的那条线。</p><p>校准完还可以拿一枚没用过的砝码来称。尤其值得试的是量程的两端。只用一枚 500 克砝码调到正好读 500，托盘和刻度这两种故障，依然分辨不出来。</p></article></main><footer><a href="explore.html#entry-scale">探索目录</a><a href="field-wild.html">给照片贴标签 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')

@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>羚羊走出镜头以后 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
-.bench summary{cursor:pointer;color:var(--red)}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给照片贴标签 · 万象</title><link rel="stylesheet" href="press.css"><style>.bench{margin:1.7em 0;padding:1em 0;border-block:1px solid var(--line);font:500 1rem/1.75 var(--sans);color:var(--ink)}
+
 .bench input{accent-color:var(--red)}
 .bench input[type=range]{width:100%;display:block;margin:.65em 0;height:2em;cursor:pointer}
 .bench output{display:block;margin-top:.75em;font-variant-numeric:tabular-nums}
@@ -13,34 +13,37 @@
 .sun i{aspect-ratio:1;border-radius:50%;background:#222}
 .pass{background:var(--line);height:.75em}
 .pass i{display:block;background:var(--red);height:100%}
-</style><style>body:has(.journal){width:min(91%,980px)}
-.journal{max-width:none;margin:2em auto}
-.journal h1{font:700 clamp(34px,5vw,54px)/1.24 var(--serif);margin-bottom:.88em}
-.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:.55em;margin:0}
+</style><style>body:has(.journal),body:has(.explorer){width:min(100% - 40px,720px)}
+.journal{max-width:none;margin:2em auto 3em}
+.journal h1{font:700 clamp(34px,5vw,46px)/1.3 var(--serif);margin:0 0 1.1em}
+.journal h2{color:var(--red);font:600 18px/1.5 var(--sans);letter-spacing:.06em;border-bottom:1px solid var(--red);padding-bottom:.6em;margin:0}
 .journal section+section{margin-top:2.4em}
-.journal a{display:flex;gap:1.6em;align-items:center;color:var(--dim);font:16px/1.8 var(--sans);text-decoration:none;padding:1.25em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
-.journal b{display:block;color:var(--ink);font:700 clamp(21px,2.5vw,28px)/1.45 var(--serif);margin-bottom:.2em}
-.journal a:hover b,.journal a:focus-visible b{color:var(--red)}
-.journal img{width:34%;height:auto}
-#entry-mars img{width:56%;aspect-ratio:1.65;object-fit:cover}
-#entry-mars b{font-size:clamp(28px,3.5vw,40px)}
-#entry-field-go img{width:24%;max-height:155px;object-fit:cover}
-.explorer article h1{font-size:clamp(30px,5vw,46px);line-height:1.35;margin:0 0 .7em}
+.journal a{display:block;color:var(--dim);font:clamp(15px,2vw,16px)/1.7 var(--sans);text-decoration:none;padding:1.15em 0;border-bottom:1px solid var(--line);scroll-margin:1.4em}
+.journal b{display:block;color:var(--ink);font:700 clamp(21px,3vw,25px)/1.45 var(--serif);margin-bottom:.26em}
+.journal a:is(:hover,:focus-visible,:target) b{color:var(--red)}
+.explorer article h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin:0 0 .7em}
 .explorer article h2.subhead{display:block;font:700 clamp(22px,3vw,27px)/1.45 var(--serif);margin:1.8em 0 .6em}
-.explorer article>p:first-of-type{font-size:1.09em}
-.orbit{border-bottom:1px solid var(--line);padding:.5em 0 1em}
-.orbit summary{font:500 16px/1.6 var(--sans);cursor:pointer;color:var(--red)}
-.orbit[open] summary{margin-bottom:1em}
-@media(max-width:670px){
-.journal a{font-size:15px;gap:1em}
-.journal a:has(img){align-items:flex-start;flex-direction:column}
-#entry-mars img,#entry-field-kepler img{width:100%}
-#entry-field-go{flex-direction:row}#entry-field-go img{width:30%}
-}
-</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>照片里的线索</span><a href="explore.html#entry-field-wild">目录</a></header><main class="explorer"><article><h1>羚羊走出镜头以后</h1><p>第一张照片的右边，羚羊只剩下半个身子。第二张和第三张里，草地一直延伸到画面边缘。志愿者翻过这三张照片，在记录表上勾了「有羚羊」。</p><section id="scene-9"><p>这三张照片来自坦桑尼亚的塞伦盖蒂。草原上架着 225 台相机，一共留下约 120 万组、320 万张照片。志愿者翻看照片时，一次给一整组填一张记录表。</p><div class="bench"><label>翻看同一次连拍的三张照片<input type="range" min="1" max="3" value="1" step="1"></label><div class="strip"><img src="media/trap1.jpg" alt="连拍照片，第一张有动物，后两张是草地"></div><output aria-live="polite"></output></div>
-<script>(()=>{const box=document.currentScript.previousElementSibling, el=q=>box.querySelector(q), range=el("input"), out=el("output");
-function draw(){let x=Number(range.value);el('img').style.transform='translateX('+((1-x)*100/3)+'%)';out.textContent=['','第一张，画面右边还有半个身子。','第二张，动物已经走出镜头。','第三张，只剩草地。'][x]}
-box.oninput=draw;draw()})()</script></section><section id="scene-10"><h2 class="subhead">空镜头占了四分之三</h2><p>如果把「有羚羊」复制到三张照片上，后两张草地就成了辨认羚羊的样本。把每一帧都登记清楚，志愿者又得多看几百万张照片。研究团队先把问题缩小到一件事，筛掉那些从头到尾都没有动物的连拍。</p></section><section id="scene-11"><p>约四分之三的拍摄记录是空景。哪怕把所有记录都填成「空」，也会有四分之三填对，代价是漏掉每一只动物。要检验这道筛选工序，得从被剔除的照片里抽一批出来，查查还有没有藏在草丛里的腿或尾巴。</p></section><section id="scene-12"><h2 class="subhead">斑马在吃草，也在站着</h2><p>志愿者在同一张表里还要填物种、数量和动作。物种一栏可以填「斑马」，动作一栏却常常要勾好几项。一匹斑马低头吃草，四条腿还站着。只准勾一项，观察记录就少了一半。</p><figure class="photo"><img loading="lazy" src="media/trap0.jpg" alt="相机照片下分列物种、数量、行为三组候选结果"></figure></section><section id="scene-13"><p>照片下面的几组横条，对应这些不同的栏目。看物种一栏，横条最长的是程序排在第一位的答案。再看第二名。如果两条差不多长，换个角度拍一张，也许名次就会反过来。</p></section><section id="scene-14"><p>草原上最容易辨认的斑马，也会碰到麻烦。阳光穿过草茎，在地面投下一排暗纹。假如程序把这样的空地认成了斑马，这张看似没用的空照片，恰好能帮研究者查明它把什么当成了条纹。</p></section><section id="scene-15"><h2 class="subhead">哪些照片还要人看</h2><p>把难认的照片留给人，能省下多少工作？研究团队估算，在这批资料上，物种识别约有 99.3% 的数据可以自动处理，同时保持与志愿者团队相近的准确率，约 96.6%。换成数清一群动物有几只，需要人看的照片就多了。</p></section><section id="scene-16"><p>假如一台相机对准水塘旁的树，角马常来树下喝水，照片里的树也就成了猜中角马的好线索。想知道程序到了别处还认不认得角马，可以留出几个从未参加训练的机位。那棵熟悉的树，这回帮不上忙了。</p></section></article></main><footer><a href="explore.html#entry-field-wild">全部故事</a><a href="edge.html">锐化一张模糊的照片 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+.explorer article h3{font:600 1.08em/1.5 var(--serif);margin:1.5em 0 .5em}
+.explorer article>p:first-of-type{font-size:1.07em}
+.explorer .motion{margin:1.65em auto;max-width:530px}
+.motion svg{display:block;width:100%;font:16px var(--sans);fill:var(--ink);text-anchor:middle}
+.motion svg .accent{fill:var(--red);font-weight:650}
+.motion .track{stroke:var(--line);stroke-width:1.5;fill:none}
+.motion .flow{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:7 5}
+.motion .step{opacity:0}
+.motion .step:last-child{opacity:1}
+.motion.playing .step{animation:sequence 10.5s infinite;opacity:0}
+.motion.playing .step:nth-child(2){animation-delay:3.5s}
+.motion.playing .step:nth-child(3){animation-delay:7s}
+.motion.playing .flow{animation:flow 1.2s linear infinite}
+@keyframes sequence{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.motion.playing .strip img{animation:burst 6s steps(1,end) infinite}
+@keyframes burst{0%{transform:none}33.33%{transform:translateX(-33.333333%)}66.66%{transform:translateX(-66.666667%)}}
+@media(prefers-reduced-motion:reduce){.motion .strip img{width:100%}}
+.motion figcaption{font:15px/1.7 var(--sans);color:var(--dim);margin:.7em 0 0}
+@media(max-width:520px){.journal{margin-top:1.4em}.journal section+section{margin-top:1.75em}}
+</style><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>图像识别</span><a href="explore.html#entry-field-wild">目录</a></header><main class="explorer"><article><h1>给照片贴标签</h1><p>第一张照片的右边，羚羊只剩下半个身子。第二张和第三张里，草地一直延伸到画面边缘。志愿者翻过这三张照片，在记录表上勾了「有羚羊」。</p><section id="scene-9"><p>这三张照片来自坦桑尼亚的塞伦盖蒂。草原上架着 225 台相机，一共留下约 120 万组、320 万张照片。志愿者翻看照片时，一次给一整组填一张记录表。</p><figure class="motion bench"><div class="strip"><img src="media/trap1.jpg" alt="三张连拍中，羚羊只在第一张出现"></div><figcaption>一次快门留下三帧。只有第一帧拍到了羚羊。</figcaption></figure></section><section id="scene-10"><h2 class="subhead">空镜头占了四分之三</h2><p>如果把「有羚羊」复制到三张照片上，后两张草地就成了辨认羚羊的样本。把每一帧都登记清楚，志愿者又得多看几百万张照片。研究团队先把问题缩小到一件事，筛掉那些从头到尾都没有动物的连拍。</p></section><section id="scene-11"><p>约四分之三的拍摄记录是空景。哪怕把所有记录都填成「空」，也会有四分之三填对，代价是漏掉每一只动物。要检验这道筛选工序，得从被剔除的照片里抽一批出来，查查还有没有藏在草丛里的腿或尾巴。</p></section><section id="scene-12"><h2 class="subhead">斑马在吃草，也在站着</h2><p>志愿者在同一张表里还要填物种、数量和动作。物种一栏可以填「斑马」，动作一栏却常常要勾好几项。一匹斑马低头吃草，四条腿还站着。只准勾一项，观察记录就少了一半。</p><figure class="photo"><img loading="lazy" src="media/trap0.jpg" alt="相机照片下分列物种、数量、行为三组候选结果"></figure></section><section id="scene-13"><p>照片下面的几组横条，对应这些不同的栏目。看物种一栏，横条最长的是程序排在第一位的答案。再看第二名。如果两条差不多长，换个角度拍一张，也许名次就会反过来。</p></section><section id="scene-14"><p>草原上最容易辨认的斑马，也会碰到麻烦。阳光穿过草茎，在地面投下一排暗纹。假如程序把这样的空地认成了斑马，这张看似没用的空照片，恰好能帮研究者查明它把什么当成了条纹。</p></section><section id="scene-15"><h2 class="subhead">哪些照片还要人看</h2><p>把难认的照片留给人，能省下多少工作？研究团队估算，在这批资料上，物种识别约有 99.3% 的数据可以自动处理，同时保持与志愿者团队相近的准确率，约 96.6%。换成数清一群动物有几只，需要人看的照片就多了。</p></section><section id="scene-16"><p>假如一台相机对准水塘旁的树，角马常来树下喝水，照片里的树也就成了猜中角马的好线索。想知道程序到了别处还认不认得角马，可以留出几个从未参加训练的机位。那棵熟悉的树，这回帮不上忙了。</p></section></article></main><footer><a href="explore.html#entry-field-wild">探索目录</a><a href="edge.html">边缘检测 →</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
@@ -62,4 +65,11 @@ box.oninput=draw;draw()})()</script></section><section id="scene-10"><h2 class="
  })
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
-</script></body></html>
+</script><script>(() => {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const visible=new Set();
+function sync(){for(const el of document.querySelectorAll('.motion')) el.classList.toggle('playing',visible.has(el)&&!reduce.matches&&!document.hidden)}
+const observer=new IntersectionObserver(list=>{for(const item of list) if(item.isIntersecting)visible.add(item.target);else visible.delete(item.target);sync()},{threshold:.15});
+document.querySelectorAll('.motion').forEach(el=>observer.observe(el));
+reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)
+})()</script></body></html>
