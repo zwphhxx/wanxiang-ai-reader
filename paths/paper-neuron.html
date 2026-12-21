@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋谱里的三千万个局面，来自几盘棋？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 17 至 19 章</small><h1>棋谱里的三千万个局面，来自几盘棋？</h1><p class="credit">Silver 等 · Nature 2016　·　策略网络与价值网络的训练</p>
+<p>同一张棋盘可以配两种答案。棋手下一步落在哪里，翻一页就知道。眼下这一方最后能不能赢，要翻到棋谱末尾。两种答案，适合的取样办法也不一样。</p>
+<h2>先把一颗棋子拆开看</h2>
+<p>同一个交叉点可以同时属于“己方有子”和“这串子只剩一口气”两张特征图。一个神经元读取附近几格，把每个数乘上各自的权重再加起来。把同一组权重移到别处，就能在新位置找相同的局部棋形。后一层接收许多这样的结果，观察范围也跟着扩大。</p>
+<p>论文的监督策略网络预测高手下一手，完整特征下答对 57.0%，只用棋盘位置与落子历史时答对 55.7%。两者相差 1.3 个百分点。这里比的是预测人类落子，赢棋还得另测。</p>
+<h2>一盘棋的结局只有一个</h2>
+<p>如果黑棋获胜，取这盘棋中几十个轮到黑方的相邻回合，都能配上相同的胜负答案。网络可能记住这场棋的特点，碰到新棋局却判断不好。论文记录了两次尝试。</p>
+<table><tr><th>训练材料</th><th>训练误差</th><th>测试误差</th></tr><tr><td>整盘棋的连续局面</td><td>0.19</td><td>0.37</td></tr><tr><td>自我对弈每局抽一处</td><td>0.226</td><td>0.234</td></tr></table>
+<p class="credit">原文价值网络训练段落。数值为均方误差，越小越好。第二组用了三千万个局面，各来自不同的一盘棋。</p>
+<p>第二次训练误差反而上升，测试误差却降了。两边的差距从 0.18 缩到 0.008。更换数据时，对局的来源也变了，不能把全部改善归功于少抽几步。要单独检验取样方式，可以从同一批自我对弈棋谱里抽出同样多的训练局面，仅改变每盘抽几步，另留整盘新棋测试。</p>
+<p class="credit source">Silver 等 · Nature 2016<br><cite>Mastering the game of Go with deep neural networks and tree search</cite><br>10.1038/nature16961</p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#neuron">回到课程 · 第 17 章 →</a></footer><script>
+const from=Number(new URLSearchParams(location.search).get('from'))
+const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
+if(Number.isInteger(from)&&from>=17&&from<=19){
+ const back=document.querySelector('footer a:last-child')
+ back.href='course.html#'+chapters[from-1]
+ back.textContent='回到课程 · 第 '+from+' 章 →'
+}
+</script></body></html>

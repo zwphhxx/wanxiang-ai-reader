@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把同一条星光曲线看两遍，有用吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 2、3 章</small><h1>把同一条星光曲线看两遍，有用吗？</h1><p class="credit">Shallue 与 Vanderburg · AJ 2018　·　图 3、表 1</p>
+<p>一颗行星从恒星前方经过，星光短暂变暗。假设一次变暗只占整个公转周期的千分之一，把一圈记录压成一千格，最想看的那一段只占一格。机器从这一格里还能分清坑底是尖的还是平的吗？</p>
+<h2>图 3 的两种观察尺度</h2>
+<p>作者把多个周期的读数按相位叠好。全局图铺开一整圈，保留相隔很远的两次变暗。局部图只看一次变暗附近，把同一小段放进更多格子。若两颗恒星轮流挡住对方，全局图有机会露出第二个浅坑。只看局部，倒很像是行星经过。</p>
+<h2>把输入换掉，其他尽量不动</h2>
+<table><tr><th>模型</th><th>全局</th><th>局部</th><th>同时用</th></tr><tr><td>线性</td><td>86.9%</td><td>87.9%</td><td>91.7%</td></tr><tr><td>全连接</td><td>90.2%</td><td>91.2%</td><td>94.1%</td></tr><tr><td>卷积</td><td>95.4%</td><td>92.4%</td><td>96.0%</td></tr></table>
+<p class="credit">原论文表 1，测试集分类准确率。预测为行星的概率超过一半，才计作行星。</p>
+<p>横着读最后一行。只放大局部会丢掉一些线索。两种都用，比全局单独用多了 0.6 个百分点。再看第一行，即使只给每一格分配一个权重，组合输入也比该行最好的单一输入高 3.8 个百分点。</p>
+<p>竖着看最后一列，三个模型拿到的材料相同，卷积模型能把同一组权重用在邻近的不同位置，找相似的形状。这张表能比较三种模型的表现。要确定优势有多少来自共享权重，还得控制参数数量和训练办法。</p>
+<h2>不能把 96% 写在新行星旁边</h2>
+<p>96% 的分母是测试集里所有候选信号。若问筛出的新目标有几个真是行星，分母就得换成被选中的信号。搜索更微弱的信号时，假警报的比例还会变。这也解释了为什么团队在筛选之后仍要逐个核查。</p>
+<p class="credit source">Shallue 与 Vanderburg · AJ 2018<br><cite>Identifying Exoplanets with Deep Learning: A Five-planet Resonant Chain around Kepler-80 and an Eighth Planet around Kepler-90</cite><br>10.3847/1538-3881/aa9e09</p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#pixels">回到课程 · 第 2 章 →</a></footer><script>
+const from=Number(new URLSearchParams(location.search).get('from'))
+const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
+if(Number.isInteger(from)&&from>=2&&from<=3){
+ const back=document.querySelector('footer a:last-child')
+ back.href='course.html#'+chapters[from-1]
+ back.textContent='回到课程 · 第 '+from+' 章 →'
+}
+</script></body></html>

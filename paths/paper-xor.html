@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能画出弯曲的边界，为什么还学不动？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 16 章，延伸至第 18 章</small><h1>能画出弯曲的边界，为什么还学不动？</h1><p class="credit">Glorot 与 Bengio · AISTATS 2010　·　第 3.1 节、图 2</p>
+<p>两块区域各有墨或没墨，恰好一处有墨才算边缘。设两块的 0、1 值加起来等于 <var>s</var>。只要能在 <var>s</var> 为 1 时亮起来，在 0 和 2 时都熄灭，异或就解开了。</p>
+<h2>两个门槛合成一段范围</h2>
+<p>第一个单元检查总数是否超过 0.5，第二个检查是否超过 1.5。前一个输出减后一个，三种总数依次得到 0、1、0。问题在于，门槛从 0.5 挪到 0.51，没有一张图的输出改变。靠微小的变化去试方向，常常看不到效果。</p>
+<h2>把硬门槛换成平滑曲线</h2>
+<p>用 S 形的 sigmoid 把输入变成 0 到 1 之间的数。它在中间最敏感，越靠近两端越平。若输出记作 <var>p</var>，这一点的斜率等于 <var>p</var>(1 − <var>p</var>)。</p>
+<table><tr><th>输出</th><th>斜率</th><th>输入增加 0.01 时输出约增</th></tr><tr><td>0.50</td><td>0.25</td><td>0.0025</td></tr><tr><td>0.01</td><td>0.0099</td><td>0.000099</td></tr></table>
+<p>同样的改动，第二行只得到第一行约二十五分之一的反应。输出贴近端点，对输入很不敏感，叫作饱和。上表是函数算例。</p>
+<h2>论文里有一层要等上近百轮</h2>
+<p>作者在几何图形分类实验中，逐层记录输出均值和离散程度。图 2 中，最靠近输出端的隐藏层很早就贴近 0，直到约第 100 轮才逐渐离开。其他层的变化不同。若把所有层混在一起算一个均值，这段停滞就不容易看见了。</p>
+<p>前面的两道门槛说明存在合适的参数。论文实验追问从训练起点能否顺利找到它们。检查网络时，可以按层记下有多少输出挤在两端，再对照各层的梯度。仅凭损失暂时不降，无法认定模型太小。</p>
+<p class="credit source">Glorot 与 Bengio · AISTATS 2010<br><cite>Understanding the difficulty of training deep feedforward neural networks</cite><br>PMLR 9, 249–256</p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
+const from=Number(new URLSearchParams(location.search).get('from'))
+const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
+if(Number.isInteger(from)&&from>=16&&from<=16){
+ const back=document.querySelector('footer a:last-child')
+ back.href='course.html#'+chapters[from-1]
+ back.textContent='回到课程 · 第 '+from+' 章 →'
+}
+</script></body></html>

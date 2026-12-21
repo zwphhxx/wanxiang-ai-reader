@@ -42,3 +42,19 @@ main a,.credit a{text-decoration:underline;text-underline-offset:4px}
 .papers>a:hover b{color:var(--red)}
 .papers span{display:block;color:var(--dim);font:14px/1.65 var(--sans);margin-top:.35em}
 .equation{font:1.45em Georgia,serif;text-align:center;margin:1.2em 0}
+main section{scroll-margin-top:32px}
+.relation{font:14px/1.7 var(--sans)}
+main section p{margin-bottom:.6em}
+.source{border-top:1px solid var(--line);margin-top:3em;padding-top:1.4em}
+.board{max-width:420px;margin:2em auto}
+.papers>a{padding-right:1em}
+main cite{font-family:Georgia,var(--serif)}
+@media(max-width:420px){th,td{padding:10px 2px}table{font-size:13px}}
+.comparison{font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.comparison b{display:block;margin:1.3em 0 .45em}
+.comparison div{display:grid;grid-template-columns:4em 1fr 4.8em;gap:6px;align-items:center}
+.comparison span:last-child{text-align:right}
+.comparison i,.comparison em{display:block;height:10px;background:var(--line)}
+.comparison em{background:var(--red)}
+.comparison div+div em{background:#308884}
+.comparison figcaption{margin-top:1.2em}

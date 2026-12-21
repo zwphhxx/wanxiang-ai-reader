@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一次看 8,192 张图，最初几轮该怎么走？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 23 章</small><h1>一次看 8,192 张图，最初几轮该怎么走？</h1><p class="credit">Goyal 等 · 2017　·　第 2 节、表 1</p>
+<p>每批用 256 张图，读完 8,192 张，参数已经更新了 32 次。把这批图交给许多台机器一起算，合起来只更新一次。要让这一步抵得上原先的 32 步，学习率乘 32 行不行？</p>
+<h2>先把三十二步缩成两步</h2>
+<p>假如前后两小批算出的梯度都是 3，学习率是 0.1，分别更新会一共减去 0.6。合起来取平均梯度 3，学习率改成 0.2，也减去 0.6。</p>
+<p>但第一小步已经改了参数。假如第二批在旧位置算出 3，在新位置只算出 1，两小步总共只减 0.4。合并计算仍减 0.6。训练刚开始，模型变化快，这个近似最容易失效。</p>
+<h2>把最初几轮单独拿出来试</h2>
+<table><tr><th>每批</th><th>开始时的办法</th><th>验证错误率</th></tr><tr><td>256</td><td>基准学习率 0.1</td><td>23.60%</td></tr><tr><td>8,192</td><td>直接用 3.2</td><td>24.84%</td></tr><tr><td>8,192</td><td>保持小步再跳升</td><td>25.88%</td></tr><tr><td>8,192</td><td>逐步升到 3.2</td><td>23.74%</td></tr></table>
+<p class="credit">论文表 1，ImageNet 上的 ResNet-50。列出 5 次试验的均值，第一名猜错的比例越低越好。</p>
+<p>先小步走再突然跳升，效果甚至比直接用 3.2 更差。把学习率在前五轮逐渐升上去，结果才接近基准。这段渐增过程叫预热。最后一行与第一行相差 0.14 个百分点，不能据此保证换一种网络、再把批量翻倍也有同样效果。</p>
+<p class="credit source">Goyal 等 · 2017<br><cite>Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour</cite><br>arXiv 1706.02677</p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#batches">回到课程 · 第 23 章 →</a></footer><script>
+const from=Number(new URLSearchParams(location.search).get('from'))
+const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
+if(Number.isInteger(from)&&from>=23&&from<=23){
+ const back=document.querySelector('footer a:last-child')
+ back.href='course.html#'+chapters[from-1]
+ back.textContent='回到课程 · 第 '+from+' 章 →'
+}
+</script></body></html>
