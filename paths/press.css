@@ -76,3 +76,55 @@ html:has(#zoom[open]){overflow:hidden}
 .papers>a b{font-weight:500}
 footer a:last-child{text-align:right}
 footer a:first-child{flex:none}
+:root{--rubric:var(--red)}
+body{width:min(100% - 40px,900px)}
+.cover{margin-bottom:0}
+.cover h1{font-family:var(--serif);font-weight:700}
+.route{grid-template-columns:4.5em 1fr auto;align-items:baseline;gap:1em;padding:1.35em 0}
+.route small{font:600 19px/1.45 var(--serif);letter-spacing:.06em}
+.route b{font-size:26px;line-height:1.45;margin:0 0 6px}
+.route i{font:20px var(--sans);align-self:center}
+.route span{font:16px/1.7 var(--serif)}
+body:has(.explorer),body:has(.catalog){width:min(100% - 40px,780px)}
+body:has(.explorer) header,body:has(.catalog) header{height:56px;position:sticky;top:0;z-index:3;background:var(--paper);gap:18px}
+body:has(.explorer) header a:last-child{font:600 15px var(--sans);letter-spacing:0}
+body:has(.explorer) header span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.explorer, main.catalog{max-width:720px;margin:46px auto 54px}
+.catalog h1{font-size:40px;margin:0 0 1em}
+.catalog section{margin:2.4em 0;scroll-margin-top:80px}
+.catalog h2{font-size:26px;display:flex;align-items:baseline;gap:.75em;margin:0 0 .5em}
+.catalog h2 span{color:var(--red);font-size:.78em;white-space:nowrap}
+.catalog section a{display:flex;align-items:baseline;gap:1em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:12px 0;line-height:1.6}
+.catalog section a:hover,.catalog a:focus-visible{color:var(--red)}
+.catalog section i{font:normal 17px Georgia,serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.catalog section b{font-weight:500}
+.explorer article{font-size:clamp(17px,1.48vw,19px);line-height:1.86}
+.explorer section{scroll-margin-top:80px}
+.explorer .related{margin-top:2.4em}
+.explorer .related a{font-size:16px}
+@media(max-width:660px){
+ .route{grid-template-columns:auto 1fr auto;gap:14px;padding:21px 0}
+ .route small{font-size:16px}
+ .route span{font-size:15px}
+ .route b{font-size:21px}
+ .route i{grid-column:3;grid-row:1;font-size:17px;align-self:baseline}
+ .catalog h1{font-size:30px}
+ .catalog h2{font-size:22px}
+ .catalog section{margin:1.8em 0}
+ main.explorer,main.catalog{margin-top:30px}
+}
+.catalog a[id]{scroll-margin-top:90px}
+.catalog a:target{color:var(--red);font-weight:600}
+/* One type scale for chapter, section and prose across the three editions. */
+main article h2, main article h3{
+ display:flex;align-items:baseline;gap:.48em;letter-spacing:.005em;text-wrap:pretty;
+ font:700 40px/1.34 var(--serif);margin:10px 0 18px
+}
+main article h3{font-size:26px;line-height:1.45;margin:1.6em 0 .52em;scroll-margin-top:78px}
+main article h2 .chno, main article h3 .secno{flex:none;font:inherit;color:inherit;font-variant-numeric:lining-nums}
+main article h2 .chno{color:var(--rubric)}
+main article p{margin:0 0 .93em}
+@media(max-width:740px){
+ main article h2{font-size:clamp(27px,8vw,30px);margin-bottom:14px}
+ main article h3{font-size:22px}
+}

@@ -1,21 +1,21 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谁在给火星车带路？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　探索</span></header><main><small><a href="explore.html">探索目录</a></small><h1>谁在给火星车带路？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>谁在给火星车带路？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>第三卷　神经网络怎样工作</span><a href="explore.html#entry-mars">目录</a></header><main class="explorer"><article><h2><span class="chno">12</span> <span>谁在给火星车带路？</span></h2>
 <p>2025 年 12 月 10 日，毅力号在火星上走了 246 米。地球上的工程师把行车记录叠在卫星照片上，得到了下面这张图。紫红线是出发前定的路线，橙线是车轮实际走过的路。</p>
 <figure class="photo"><img src="media/route.png" width="1366" height="1019" alt="杰泽罗陨石坑边缘的轨道影像上，橙色行迹与紫红色规划路线局部错开"></figure>
-<h2>在地球上选好途经点</h2>
+<h3><span class="secno">12.1</span> 在地球上选好途经点</h3>
 <p>给毅力号安排一天的行程，工程师通常要对着地形图，找出车子能穿过去的空隙，再选几个沿途要经过的位置。两个位置之间隔着一片沙地还是一块斜坡，关系到这辆车能不能安全抵达。</p>
 <p>这次，工程师把轨道照片和坡度资料交给了能读图的语言模型 Claude。它标出可能有危险的地形，选出一串途经点。工程师先在地球上用虚拟的毅力号试走，检查通过，才把指令发往火星。</p>
 <p>可卫星拍到的路面，哪有车前的相机看得细？下面是按当天行驶记录重现的画面，浅蓝色标出走过的路，黑线是备选路线。留意车头前方那些弯曲的黑线。</p>
 <figure class="photo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/still.jpg"><img loading="lazy" src="media/drive.webp" width="800" height="450" alt="毅力号前方出现多条候选路径，车轮后留下浅蓝色轨迹"></picture></figure>
 <p>车子驶向下一个途经点时，车载导航系统会根据眼前的地形选路。两条线分开，单凭这一点还不能说车走错了。要查清某一次绕行的原因，得把那一刻车前的地形和它考虑过的几条路线对起来看。</p>
 
-<h2>一块岩石，哪里值得多看几秒？</h2>
+<h3><span class="secno">12.2</span> 一块岩石，哪里值得多看几秒？</h3>
 <figure class="photo"><img loading="lazy" src="media/arm.jpg" width="1280" height="960" alt="毅力号机械臂末端的白色 PIXL 仪器"></figure>
 <p>科学家选好一块岩石，机械臂把仪器送到岩面跟前。接下来，即使只查一块邮票大小的地方，也要测上千个点。每个点都多测几秒，整趟检查就得多花上好几十分钟。</p>
 <figure class="photo"><img loading="lazy" src="media/rock.jpg" width="1280" height="848" alt="Thunderbolt Peak 岩面照片上叠有密集的蓝色测点"></figure>
 <p>假如研究的是火星上的水，科学家会特别留心碳酸盐。扫描途中，一旦某个点的读数显出这类矿物的特征，仪器就可以在那里多停一会儿，收集更充分的信号。等地球上的人看到数据再决定，探头可能早已移开了。</p>
 <p>这两次决定相差很远。选路时，车子得判断几米外哪一段能走。分析岩石时，探头只挪一点点，程序就得判断眼下这个点值不值得再测几秒。</p>
 
-<aside class="related"><p>路线规划和识别岩石，分别用到了哪些人工智能方法？</p><a href="course.html#start">标准课 · 序章　人工智能导论 →</a></aside></main><footer><a href="explore.html">探索目录</a><a href="./">人工智能首页</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
+<aside class="related"><p>路线规划和识别岩石，分别用到了哪些人工智能方法？</p><a href="course.html#start">标准课 · 序章　人工智能导论 →</a></aside></article></main><footer><a href="explore.html">探索目录</a><a href="./">人工智能首页</a></footer><dialog id="zoom" aria-label="图像放大"><form method="dialog"><button autofocus>关闭</button></form><div></div></dialog>
 <script>
 (() => {
  const box=document.getElementById('zoom'),pane=box.querySelector('div')
