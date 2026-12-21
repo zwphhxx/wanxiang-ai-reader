@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>误报率只有 1%，为什么一半警报都错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 9、15 章</small><h1>误报率只有 1%，为什么一半警报都错了？</h1>
+<p>分拣机把疑似写错邮编的信件交给人复核。试运行时，每十封警报里大约九封真有问题。换到另一家网点，复核员发现一半警报都报错了。两家网点每天各有多少封正常信？</p>
+
+<p class="credit">Saito 与 Rehmsmeier · PLOS ONE 2015　<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432#pone-0118432-g005">对照原文 · 图 5 的 A、D 两行 ↗</a></p><h2>把两家网点的信件数填回去</h2>
+<p>假设机器能找出九成有问题的信，又会把百分之一的正常信误送复核。两家网点各有 100 封问题信，正常信的数量相差十倍。</p>
+<table><tr><th>网点</th><th>正常信</th><th>找对</th><th>误报</th><th>精确率</th></tr><tr><td>甲</td><td>900</td><td>90</td><td>9</td><td>90.9%</td></tr><tr><td>乙</td><td>9,000</td><td>90</td><td>90</td><td>50%</td></tr></table>
+<p>乙网点的 90 次误报，除以 9,000 封正常信，误报率是 1%。复核员收到的是 180 封信，同样的 90 封误报占了他工作量的一半。<strong>分母换了，两个看似矛盾的数字就都说得通了。</strong></p>
+<h2>图 5 里，两种画法各告诉我们什么</h2>
+<p>作者关心的是，在少数目标淹没在大量普通样本中时，哪张图能让使用者看出问题。先只读 A 行。ROC 图横轴是误报率，纵轴是召回率。上例两个网点都落在（1%，90%）。</p>
+<p>再看 D 行。这里横轴是召回率，纵轴是精确率。两个网点都能找回九成问题信，纵坐标却从 90.9% 降到了 50%。把报警门槛一点点放宽，每个门槛各画一个点，便能连成论文里的曲线。上表是课程算例，图 5 展示的是作者的模拟结果。</p>
+<h2>读图前还得问网点要一个数</h2>
+<p>那就是正常信和问题信各占多少。假如为了测试方便，特意把两类各抽一半，算出的精确率就很难代表柜台上的实际工作量。只有在两类内部的识别表现保持不变时，才可以像上表这样只换数量来估算。</p>
+<p class="credit">Saito 与 Rehmsmeier · PLOS ONE 2015<br><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432#pone-0118432-g005">The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a></p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#errors">回到课程 · 第 15 章 →</a></footer></body></html>

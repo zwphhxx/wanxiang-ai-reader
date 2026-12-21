@@ -37,3 +37,8 @@ main a,.credit a{text-decoration:underline;text-underline-offset:4px}
 .paper{border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:15px}
 .paper small{display:block;margin-bottom:12px}
 .credit{overflow-wrap:anywhere}
+.papers h2{font-size:1.12em;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:.65em}
+.papers>a{display:block;text-decoration:none;color:var(--ink);padding:.85em 0;border-bottom:1px solid var(--line);line-height:1.5}
+.papers>a:hover b{color:var(--red)}
+.papers span{display:block;color:var(--dim);font:14px/1.65 var(--sans);margin-top:.35em}
+.equation{font:1.45em Georgia,serif;text-align:center;margin:1.2em 0}

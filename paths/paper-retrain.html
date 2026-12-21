@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多认对四张，值得换模型吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 24 章</small><h1>多认对四张，值得换模型吗？</h1><p>一份 360 张图的测试集上，线性模型答对 319 张，带隐藏层的模型答对 323 张。假如新增的错误恰好集中在一个数字上，换模型以后，某些邮编的识别率可能反而下降。</p>
+
+<p class="credit">Dietterich · Neural Computation 1998　<a href="https://doi.org/10.1162/089976698300017197">对照原文 · McNemar 检验与重复训练 ↗</a></p><h2>比较对象与控制条件</h2>
+<p>两组模型接收相同的 64 个像素值。基线直接计算十类得分，实验组先经过 32 个 tanh 隐藏单元。两组共享样本顺序和学习率安排。模型容量也随结构改变，因此实验无法单独估计非线性激活的作用。</p>
+<p>按原始顺序划出 1,200 张训练、237 张验证、360 张测试。各训练 12 轮，按验证集正确数选轮次，并列时选较早的一轮。三个随机种子各跑一次配对实验。</p>
+<table><tr><th>种子</th><th>基线答对</th><th>实验组答对</th><th>纠正</th><th>新增错</th></tr><tr><td>17</td><td>319</td><td>323</td><td>7</td><td>3</td></tr><tr><td>29</td><td>315</td><td>324</td><td>10</td><td>1</td></tr><tr><td>41</td><td>316</td><td>321</td><td>6</td><td>1</td></tr></table>
+<p>种子 17 对应的两列正确数相差 4，但有 10 张图的对错发生变化。两边都答对或都答错的图，对准确率差的贡献为零。</p>
+<h2>复算一次</h2>
+<p>下载<a href="predictions.csv" download>逐张预测记录（CSV）</a>，按 seed 筛选 17。每行一个样本，label 为标注，linear 和 hidden 为两种预测。先把两列预测分别与标注比较，再按标注数字分组。</p>
+<p><strong>用数字 8 检查你的计算。</strong>编号 1468 从错变对，1666 从对变错。两项相抵，这一类的正确数没有增加。若直接统计两列预测不同的次数，还会把两边都答错、却猜了不同数字的样本算进去。</p>
+<p>三个种子下，实验组平均多认对 6 张，约 1.67 个百分点。三次用的都是同一批图，不能把 1,080 行记录当成 1,080 个独立样本。</p>
+
+<h2>论文为什么先问能训练几次</h2>
+<p>假如两台识字机已经交货，邮局要比较手头这两台，在同一批新信上各考一次就能得到成对的结果。如果邮局打算每个月用新收到的信重练，关心的就是换一批训练样本之后，哪种训练办法更可靠。</p>
+<p>Dietterich 比较了五种统计检验。读<a href="https://pubmed.ncbi.nlm.nih.gov/9744903/">论文摘要</a>时留意两种预算。只能各训练一次时，他建议用 McNemar 检验。如果每种算法能训练十次，他还考察了五次对半划分，每次互换训练和测试两半的做法。课程里只换随机种子，训练集并没有对调。</p>
+<h2 id="paired">先比较已经交货的两台</h2>
+<p>把两个模型都认对的图拿走，再拿走两个模型都认错的图。桌上还剩十张。翻开其中一张，必有一方胜出。</p>
+<p>假定两个固定模型在同一来源的新样本上答对的概率相等。只看一对一错的情形，两边胜出的机会就该各占一半。如果每张图彼此独立，十张图里新模型能赢几次，可以用抛十次公平硬币来算。</p>
+<table><tr><th>新模型赢的次数</th><th>对应的正反面排列数</th></tr><tr><td>10 次或 0 次</td><td>1 + 1</td></tr><tr><td>9 次或 1 次</td><td>10 + 10</td></tr><tr><td>8 次或 2 次</td><td>45 + 45</td></tr><tr><td>7 次或 3 次</td><td>120 + 120</td></tr></table>
+<p>以七胜为例，挑出哪三次输就定下了整个次序，共有 10 × 9 × 8 ÷ 6 = 120 种。旧模型赢七次也算同样大的差距，所以表里把两个方向都列了出来。</p>
+<p>十次抛掷共有 1,024 种等可能的结果，表中占了 352 种。即使双方胜算相同，出现至少这么大差距的概率也有 <strong>352 ÷ 1,024 ≈ 34.4%</strong>。按常用的 5% 标准，这一次还不足以判定双方有差异。两者究竟相差多少，十张图能提供的信息很有限。</p>
+<p>这是 McNemar 检验的双侧精确算法。若同一个人写了许多张图，错误可能成串出现，独立性就要打个问号。这里的 34.4% 是在上述假设下对课程数据的演算。</p>
+
+<p class="credit">这里用<a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html">精确二项检验</a>演算课程数据。原论文研究的是不同检验的表现，34.4% 来自本课这十张图。</p>
+<h2>邮局还有一笔账要算</h2>
+<p>假设纠正一封错信能省一次人工处理，但新增的错误都发生在加急件上，每件要多花三倍工夫。省下七份工夫，赔进去九份。即使新模型多认对四张，邮局也会犹豫。</p>
+<p>这是另设的成本条件。现有记录只列出数字和预测，没有加急件标记。若要按处理成本选模型，下一次试用时就得把这项信息一起记下来。</p>
+<p class="credit">Dietterich · Neural Computation 1998<br><a href="https://doi.org/10.1162/089976698300017197">Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms</a></p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#retrain">回到课程 · 第 24 章 →</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报出九成把握，能认对九成吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 11 至 13 章</small><h1>报出九成把握，能认对九成吗？</h1>
+<p>假设手写数字识别器把一个 8 读成了 9，给 9 的概率高达 93%。一次猜错就能断定它过于自信吗？即使每次报出的概率都很准，报 93% 的一百次里，也该有约七次猜错。</p>
+
+<p class="credit">Guo 等 · ICML 2017　<a href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf#page=1">对照原文 · 图 1 与第 4 节 ↗</a></p><h2>先给课程里的识字机分组</h2>
+<p>把带隐藏层的模型每次给出的最高概率记下来，按大小分成四组。第三行有 29 张图，模型平均报出 92.8% 的把握，实际认对了 25 张。</p>
+<table><tr><th>最高概率</th><th>平均把握</th><th>答对 / 总数</th><th>正确率</th></tr><tr><td>低于 80%</td><td>59.0%</td><td>31 / 60</td><td>51.7%</td></tr><tr><td>80% 至 90%</td><td>85.6%</td><td>23 / 27</td><td>85.2%</td></tr><tr><td>90% 至 95%</td><td>92.8%</td><td>25 / 29</td><td>86.2%</td></tr><tr><td>95% 以上</td><td>99.0%</td><td>244 / 244</td><td>100.0%</td></tr></table>
+<p class="credit"><a href="confidence.csv" download>下载 360 张手迹的预测与置信度</a>。课程实验，随机种子 17。分界值归入较高一组。这里按手迹数据重新分组，论文使用另一套数据和分组。</p>
+<p>25 除以 29 约为 86.2%，比模型报出的把握低了约 6.6 个百分点。可这一组再多认对两张，正确率就成了 93.1%。只凭这 29 张，还很难认定偏差有多稳定。</p>
+<h2>为什么论文图 1 要画上下两排</h2>
+<p>右列是一个 110 层的网络。先看上排，柱子越高，落在这个置信度区间的图片越多。再看同一列的下排，蓝柱的高度换成了这组图片实际答对的比例。柱顶落在对角线下方，说明报出的把握偏高。上下对齐，才知道这个偏差牵涉多少次判断。</p>
+<h2>只改把握，不换答案</h2>
+<p>论文第 4 节的温度缩放给出了一个简便办法。假设只有两个候选，进 Softmax 之前的分数是 2 和 0。前者的概率约为 88%。把两项分数都除以 2，得到 1 和 0，前者仍排第一，概率却降到了约 73%。</p>
+<p>除数叫温度。所有分数都除以同一个正数，排名保持不变，分差缩小会让概率靠得更近。研究者在验证集上挑选温度，让真实类别的平均负对数概率尽可能小，再到测试集上检验。若只看第一名猜对了几次，前后两次的成绩会完全一样。</p>
+<p class="credit">Guo 等 · ICML 2017<br><a href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf#page=1">On Calibration of Modern Neural Networks</a></p></main>
+<footer><a href="lab.html">全部论文</a><a href="course.html#odds">回到课程 · 第 11 章 →</a></footer></body></html>
