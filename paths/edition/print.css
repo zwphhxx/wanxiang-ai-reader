@@ -58,3 +58,19 @@ html body main article figure.studyPrint>img{display:block;max-height:440px;widt
 html body main article figure.studyPrint figcaption{margin:.6em 0 0}
 html body main article .fieldwork.reel video{max-height:460px;height:auto;object-fit:contain}
 html body main article figure.original>video{display:block;width:100%;max-width:100%;height:auto;max-height:460px;object-fit:contain;margin:auto}
+
+html body main article .unfold{margin:1.5em 0;padding:0 0 0 1em;border-left:2px solid var(--red,#944420)}
+html body main article .unfold p{margin:.35em 0;font:500 1em/1.75 var(--serif)}
+html body main article .photoRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.4vw,16px);margin:1.5em 0 .65em}
+html body main article .photoRow figure.studyPrint{margin:0;width:100%}
+html body main article .photoRow figure.studyPrint img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+html body main article .photoRow figcaption{font:400 .9rem/1.55 var(--sans);color:inherit}
+html body main article .photoRow .picked img{outline:3px solid #aa5934;outline-offset:-3px}
+html body main article .windowDraw{font:400 .96rem/1.8 var(--sans)}
+html body main article .windowDraw button{border:none;border-bottom:1px solid;background:none;color:var(--red,#944420);font:inherit;cursor:pointer;margin-right:1em;min-height:44px}
+html body main article .walks,html body main article .tryCode{font:400 .94rem/1.8 var(--sans);font-variant-numeric:tabular-nums;padding:1em 0;border-block:1px solid #92867555;white-space:pre-wrap;overflow-wrap:anywhere}
+html body main article .walks p{font:inherit;margin:.3em 0}
+html body main article .tryCode code{font:400 .9rem/1.7 ui-monospace,monospace;white-space:inherit}
+html body.vol-chatgpt main article figure.studyPrint{max-width:580px}
+html body.vol-chatgpt main article figure.studyPrint>img{max-height:none;background:none}
+

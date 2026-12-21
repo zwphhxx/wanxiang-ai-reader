@@ -1,0 +1,4 @@
+Unmodified photographs via scikit-learn, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+china.jpg — danielbuechele https://www.flickr.com/photos/danielbuechele/6061409035/
+flower.jpg — vultilion https://www.flickr.com/photos/vultilion/6056698931/ (repository credit also lists danielbuechele)
+https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/datasets/images/README.txt

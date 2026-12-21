@@ -61,14 +61,14 @@ all('.lottery').forEach(box=>{
  function draw(){
   const u=Math.random(),k=u<p[0]?0:u<p[0]+p[1]?1:2
   counts[k]++;n++
-  out.textContent='春天到了，窗外的'+['花开了。','树又绿了。','猫在晒太阳。'][k]
-  stats.textContent='共抽 '+n+' 次　花 '+counts[0]+'　树 '+counts[1]+'　猫 '+counts[2]
+  out.textContent='春天到了，窗外的'+['花开了。','湖上有几条小船。','猫正看着我。'][k]
+  stats.textContent='共抽 '+n+' 次　花 '+counts[0]+'　湖 '+counts[1]+'　猫 '+counts[2]
  }
  choices(box,(_,val)=>{
   const w=[.6,.3,.1].map(x=>Math.pow(x,1/Number(val)))
   p=w.map(x=>x/w.reduce((a,b)=>a+b))
   counts=[0,0,0];n=0
-  box.querySelector('.chance').textContent=['花','树','猫'].map((s,j)=>s+' '+(100*p[j]).toFixed(1)+'%').join('　')
+  box.querySelector('.chance').textContent=['花','湖','猫'].map((s,j)=>s+' '+(100*p[j]).toFixed(1)+'%').join('　')
   out.textContent='春天到了，窗外的……';stats.textContent='每次都从同一个开头抽取。'
  })
  box.querySelector('.once').onclick=draw
