@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工智能　/　实验复算 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　实验复算</span></header><main><small>模型评估　·　配对比较</small><h1>多认对四张，值得换模型吗？</h1>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工智能　/　论文与实验 · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文与实验</span></header><main><small>模型评估　·　配对比较</small><h1>多认对四张，值得换模型吗？</h1>
 <p>一份 360 张图的测试集上，线性模型答对 319 张，带隐藏层的模型答对 323 张。假如新增的错误恰好集中在一个数字上，换模型以后，某些邮编的识别率可能反而下降。</p>
 <h2>比较对象与控制条件</h2>
 <p>两组模型接收相同的 64 个像素值。基线直接计算十类得分，实验组先经过 32 个 tanh 隐藏单元。两组共享样本顺序和学习率安排。模型容量也随结构改变，因此实验无法单独估计非线性激活的作用。</p>
@@ -8,6 +8,23 @@
 <h2>复算一次</h2>
 <p>下载<a href="predictions.csv" download>逐张预测记录（CSV）</a>，按 seed 筛选 17。每行一个样本，label 为标注，linear 和 hidden 为两种预测。先把两列预测分别与标注比较，再按标注数字分组。</p>
 <p><strong>用数字 8 检查你的计算。</strong>编号 1468 从错变对，1666 从对变错。两项相抵，这一类的正确数没有增加。若直接统计两列预测不同的次数，还会把两边都答错、却猜了不同数字的样本算进去。</p>
-<h2>这份证据还缺什么？</h2>
-<p>三个种子的平均增益为 6 张，约 1.67 个百分点。三次实验重复使用同一批图，不能把 1,080 行记录当成 1,080 个独立样本。当前结果支持在这批图上继续评估新模型。要推断它对陌生书写者的效果，还需按书写者划分数据，重新训练并测试。</p>
+<p>三个种子下，实验组平均多认对 6 张，约 1.67 个百分点。三次用的都是同一批图，不能把 1,080 行记录当成 1,080 个独立样本。</p>
+<h2 class="paper" id="paired"><small>第 24 章　·　对照实验</small>七胜三负，差距算大吗？</h2>
+<p>把两个模型都认对的图拿走，再拿走两个模型都认错的图。桌上还剩十张。翻开其中一张，必有一方胜出。</p>
+<p>假定两个固定模型在同一来源的新样本上答对的概率相等。只看一对一错的情形，两边胜出的机会就该各占一半。如果每张图彼此独立，十张图里新模型能赢几次，可以用抛十次公平硬币来算。</p>
+<table><tr><th>新模型赢的次数</th><th>对应的正反面排列数</th></tr><tr><td>10 次或 0 次</td><td>1 + 1</td></tr><tr><td>9 次或 1 次</td><td>10 + 10</td></tr><tr><td>8 次或 2 次</td><td>45 + 45</td></tr><tr><td>7 次或 3 次</td><td>120 + 120</td></tr></table>
+<p>以七胜为例，挑出哪三次输就定下了整个次序，共有 10 × 9 × 8 ÷ 6 = 120 种。旧模型赢七次也算同样大的差距，所以表里把两个方向都列了出来。</p>
+<p>十次抛掷共有 1,024 种等可能的结果，表中占了 352 种。即使双方胜算相同，出现至少这么大差距的概率也有 <strong>352 ÷ 1,024 ≈ 34.4%</strong>。按常用的 5% 标准，这一次还不足以判定双方有差异。两者究竟相差多少，十张图能提供的信息很有限。</p>
+<p>这是 McNemar 检验的双侧精确算法。若同一个人写了许多张图，错误可能成串出现，独立性就要打个问号。这里的 34.4% 是在上述假设下对课程数据的演算。</p>
+<p class="credit">读原文　Dietterich（1998），<a href="https://doi.org/10.1162/089976698300017197">Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms</a>。留意作者为什么要区分只训练一次和能反复训练的情形。换一批训练数据重新训练，得到的已经是另一对模型。<a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html">精确检验的计算方法</a></p>
+<h2 class="paper" id="fresh"><small>第 8 章　·　测试集的代表性</small>换一批图，名次还算数吗？</h2>
+<p>在<a href="course.html#retrain-3">课程的手写数字实验</a>里，两种模型分别训练了三次。每次换一个随机种子，测试时用的却始终是那 360 张图。要知道这次领先能不能保持，最想换掉的其实是考题。</p>
+<p>Recht 等人做过一次规模更大的复试。他们尽量沿用原来的采集办法，给 CIFAR-10 和 ImageNet 各做了一份新测试集，再请已有的图像分类模型来考一遍。</p>
+<p>在新版 ImageNet 测试集上，模型的准确率普遍下降了约 11 到 14 个百分点。可把各模型在新旧两次考试中的得分画在一起，点又大致排成一条上升的直线。原先成绩更好的模型，换了考题往往依然领先。</p>
+<p><strong>估计一台机器能认对多少张，和判断两台机器谁更准，需要分别看结果。</strong>作者进一步比较了样本筛选方式，认为新旧测试集在选图时的细微差别，很可能解释了相当一部分降幅。</p>
+<p class="credit">读原文　Recht、Roelofs、Schmidt 与 Shankar（2019），<a href="https://proceedings.mlr.press/v97/recht19a.html">Do ImageNet Classifiers Generalize to ImageNet?</a>，ICML。读图时，先找新旧准确率相等的位置，再看散点整体向哪边倾斜。</p>
+<h2>给识字机换一份考卷</h2>
+<p>先固定两台机器和评分办法，再请一批没参加过训练的人各写一遍 0 到 9。给每个人留一行，记下两台机器各认对几个字、纠正几个、又错了几个。这样就能查出，总成绩的提高是不是主要来自某一两个人的笔迹。</p>
+<p>如果要估计差距的波动范围，可以按人有放回地抽样，每次连同这个人写的十张图一起取出，重新算两台机器的准确率差。原 CSV 没有书写者编号，这一步须另采数据。论文里的降幅也不能拿来预测这批手迹的成绩。</p>
+
 <p class="credit">数据来自 E. Alpaydin 与 C. Kaynak 的 <a href="course.html#about">UCI 手写数字集与课程实验</a>。记录含三个随机种子下的模型输出，样本编号从零开始。</p></main><footer><a href="./">返回专题</a><a href="course.html#retrain">对照实验的训练方法 →</a></footer></body></html>
