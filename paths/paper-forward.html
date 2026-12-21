@@ -1,17 +1,18 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>网络加深了，怎么连训练题都做得更差？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 20 至 22 章</small><h1>网络加深了，怎么连训练题都做得更差？</h1>
-<p>在图像分类比赛中，研究者常常给网络多加几层，让它能把简单的笔画、轮廓逐层组合成复杂的形状。沿着这个思路，试着把一个练好的 18 层网络加深到 34 层。如果多出来的层能把收到的数字原样传下去，新网络至少可以保住原来的成绩。可何恺明等人把两个网络从头训练，反倒是浅的那个做得好。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多加十六层，为什么连练过的照片也认错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 20 至 22 章</small><h1>多加十六层，为什么连练过的照片也认错了？</h1>
+<p>要在照片里认出自行车，可以先找明暗交界，再找弧线，最后看两个圆轮之间有没有车架。神经网络也能分几步处理照片。每一步接过一组数，算出一组新数交给下一步。这样的一步就是一层。具体用哪些线索，由程序在训练中学出来。</p>
+<p>多加几层，就多了几次组合线索的机会。假设有一台训练好的 18 层网络，我们在中间插入 16 层。如果多出来的层能把收到的数字原样传下去，新网络至少可以保住原来的成绩。可何恺明等人把两个网络从头训练，反倒是浅的那个做得好。</p>
 <h2>多加几层，训练时就已经落后了</h2>
-<p>图中横轴是一遍遍读训练集的次数，纵轴越低，错误越少。只看左半幅，青色代表 18 层，红色代表 34 层。细线记录训练错误，粗线记录验证错误。</p>
+<p>训练时，网络每读一批照片就调整一次内部的数值。这些可以调整的数叫参数。图中横轴每增加 1，表示调整了一万次。纵轴是认错的百分比，越低越好。只看左半幅，青色代表 18 层，红色代表 34 层。细线是练习用的照片上认错的比例，粗线是另留一批照片做验证时认错的比例。</p>
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="495" src="media/guides/deeper.webp" alt="左边用普通网络，红线大多在青线上方。右边给网络加了一条直连通路，再看两种颜色的上下顺序。"><figcaption><b>图 4</b>　左边用普通网络，红线大多在青线上方。右边给网络加了一条直连通路，再看两种颜色的上下顺序。</figcaption></figure>
 <p>假如深网络只是把训练图片记得太熟，换到新图片才吃亏，应该看到它在训练集上占优。可图里 34 层网络的训练错误也更高。</p>
-<p>这里有一步很容易漏掉。我们能在纸上写出一组原样传递的参数，并不保证从随机起点出发，靠梯度下降就能找到它。</p>
+<p>人可以事先把新添的层设成原样传递。训练程序却是从随机的数值开始，一次次小幅调整。怎样让它更容易保留已经有用的信号呢？</p>
 <h2>把原样传递的那一路单独留下</h2>
 <p>下面的两个长方框代表两层计算。最上面的输入分成两路，一路经过两个框，另一路沿右侧弯线直接送到加号。</p>
 <figure class="plate" style="max-width:380px"><img loading="lazy" width="547" height="315" src="media/guides/shortcut.webp" alt="右路保留输入 x，左路算出改变量 F(x)。在加号处汇合以后，再把负数截为零。"><figcaption><b>图 2</b>　右路保留输入 x，左路算出改变量 F(x)。在加号处汇合以后，再把负数截为零。</figcaption></figure>
 <p>假设某个位置传来 6，希望这个模块输出 6.2。普通模块得自己算出 6.2。原论文图 2 另接了一条路，把 6 直接送到了加号旁边，另一条路只需补上 0.2。如果希望保留 6，这条路输出零就行。</p>
 <p class="equation"><var>y</var> = <var>x</var> + <var>F</var>(<var>x</var>)</p>
-<p>这里的残差 <var>F</var>(<var>x</var>) 是在输入上加的改变量。上式写到加号为止，原论文图 2 在相加后还有一次 ReLU。例子选了正数，所以这一步没有改变结果。两条路形状不同时，还要先把维度对齐。</p>
-<p>沿相反方向看梯度。输入增加一点，即使残差分支几乎不动，直连那条路仍会把这点变化送到加号。对一个数来说，加法处的导数是 1 + <var>F</var>′(<var>x</var>)。如果后一项恰好是 −1，两项照样会抵消。多了一条传递途径，梯度也仍有可能变小。</p>
+<p>这里的残差 <var>F</var>(<var>x</var>) 是在输入上加的改变量。上式写到加号为止，原论文图 2 在相加后还要做一次叫 ReLU 的运算，负数改成零，其余照留。例子选了正数，所以这一步没有改变结果。两条路形状不同时，还要先把维度对齐。</p>
+<p><strong>输入稍微变一点，后面还能察觉吗？</strong> 训练时，程序要算出早先某个数变一点，最后的损失会跟着变多少。这个变化率决定了程序该往哪个方向调。先只看图里的加号。输入增加一点，即使残差分支几乎不动，直连那条路仍会把这点变化送到加号。对一个数来说，假如输入从 6 增至 6.01，左路的输出也从 0.2 增至 0.22，那么总和就从 6.2 增至 6.23。总和的增量是输入增量的 3 倍，直连贡献了 1 倍，左路贡献了 2 倍。把变化取得越来越小，这个比值就趋近于导数。记左路的导数为 <var>F</var>′(<var>x</var>)，总和的导数就是 1 + <var>F</var>′(<var>x</var>)。如果后一项恰好是 −1，两项照样会抵消。多了一条传递途径，梯度也仍有可能变小。</p>
 <h2>回到表 2，分别比较两种网络</h2>
 <figure class="comparison"><b>普通网络</b><div><span>18 层</span><i><em style="width:93.1333%"></em></i><span>27.94%</span></div><div><span>34 层</span><i><em style="width:95.1333%"></em></i><span>28.54%</span></div><b>残差网络</b><div><span>18 层</span><i><em style="width:92.9333%"></em></i><span>27.88%</span></div><div><span>34 层</span><i><em style="width:83.4333%"></em></i><span>25.03%</span></div><figcaption>原文表 2，ImageNet 验证集的第一名错误率。每张图取十个裁剪区域。满格为 30%，越短越好。</figcaption></figure>
 <p>从 18 层加到 34 层，普通网络的错误率升了 0.60 个百分点，残差网络却降了 2.85 个百分点。改用残差结构以后，深网络也能把训练题做得更好了。这个对照支持直连有助于训练这组深网络。要分清作用有多少来自梯度传递，还需要单独的实验。</p>
@@ -38,7 +39,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#forward">回到课程 · 第 20 章 →</a></footer><script>
+<footer><a href="paper-batches.html">下一篇 · 批量与学习率 →</a><a href="course.html#forward">回到课程 · 第 20 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=20&&from<=22){

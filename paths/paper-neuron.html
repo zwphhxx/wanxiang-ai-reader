@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>棋谱里的三千万个局面，来自几盘棋？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 17 至 19 章</small><h1>棋谱里的三千万个局面，来自几盘棋？</h1>
 <p>AlphaGo 要从高手的棋谱里学下围棋。一页棋谱摊在面前，可以考它两道不同的题。棋手下一步落在哪里，翻一页就知道。眼下这一方最后能不能赢，要翻到棋谱末尾。两种答案，适合的取样办法也不一样。</p>
 <h2>先把一颗棋子拆开看</h2>
-<p>同一个交叉点可以同时属于“己方有子”和“这串子只剩一口气”两张特征图。一个神经元读取附近几格，把每个数乘上各自的权重再加起来。把同一组权重移到别处，就能在新位置找相同的局部棋形。后一层接收许多这样的结果，观察范围也跟着扩大。</p>
-<p>论文的监督策略网络预测高手下一手，完整特征下答对 57.0%，只用棋盘位置与落子历史时答对 55.7%。两者相差 1.3 个百分点。这里比的是预测人类落子，赢棋还得另测。</p>
+<p>围棋下在横线和竖线的交叉点上。假设棋盘中央有一颗孤立的黑子，上、下、左都紧挨着白子，只有右边空着。这个空位叫作它的一口“气”。白棋再占住这里，就能提走这颗黑子。</p>
+<p>轮到黑棋时，可以照着棋盘做两张方格表。第一张在有黑子的地方填 1，其余填 0。第二张只在剩一口气的棋子所在处填 1。刚才那颗黑子在两张表里都是 1。拿掉上面的白子，黑子还在原位，但现在有两口气，第二张表里的 1 就变成了 0。这样一张记录某种信息的表叫<strong>特征图</strong>。</p>
+<p>网络里的一个计算单元叫<strong>神经元</strong>。它读取附近几格，把每个数乘上各自的权重再加起来。权重越大，对应格子从 0 变成 1 时，给总分加得越多。把同一组权重移到别处，就能在新位置找相同的局部棋形。后一层接收许多这样的结果，观察范围也跟着扩大。</p>
+<p>作者让网络给每个可能的落子位置打分，拿得分最高的位置和棋谱核对。这就是论文里监督训练的策略网络。完整特征下答对 57.0%，只用棋盘位置与落子历史时答对 55.7%。两者相差 1.3 个百分点。这里比的是预测人类落子，赢棋还得另测。</p>
 <h2>棋谱和自我对弈各教了什么</h2>
 <p>看左半幅底下的两张棋盘。左边是高手下过的棋，右边是程序自己下的棋。顺着箭头读，第一批棋教程序模仿高手落子，再让不同版本的程序彼此对弈，用输赢改进策略。对弈途中留下的局面，还能拿来训练另一张网络。</p>
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="562" src="media/guides/policy.webp" alt="看右半幅最上方。策略网络给出一盘棋上各处的落子概率。价值网络把整个棋盘归结为一个数，估计这一方的胜负前景。"><figcaption><b>图 1</b>　看右半幅最上方。策略网络给出一盘棋上各处的落子概率。价值网络把整个棋盘归结为一个数，估计这一方的胜负前景。</figcaption></figure>
@@ -34,7 +36,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#neuron">回到课程 · 第 17 章 →</a></footer><script>
+<footer><a href="paper-forward.html">下一篇 · 网络深度与残差连接 →</a><a href="course.html#neuron">回到课程 · 第 17 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=17&&from<=19){

@@ -2,7 +2,8 @@
 <p>在坦桑尼亚的塞伦盖蒂，研究人员架了 225 台相机，收回来约 320 万张照片。哪怕每张只看一秒钟，一个人每天看八小时，也得连续看上三个多月。有时动物只在第一张照片里露了一面，第二张就走了。研究人员要给整批相片登记物种，首先得决定，究竟给一张照片打分，还是给一整组连拍打分。</p>
 <figure class="photo"><img src="media/trap1.jpg" alt="三张连拍只有第一张出现羚羊"><figcaption>原论文图 4。整组标为羚羊，逐张继承标签会把后两张空景也标成羚羊。Norouzzadeh 等，CC BY-NC-ND 4.0，原图未改。</figcaption></figure>
 <h2>机器在哪一步可以交给人</h2>
-<p>Norouzzadeh 团队把任务分成两关。第一关把空景和动物分开，第二关给动物辨认物种。物种判断最有把握的一项如果仍低于门槛，照片就留给志愿者。改变门槛会改变哪些照片通过，模型本身的权重保持不变。</p>
+<p>假设机器看见一只动物，给羚羊、斑马和其他动物分别打了 70、20 和 10 分。一定要选一个，它会选羚羊。可要是规定最高分至少达到 90 分才准自动登记，这组照片就得交给人。这里的 90 分叫<strong>分类阈值</strong>。</p>
+<p>Norouzzadeh 团队把任务分成两关。第一关把空景和动物分开，第二关给动物辨认物种。物种判断最有把握的一项如果仍低于门槛，照片就留给志愿者。改变门槛会改变哪些照片通过，同一张照片得到的分数依旧一样。</p>
 <p>下面按作者的比例折算成一万份相同构成的记录。实际研究收集了约 120 万组连拍。</p>
 <table><tr><th>处理去向</th><th>折算过程</th><th>份数</th></tr><tr><td>空景</td><td>10,000 × 75%</td><td>7,500</td></tr><tr><td>自动辨认</td><td>2,500 × 97.2%</td><td>2,430</td></tr><tr><td>人工辨认</td><td>2,500 − 2,430</td><td>70</td></tr></table>
 <p>按论文估算，自动处理的有 9,930 份。物种识别采用 43% 的置信度门槛，留下的自动判断整体达到了约 96.6% 的准确率。43% 是最低入选分数，入选的大多数照片可以远高于它。</p>
@@ -32,7 +33,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#classes">回到课程 · 第 9 章 →</a></footer><script>
+<footer><a href="paper-odds.html">下一篇 · 概率与校准 →</a><a href="course.html#classes">回到课程 · 第 9 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=9&&from<=10){

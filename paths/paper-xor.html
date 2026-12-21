@@ -1,9 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能画出弯曲的边界，为什么还学不动？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 16 章，延伸至第 18 章</small><h1>能画出弯曲的边界，为什么还学不动？</h1>
-<p>在一张黑白手迹上选相邻两格。一个黑一个白，说明两格之间有一道笔画边缘。两个都黑或都白，这里就没有明暗交界。把有墨记作 1，没墨记作 0，这条规则叫异或。设两块的 0、1 值加起来等于 <var>s</var>。只要能在 <var>s</var> 为 1 时亮起来，在 0 和 2 时都熄灭，异或就解开了。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能认出笔画边缘的规则，机器学得会吗？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 16 章，延伸至第 18 章</small><h1>能认出笔画边缘的规则，机器学得会吗？</h1>
+<p>在一张黑白手迹上选相邻两格。一个黑一个白，说明两格之间有一道笔画边缘。两个都黑或都白，这里就没有明暗交界。把有墨记作 1，没墨记作 0，这条规则叫异或。</p>
+<p>把两格的数加起来，记作 <var>s</var>。只要能在 <var>s</var> 为 1 时亮起来，在 0 和 2 时都熄灭，异或就解开了。</p>
 <h2>两个门槛合成一段范围</h2>
-<p>第一个单元检查总数是否超过 0.5，第二个检查是否超过 1.5。前一个输出减后一个，三种总数依次得到 0、1、0。问题在于，门槛从 0.5 挪到 0.51，没有一张图的输出改变。靠微小的变化去试方向，常常看不到效果。</p>
+<p>一个计算单元只做一次判断，超过门槛就给 1，否则给 0。门槛设在 0.5，能挑出有墨的格子，却也会把两格都黑的情形选进来。再用一个门槛 1.5，专门挑出两格都黑的情形，从第一次的结果里扣掉。</p>
+<table><tr><th>两格</th><th>超过 0.5</th><th>超过 1.5</th><th>相减</th></tr><tr><td>白白</td><td>0</td><td>0</td><td>0</td></tr><tr><td>黑白或白黑</td><td>1</td><td>0</td><td>1</td></tr><tr><td>黑黑</td><td>1</td><td>1</td><td>0</td></tr></table>
+<p>两个单元先算，后面再做减法。像这样夹在输入和最终答案之间的一组计算单元，叫<strong>隐藏层</strong>。刚才是我们替它挑好了门槛。假设让程序微调门槛，看看错误变多了还是变少了。门槛从 0.5 挪到 0.51，没有一张图的输出改变。靠微小的变化去试方向，常常看不到效果。</p>
 <h2>把硬门槛换成平滑曲线</h2>
-<p>用 S 形的 sigmoid 把输入变成 0 到 1 之间的数。它在中间最敏感，越靠近两端越平。若输出记作 <var>p</var>，这一点的斜率等于 <var>p</var>(1 − <var>p</var>)。</p>
+<p>把“过线才给 1”改成“离门槛越近，越接近半分，越过门槛越多，越接近满分”。常用的做法是先用总数减去门槛，再用 S 形的 sigmoid 把输入变成 0 到 1 之间的数。它在中间最敏感，越靠近两端越平。若输出记作 <var>p</var>，这一点的斜率等于 <var>p</var>(1 − <var>p</var>)。</p>
 <table><tr><th>输出</th><th>斜率</th><th>输入增加 0.01 时输出约增</th></tr><tr><td>0.50</td><td>0.25</td><td>0.0025</td></tr><tr><td>0.01</td><td>0.0099</td><td>0.000099</td></tr></table>
 <p>同样的改动，第二行只得到第一行约二十五分之一的反应。输出贴近端点，对输入很不敏感，叫作饱和。上表是函数算例。</p>
 <h2>哪一层先停了下来</h2>
@@ -34,7 +37,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
+<footer><a href="paper-neuron.html">下一篇 · 特征图与神经元 →</a><a href="course.html#xor">回到课程 · 第 16 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=16&&from<=16){

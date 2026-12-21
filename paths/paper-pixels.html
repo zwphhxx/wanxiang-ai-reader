@@ -1,7 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从星光里找行星，为什么要看两种尺度？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 2、3 章</small><h1>从星光里找行星，为什么要看两种尺度？</h1>
 <p>开普勒望远镜每隔一段时间，记下恒星有多亮。行星从它面前经过，会挡住一点光。天文学家管这件事叫<strong>凌日</strong>。</p>
 <p>如果每隔几天就暗一次，会不会是同一颗行星又绕回来了？还有一种可能，两颗恒星互相绕着转，也会定期挡住彼此。</p>
-<p>Shallue 和 Vanderburg 想训练一台能分辨这些信号的机器。天文学家已经核查过许多条记录，答案是现成的。两人得先解决一个问题，<strong>怎样把一长串读数交给机器，才能保留判断所需的细节？</strong></p>
+<p>天文学家已经查明了许多次变暗的原因。Shallue 和 Vanderburg 把这些记录用来教机器认行星。每次先给机器看一颗星的亮度记录，让它猜，再用已知答案纠正它。这种学法叫<strong>监督学习</strong>。</p>
+<p>望远镜交来的数据可能有几万个数。假如只留下平均亮度，一颗偶尔变暗的星和一颗始终稍暗的星就可能完全一样。<strong>怎样把一长串读数交给机器，才能保留判断所需的细节？</strong></p>
 <h2>同一次变暗，放在两个时间尺度上看</h2>
 <p>每个蓝点代表一小段时间里的亮度。越往右，时间越晚。点越低，星光越暗。左边画了一整个周期，右边只画中间变暗的那一小段。</p>
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="383" src="media/guides/transit-a.webp" alt="左图中间有一处窄窄的下凹。右图把这段时间拉开，能看清星光怎样变暗，又怎样恢复。"><figcaption><b>图 3a</b>　左图中间有一处窄窄的下凹。右图把这段时间拉开，能看清星光怎样变暗，又怎样恢复。</figcaption></figure>
@@ -15,7 +16,8 @@
 <figure class="plate" style="max-width:680px"><img loading="lazy" width="1500" height="379" src="media/guides/transit-c.webp" alt="中间的小凹口和左端的大凹口相隔约半个周期。右图只保留了中间这次。"><figcaption><b>图 3c</b>　中间的小凹口和左端的大凹口相隔约半个周期。右图只保留了中间这次。</figcaption></figure>
 <p>这里是两颗恒星互相遮挡。较暗的星从亮星前面经过，和它绕到亮星后面被挡住，损失的光量可能相差很大。只看浅的那次，就容易把它认成行星。</p>
 <h2>怎样检验两种视野各有用处</h2>
-<p>选定模型时，作者把一个周期整理成 2,001 个数，把凌日附近另做成 201 个数。模型可以分别从两排数字中提取线索，再合起来判断。为了知道多做这一排值不值得，他们让三种模型各考三次。每一行都用同一批考题，依次只给全景、只给局部、两种都给。</p>
+<p>选定模型时，作者把一个周期整理成 2,001 个数，把凌日附近另做成 201 个数。模型可以分别从两排数字中提取线索，再合起来判断。研究者比较了三种读数办法，每种都分别用全景、局部和两者合用来训练，再用同一批没参与训练的记录考试。</p>
+<p>表中每一行是一种办法。<strong>线性模型</strong>给每个位置分配一个权重，再把各处的贡献加起来。<strong>全连接网络</strong>先让许多计算单元各自看整排读数，再综合它们的判断。<strong>卷积网络</strong>每次只看相邻几格，把同一套计算沿着曲线移动。这样，哪怕凹口偏了几格，识别它的办法仍然用得上。</p>
 <table><tr><th>模型</th><th>全局</th><th>局部</th><th>同时用</th></tr><tr><td>线性</td><td>86.9%</td><td>87.9%</td><td>91.7%</td></tr><tr><td>全连接</td><td>90.2%</td><td>91.2%</td><td>94.1%</td></tr><tr><td>卷积</td><td>95.4%</td><td>92.4%</td><td>96.0%</td></tr></table>
 <p class="credit">原论文表 1，测试集分类准确率。预测为行星的概率超过一半，才计作行星。</p>
 <p>横着读最后一行。只放大局部会丢掉一些线索。两种都用，比全局单独用多了 0.6 个百分点。再看第一行，即使只给每一格分配一个权重，组合输入也比该行最好的单一输入高 3.8 个百分点。</p>
@@ -45,7 +47,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#pixels">回到课程 · 第 2 章 →</a></footer><script>
+<footer><a href="paper-calibrate.html">下一篇 · 参数、损失与梯度 →</a><a href="course.html#pixels">回到课程 · 第 2 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=2&&from<=3){

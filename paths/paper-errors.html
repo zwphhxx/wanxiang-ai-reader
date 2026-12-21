@@ -1,7 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>误报率只有 1%，为什么一半警报都错了？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 15 章</small><h1>误报率只有 1%，为什么一半警报都错了？</h1>
 <p>分拣机把疑似写错邮编的信件交给人复核。试运行时，每十封警报里大约九封真有问题。换到另一家网点，十封警报里只有五封是真的。两家用的机器和报警门槛都一样，差别出在哪里？</p>
-<h2>把两家网点的信件数填回去</h2>
-<p>假设机器能找出九成有问题的信，又会把百分之一的正常信误送复核。两家网点各有 100 封问题信，正常信的数量相差十倍。</p>
+<h2>同一封误报，算在哪一组里</h2>
+<p>先拿一封邮编正确、却被机器拦下的信来说。维修人员想知道，每一百封正常信里，有几封会像它一样被拦下。这个比例叫<strong>误报率</strong>。复核员想知道的却是，桌上一百封被拦下的信里，到底有几封真写错了。后一个比例叫<strong>精确率</strong>。</p>
+<p>还有一些写错的信可能直接寄走了。所有问题信里被找出来的比例，叫<strong>召回率</strong>。假设机器能找出九成有问题的信，又会把百分之一的正常信误送复核。两家网点各有 100 封问题信，正常信的数量相差十倍。</p>
 <table><tr><th>网点</th><th>正常信</th><th>找对</th><th>误报</th><th>精确率</th></tr><tr><td>甲</td><td>900</td><td>90</td><td>9</td><td>90.9%</td></tr><tr><td>乙</td><td>9,000</td><td>90</td><td>90</td><td>50%</td></tr></table>
 <p>乙网点的 90 次误报，除以 9,000 封正常信，误报率是 1%。复核员收到的是 180 封信，同样的 90 封误报占了他工作量的一半。<strong>分母换了，两个看似矛盾的数字就都说得通了。</strong></p>
 <h2>让正常信增加十倍</h2>
@@ -37,7 +38,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#errors">回到课程 · 第 15 章 →</a></footer><script>
+<footer><a href="paper-xor.html">下一篇 · 隐藏层与激活函数 →</a><a href="course.html#errors">回到课程 · 第 15 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=15&&from<=15){

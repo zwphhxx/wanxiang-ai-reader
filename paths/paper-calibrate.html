@@ -1,11 +1,14 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读完所有样本，再改一次参数？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 4 至 7 章</small><h1>读完所有样本，再改一次参数？</h1>
-<p>Bottou 在论文里讨论了一个很实际的选择。预算只够把全部记录读一遍，程序可以等读完再改一次参数，也可以每读一条就改一次。哪种办法更早用上已经读到的信息？</p><p>论文用文本分类等任务测试训练速度。要弄清两种算法究竟差在哪儿，用三次温度测量就能把每一步算清楚。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>温度计报低了，测一次就调，还是测完再调？ · 万象</title><link rel="stylesheet" href="press.css"><body><header><a href="./" aria-label="返回人工智能首页">万象</a><span>人工智能　/　论文选读</span></header><main><small><a href="lab.html">论文选读</a>　/　第 4 至 7 章</small><h1>温度计报低了，测一次就调，还是测完再调？</h1>
+<p>把一支电子探头和一支校准过的温度计放进同一杯水。探头报 10 度，温度计显示 11 度。如果以后把探头的读数一律加 1 度，这杯水就测准了。换一杯水呢？</p>
+<p>这里的“加几度”就是程序可以调整的数，叫<strong>参数</strong>。用测量记录来决定这个数，便是在训练一个只有一个参数的模型。Bottou 研究的是训练要花多少时间。他用文本分类等任务做实验。我们先用三杯水看清楚，什么时候改参数会影响结果。</p>
 <h2>校准温度计，往上调还是往下调</h2>
-<p>用课程中的三次读数做一个小实验。电压每升 1 伏，预测温度升 10 度。先只改截距 <var>b</var>，即每次预测都要加上的数。取 <var>b</var> = 0，误差按预测减实测计算。</p>
+<p>探头实际测到的是电压。假设程序把电压读数乘以 10，再加一个固定的修正值 <var>b</var>。这个固定值叫截距。先把它设为零，看看三杯水各差多少度。表中误差用预测值减实测值。</p>
 <table><tr><th>电压</th><th>实测</th><th>预测</th><th>误差</th></tr><tr><td>1 V</td><td>11</td><td>10</td><td>−1</td></tr><tr><td>2 V</td><td>24</td><td>20</td><td>−4</td></tr><tr><td>3 V</td><td>31</td><td>30</td><td>−1</td></tr></table>
-<p>三次都报低了，应该把截距往上调。调多少，取决于损失对截距有多敏感。这里用误差平方的一半来计分，算起来方便。</p><p>把截距增加一点 <var>h</var>，每项误差 <var>e</var> 都变成 <var>e</var> + <var>h</var>。展开平方，损失增加了 <var>eh</var> + <var>h</var>²/2。除以这一步的长度，让步长趋近零，剩下的就是 <var>e</var>。</p>
+<p>第一杯少报 1 度，第二杯少报 4 度，第三杯又只少报 1 度。给每杯都加 1 度，第二杯还差 3 度。要是都加 4 度，另外两杯又会报高。怎样比较这些调法？</p>
+<p>我们给误差记分，每杯记误差平方的一半，叫作<strong>损失</strong>。第一杯记 0.5 分，第二杯记 8 分。分数越低越好。把修正值从 0 调到 1，第二杯的分数就从 8 降到了 4.5。训练程序要知道，修正值刚开始往上调的时候，分数降得有多快。</p><p>把截距增加一点 <var>h</var>，每项误差 <var>e</var> 都变成 <var>e</var> + <var>h</var>。展开平方，损失增加了 <var>eh</var> + <var>h</var>²/2。除以这一步的长度，让步长趋近零，剩下的就是 <var>e</var>。只有一个参数时，这个变化率就是<strong>梯度</strong>。第二杯的梯度是 −4，意思是刚开始把修正值提高 0.01 度，损失就会下降约 0.04 分。</p>
 <h2>先平均，还是先走一步</h2>
-<p>原文式 2 先收齐每条记录的梯度再平均。上表平均为 −2。学习率取 0.5，新的截距为 0 − 0.5 × (−2) = 1。若随机抽一条就走，抽到第二条会走到 2，另两条只会走到 0.5。</p>
+<p>程序从当前的修正值里减去“梯度 × 学习率”。负梯度会让修正值变大。学习率决定每次调多少。这种沿梯度的反方向调整参数的办法叫<strong>梯度下降</strong>。</p>
+<p>原文式 2 先收齐每条记录的梯度再平均。上表平均为 −2。学习率取 0.5，新的截距为 0 − 0.5 × (−2) = 1。随机抽一条记录就更新一次，叫<strong>随机梯度下降</strong>。抽到第二条会走到 2，另两条只会走到 0.5。</p>
 <p>三个落点平均为 1。<strong>从同一个起点出发，均匀抽取一条，平均更新方向和全量更新相同。</strong>但连续走三步时，每一步都会换起点，走出来的结果通常不同。</p>
 <h2>同样读三条，算一遍就知道</h2>
 <p>按表中顺序逐条更新，截距先变成 0.5。第二次预测变为 20.5，误差 −3.5，截距升到 2.25。第三次预测变为 32.25，最后回到 1.625。全量更新只走了一步，停在 1。这个小例子展示计算次数的差别，不能靠一个次序就断定哪种算法总能更快收敛。</p>
@@ -37,7 +40,7 @@
  box.onclick=e=>{if(e.target===box)box.close()}
 })()
 </script>
-<footer><a href="lab.html">全部论文</a><a href="course.html#calibrate">回到课程 · 第 4 章 →</a></footer><script>
+<footer><a href="paper-generalize.html">下一篇 · 测试集与泛化 →</a><a href="course.html#calibrate">回到课程 · 第 4 章 →</a></footer><script>
 const from=Number(new URLSearchParams(location.search).get('from'))
 const chapters=['labels', 'pixels', 'weights', 'calibrate', 'loss', 'gradient', 'step', 'generalize', 'classes', 'boundary', 'odds', 'softmax', 'entropy', 'matrix', 'errors', 'xor', 'neuron', 'activation', 'hidden', 'forward', 'chain', 'backward', 'batches', 'retrain']
 if(Number.isInteger(from)&&from>=4&&from<=7){
