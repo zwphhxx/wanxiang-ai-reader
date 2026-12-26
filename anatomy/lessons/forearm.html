@@ -1186,4 +1186,66 @@ if(window.ResizeObserver)new ResizeObserver(()=>paint()).observe(scene);
 if(ids.includes(window.__startStep))show(ids.indexOf(window.__startStep),false);else route();
 
 
-})();</script></body></html>
+})();</script><style>#lessonHead{display:none}
+:is(#words,#response) .term{color:var(--wx-active);font:inherit;font-weight:580;padding:0;background:none;min-height:0;display:inline;border:0;line-height:inherit;cursor:pointer}
+:is(#words,#response) .term:hover{text-decoration:underline}
+#reader #words h2,#wxTry h2{font:600 19px/1.48 var(--wx-font);margin:8px 0 12px}
+#reader #words>p,#reader #words>div>p{line-height:1.79}
+#wxTry{padding:18px 0;margin:18px 0;border-top:1px solid var(--wx-hair)}
+#wxTry button{background:var(--wx-tint);color:inherit;padding:0 15px;border-radius:24px;min-height:42px;font-size:16px}
+#wxTry p{margin:12px 0 0;line-height:1.7}
+#mesh,#frame{position:relative}
+#mesh .guide,#frame .guide{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2;width:100%;height:100%}
+#frame .guide text,#mesh .guide text{font:500 13px var(--wx-font);fill:var(--wx-fg);stroke:var(--wx-base);stroke-width:4;paint-order:stroke}
+@media(max-width:780px) and (orientation:portrait){
+ #lessonHead{display:block;flex:none;padding:clamp(9px,2dvh,19px) 5.5vw 4px}
+ #lessonHead .topic{font:520 13px/1.5 var(--wx-font);color:var(--wx-active)}
+ #lessonHead .title{font:630 clamp(21px,6.1vw,26px)/1.26 var(--wx-font);letter-spacing:-.028em;margin-top:6px;text-wrap:balance}
+ #reader #topic,#reader #title{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;margin:0;padding:0}
+ body main #viewport{height:min(32dvh,80vw,405px)}
+ body main figure{padding:3px 8px 0;border-bottom:1px solid var(--wx-hair)}
+ body main article #paper{padding-top:18px}
+ #reader #words{margin-top:0}
+ #reader #words h2,#wxTry h2{font-size:18px}
+ body main:has(#modes){grid-template-rows:auto minmax(0,calc(min(32dvh,80vw,405px) + 44px)) minmax(0,1fr)}
+ body #photo img{max-height:31dvh}
+ body main:has(#modes) #reader{padding-top:18px;scrollbar-width:none}
+ body main:has(#modes) #words>p:first-child{margin-top:0}
+ #reader #modes{margin:15px 0}
+}
+@media(max-height:680px) and (orientation:portrait){
+ body main #viewport{height:27dvh}
+ body main:has(#modes){grid-template-rows:auto calc(27dvh + 40px) minmax(0,1fr)}
+ body #photo img{max-height:26dvh}
+}
+#reader #words h2{color:var(--wx-fg)}
+#reader #modes button{border-radius:9px;background:transparent;min-height:38px;padding:0 12px;font-size:15px}
+#reader #modes:not([hidden]){display:inline-flex;gap:0;border-radius:12px;background:var(--wx-tint);padding:4px}
+#reader #modes button[aria-pressed=true]{background:var(--wx-base);box-shadow:0 1px 3px #0002;color:var(--wx-fg);font-weight:550}
+#reader #cue{color:var(--wx-dim);font-size:16px}
+@media(max-width:380px){#reader #modes button{font-size:14px;padding:0 7px}}
+</style><script>(()=>{
+ const $=k=>document.getElementById(k),page=document.querySelector('main'),head=document.createElement('div'),topic=$('topic'),title=$('title')
+ head.id='lessonHead';head.setAttribute('aria-hidden','true');page.prepend(head)
+ const refresh=()=>{
+  head.replaceChildren()
+  for(let t of [topic,title])if(!t.hidden){const p=document.createElement('div');p.className=t.id;p.textContent=t.textContent.replace(/^0\d\s*·?\s*/,'');head.append(p)}
+ }
+ const observer=new MutationObserver(refresh)
+ for(let t of [topic,title])observer.observe(t,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']})
+ refresh()
+ const openings={
+ '左肾与肾门':['肾门的三条管道，哪条把尿送出去？','输尿管','肾静脉','输尿管向下续到膀胱。剖开肾，沿它向上可以追到肾盂。','静脉接收的是肾内流出的血。沿浅色管道向下找。'],
+ '翻掌与前臂旋转':['把手掌翻下，哪根骨跨过另一根？','桡骨','尺骨','拇指侧的桡骨远端绕尺骨头转动。回到旋后位，两骨重新平行。','观察贴近拇指的那根骨。先切到旋后位，再翻到旋前位。']
+ }
+ const extra=()=>{
+  $('wxTry')?.remove()
+  const q=openings[title.textContent];if(!q)return
+  const box=document.createElement('section');box.id='wxTry'
+  box.innerHTML='<h2>'+q[0]+'</h2><button>'+q[2]+'</button> <button>'+q[1]+'</button><p aria-live="polite"></p>'
+  box.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{box.lastChild.textContent=(j?'正确。':'再试一次。')+q[j?3:4];box.lastChild.scrollIntoView({block:'nearest'})})
+  $('response').after(box)
+ }
+ new MutationObserver(extra).observe(title,{childList:true});extra()
+})()
+</script></body></html>
