@@ -149,6 +149,36 @@ body details>summary::-webkit-details-marker{display:none}
 body details>summary::marker{content:""}
 body details>summary::after{content:"+";font:400 20px/1 var(--wx-font);color:var(--wx-dim)}
 body details[open]>summary::after{content:"−"}
+</style><style>:root{--wx-base:#fff;--wx-fg:#1d1d20;--wx-hair:#dfdfe3;--wx-active:#914436;--wx-dim:#616167;--wx-tint:#f5f5f7;--wx-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--wx-base:#101011;--wx-fg:#f5f5f7;--wx-hair:#343437;--wx-active:#efaa9b;--wx-dim:#b6b6bb;--wx-tint:#272729}}
+body>header:first-of-type,header#mast{background:var(--wx-base);color:var(--wx-fg);border-bottom:1px solid var(--wx-hair);font-family:var(--wx-font)}
+body>header>.nav,#mast>.bar{position:relative;display:flex;justify-content:space-between;align-items:center}
+body>header :is(.course,.running,#count){display:none!important}
+body>header .wxName{display:block;max-width:calc(100% - 156px);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:550 15px/1.5 var(--wx-font);color:var(--wx-fg);pointer-events:none}
+body>header :is(#menu,#contents,.brand){color:var(--wx-fg);font:500 15px/1.2 var(--wx-font);min-height:42px;min-width:44px;align-items:center}
+body>header #contents,body>header #menu{margin-inline-start:auto}
+#mast.atExercise .brand{display:none!important}
+#wxReading{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(to right,var(--wx-active) var(--pos),transparent var(--pos));pointer-events:none}
+body :focus-visible{outline:2px solid #2778b8;outline-offset:2px}
+body .wxStep{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;color:var(--wx-fg);background:var(--wx-tint);border-radius:12px;margin:2px}
+body .wxStep button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:43px;border:0;border-radius:12px;color:inherit;background:transparent;font:500 20px/1 var(--wx-font);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body .wxStep button:disabled{opacity:.35}
+body .wxStep button:active{background:var(--wx-hair)}
+body .wxStep output{display:inline-block;min-width:1.6em;text-align:center;font:500 14px/1.4 var(--wx-font);font-variant-numeric:tabular-nums}
+html body input[type=number]{display:none!important}
+@media(max-width:420px){body>header .wxName{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+body .wxStep output.wxSr{overflow:hidden;position:absolute;width:1px;height:1px;min-width:0;clip-path:inset(50%);white-space:nowrap}
+body .wxStep button+output+button{border-left:1px solid var(--wx-hair)}
+body>header .wxName.wxTools{display:flex;align-items:center;gap:9px;justify-content:center;pointer-events:auto;overflow:visible}
+body>header .wxTools>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body>header .wxTools button{font:500 14px/1.3 var(--wx-font);cursor:pointer;flex-shrink:0;border:none;padding-inline:2px;min-height:42px;color:var(--wx-active);background:none;display:inline-flex;align-items:center;gap:3px}
+body>header .wxTools button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round}
+body>header .wxTools button[hidden]{display:none!important}
+body :is(h1,h2,p)[tabindex="-1"]:focus{outline:none}
+@media(max-width:360px){body>header .wxName.wxTools{max-width:calc(100% - 130px);font-size:13px;gap:5px}}
+.wxNarrow{display:none}
+@media(max-width:490px){.wxWide{display:none}.wxNarrow{display:inline}}
 </style></head>
 <body>
 <header><div class="nav"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke-width="2.4"/><circle cx="16" cy="16" r="8.8" stroke-width="1.7"/><circle cx="16" cy="16" r="4.1" fill="currentColor" stroke="none"/><circle cx="23" cy="10.5" r="2.5" stroke="none" fill="currentColor"/></svg>万象</div><div class="course">人体解剖学<span>/</span><b>前臂</b></div>
@@ -329,11 +359,11 @@ function render({w=750,h=750,size=375,center=[0,125,0],roll=.68,yaw=-.12,pitch=.
 
  for(let i=0;i<parts.length;i++)draw(parts[i],i);
  if(fine){
- const offsets=Array.from({length:18},(_,j)=>{let a=2.4*j,r=1.6+sc*8*((j+1)/18)**2;return [round(r*cos(a))+round(r*sin(a))*w,r]});
+ const offsets=Array.from({length:18},(_,j)=>{let a=2.4*j,r=1.6+sc*8*((j+1)/18)**2;/*wx-model-v1*/const dx=round(r*cos(a));return [dx+round(r*sin(a))*w,r,dx]});
  for(let i=0;i<w*h;i++)if(pick[i]){
-  let oc=0;
+  const wxCol=i%w;let oc=0;
   for(let k=0;k<offsets.length;k++){
-   const [d,r]=offsets[k],v=depth[i+d]-depth[i];
+   const [d,r,dx]=offsets[k];if(wxCol+dx<0||wxCol+dx>=w)continue;const v=depth[i+d]-depth[i];
    if(v>.37*r&&v<sc*50)oc+=min(1,v/r-.37)*(1-v/(sc*50))
   }
   const factor=1-oc*.052+.027*Math.imul(i*78293^(i>>>6),28692273)/2147483648;
@@ -1074,7 +1104,7 @@ function locate(x,y){
    else s.feedback='找一找桡骨较细的一端，那里有一圈略宽的边缘。'
   }else{
    if(key==='review'&&log[item].answer===undefined)return;
-   const selected=frame.keys[frame.pick[py*frame.w+px]];
+   const selected=frame.keys[frame.pick[Math.min(frame.h-1,py)*frame.w+Math.min(frame.w-1,px)]];
    s[s.compare?'compareFeedback':'feedback']=frame.detail?.tips?.[selected]||({radius:'桡骨的近端是桡骨头，较宽的远端与腕骨相接。',ulna:'尺骨的近端与肱骨滑车相接，远端是尺骨头。',humerus:'肱骨在上臂。它的下端分别与尺骨、桡骨相接。',ring:'环状韧带与尺骨一起围住桡骨头。',thumb:'拇指始终跟着桡骨远端一起转动。',hand:'手随桡骨远端一起转动。',biceps:'肱二头肌可以屈肘和旋后。',teres:'旋前圆肌牵动桡骨旋前。',tendon:'这段肌腱连到桡骨粗隆。'})[selected]||''
   }
  }

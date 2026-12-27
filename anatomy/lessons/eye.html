@@ -841,6 +841,36 @@ body details>summary::-webkit-details-marker{display:none}
 body details>summary::marker{content:""}
 body details>summary::after{content:"+";font:400 20px/1 var(--wx-font);color:var(--wx-dim)}
 body details[open]>summary::after{content:"−"}
+</style><style>:root{--wx-base:#fff;--wx-fg:#1d1d20;--wx-hair:#dfdfe3;--wx-active:#914436;--wx-dim:#616167;--wx-tint:#f5f5f7;--wx-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--wx-base:#101011;--wx-fg:#f5f5f7;--wx-hair:#343437;--wx-active:#efaa9b;--wx-dim:#b6b6bb;--wx-tint:#272729}}
+body>header:first-of-type,header#mast{background:var(--wx-base);color:var(--wx-fg);border-bottom:1px solid var(--wx-hair);font-family:var(--wx-font)}
+body>header>.nav,#mast>.bar{position:relative;display:flex;justify-content:space-between;align-items:center}
+body>header :is(.course,.running,#count){display:none!important}
+body>header .wxName{display:block;max-width:calc(100% - 156px);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:550 15px/1.5 var(--wx-font);color:var(--wx-fg);pointer-events:none}
+body>header :is(#menu,#contents,.brand){color:var(--wx-fg);font:500 15px/1.2 var(--wx-font);min-height:42px;min-width:44px;align-items:center}
+body>header #contents,body>header #menu{margin-inline-start:auto}
+#mast.atExercise .brand{display:none!important}
+#wxReading{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(to right,var(--wx-active) var(--pos),transparent var(--pos));pointer-events:none}
+body :focus-visible{outline:2px solid #2778b8;outline-offset:2px}
+body .wxStep{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;color:var(--wx-fg);background:var(--wx-tint);border-radius:12px;margin:2px}
+body .wxStep button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:43px;border:0;border-radius:12px;color:inherit;background:transparent;font:500 20px/1 var(--wx-font);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body .wxStep button:disabled{opacity:.35}
+body .wxStep button:active{background:var(--wx-hair)}
+body .wxStep output{display:inline-block;min-width:1.6em;text-align:center;font:500 14px/1.4 var(--wx-font);font-variant-numeric:tabular-nums}
+html body input[type=number]{display:none!important}
+@media(max-width:420px){body>header .wxName{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+body .wxStep output.wxSr{overflow:hidden;position:absolute;width:1px;height:1px;min-width:0;clip-path:inset(50%);white-space:nowrap}
+body .wxStep button+output+button{border-left:1px solid var(--wx-hair)}
+body>header .wxName.wxTools{display:flex;align-items:center;gap:9px;justify-content:center;pointer-events:auto;overflow:visible}
+body>header .wxTools>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body>header .wxTools button{font:500 14px/1.3 var(--wx-font);cursor:pointer;flex-shrink:0;border:none;padding-inline:2px;min-height:42px;color:var(--wx-active);background:none;display:inline-flex;align-items:center;gap:3px}
+body>header .wxTools button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round}
+body>header .wxTools button[hidden]{display:none!important}
+body :is(h1,h2,p)[tabindex="-1"]:focus{outline:none}
+@media(max-width:360px){body>header .wxName.wxTools{max-width:calc(100% - 130px);font-size:13px;gap:5px}}
+.wxNarrow{display:none}
+@media(max-width:490px){.wxWide{display:none}.wxNarrow{display:inline}}
 </style></head>
 <body>
 <header id="mast">
@@ -1319,7 +1349,7 @@ body details[open]>summary::after{content:"−"}
 <li><strong>第 4 题　睫状体</strong><div><a href="https://doi.org/10.3390/cells7110210" target="_blank" rel="noopener noreferrer">Ibrahim González-Marrero 等 · Systemic Hypertension Effects on the Ciliary Body and Iris · Cells，2018，图 1</a>。 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0（署名）</a>。大鼠眼前节组织切片保留原图标注，另用定位圈标出睫状体。</div></li>
 <li><strong>第 5、9 题　晶状体与玻璃体</strong><div><a href="https://www.kjronline.org/DOIx.php?id=10.3348/kjr.2016.17.5.664" target="_blank" rel="noopener noreferrer">J. T. P. D. Hallinan 等 · Eye Globe Abnormalities on MR and CT in Adults: An Anatomical Approach · Korean Journal of Radiology，图 1A</a>。 <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0（署名、非商业性使用）</a>。© 2016 The Korean Society of Radiology。取人眼 T2 加权磁共振图像的 A 图，保留原标记。两题分别用定位圈标出晶状体和玻璃体。</div></li>
 <li><strong>第 6 题　晶状体悬韧带</strong><div><a href="https://doi.org/10.3390/cells13242097" target="_blank" rel="noopener noreferrer">Pooja Rathaur 等 · The Biomechanics of Fibrillin Microfibrils: Lessons from the Ciliary Zonule · Cells，2024，图 1B、1E</a>。 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0（署名）</a>。从共聚焦显微重建图中裁出两幅人眼图像，左右并排。右图的定位圈标出一束悬韧带。</div></li>
-<li><strong>第 7 题　后房</strong><div><a href="https://commons.wikimedia.org/wiki/File:Auge_Iris.jpg" target="_blank" rel="noopener noreferrer">P. Stanka · Auge Iris · Light micrograph of the iris near to the pupil</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。图源将这张切片归入人眼虹膜类。等比缩小，保留原标注，另用定位圈标出虹膜与晶状体之间的后房。</div></li>
+<li><strong>第 7 题　后房</strong><div><a href="https://commons.wikimedia.org/wiki/File:Auge_Iris.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons: P. Stanka · Auge Iris · Light micrograph of the iris near to the pupil</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。图源将这张切片归入人眼虹膜类。等比缩小，保留原标注，另用定位圈标出虹膜与晶状体之间的后房。</div></li>
 <li><strong>第 8 题　前房</strong><div><a href="https://commons.wikimedia.org/wiki/File:SD_OCT_-_Anterior_Chamber_Angle_Cross-Section.png" target="_blank" rel="noopener noreferrer">Wies6014 · SD OCT - Anterior Chamber Angle Cross-Section</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。人眼前房角断层图等比缩小，定位圈标出虹膜前方的空间。</div></li>
 <li><strong>第 10、13 题　中央凹与视盘</strong><div><a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_right_eye.jpg" target="_blank" rel="noopener noreferrer">Mikael Häggström · Fundus photograph of normal right eye</a>。 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0（公有领域贡献）</a>。正常人右眼眼底照片按原方向缩小。两题分别用定位圈提示中央凹和视盘的位置。</div></li>
 <li><strong>第 11 题　视锥细胞</strong><div><a href="https://commons.wikimedia.org/wiki/File:Rods_and_cones_of_the_primate_retina.jpg" target="_blank" rel="noopener noreferrer">Helga Kolb · Rods and cones of the primate retina</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。灵长类视网膜扫描电镜图保留原图着色，另用定位圈标出视锥细胞。</div></li>
@@ -1365,7 +1395,7 @@ body details[open]>summary::after{content:"−"}
 <li><strong>第 4 题　睫状体</strong><div><a href="https://doi.org/10.3390/cells7110210" target="_blank" rel="noopener noreferrer">Ibrahim González-Marrero 等 · Systemic Hypertension Effects on the Ciliary Body and Iris · Cells，2018，图 1</a>。 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0（署名）</a>。大鼠眼前节组织切片保留原图标注，另用定位圈标出睫状体。</div></li>
 <li><strong>第 5、9 题　晶状体与玻璃体</strong><div><a href="https://www.kjronline.org/DOIx.php?id=10.3348/kjr.2016.17.5.664" target="_blank" rel="noopener noreferrer">J. T. P. D. Hallinan 等 · Eye Globe Abnormalities on MR and CT in Adults: An Anatomical Approach · Korean Journal of Radiology，图 1A</a>。 <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0（署名、非商业性使用）</a>。© 2016 The Korean Society of Radiology。取人眼 T2 加权磁共振图像的 A 图，保留原标记。两题分别用定位圈标出晶状体和玻璃体。</div></li>
 <li><strong>第 6 题　晶状体悬韧带</strong><div><a href="https://doi.org/10.3390/cells13242097" target="_blank" rel="noopener noreferrer">Pooja Rathaur 等 · The Biomechanics of Fibrillin Microfibrils: Lessons from the Ciliary Zonule · Cells，2024，图 1B、1E</a>。 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0（署名）</a>。从共聚焦显微重建图中裁出两幅人眼图像，左右并排。右图的定位圈标出一束悬韧带。</div></li>
-<li><strong>第 7 题　后房</strong><div><a href="https://commons.wikimedia.org/wiki/File:Auge_Iris.jpg" target="_blank" rel="noopener noreferrer">P. Stanka · Auge Iris · Light micrograph of the iris near to the pupil</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。图源将这张切片归入人眼虹膜类。等比缩小，保留原标注，另用定位圈标出虹膜与晶状体之间的后房。</div></li>
+<li><strong>第 7 题　后房</strong><div><a href="https://commons.wikimedia.org/wiki/File:Auge_Iris.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons: P. Stanka · Auge Iris · Light micrograph of the iris near to the pupil</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。图源将这张切片归入人眼虹膜类。等比缩小，保留原标注，另用定位圈标出虹膜与晶状体之间的后房。</div></li>
 <li><strong>第 8 题　前房</strong><div><a href="https://commons.wikimedia.org/wiki/File:SD_OCT_-_Anterior_Chamber_Angle_Cross-Section.png" target="_blank" rel="noopener noreferrer">Wies6014 · SD OCT - Anterior Chamber Angle Cross-Section</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。人眼前房角断层图等比缩小，定位圈标出虹膜前方的空间。</div></li>
 <li><strong>第 10、13 题　中央凹与视盘</strong><div><a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_right_eye.jpg" target="_blank" rel="noopener noreferrer">Mikael Häggström · Fundus photograph of normal right eye</a>。 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0（公有领域贡献）</a>。正常人右眼眼底照片按原方向缩小。两题分别用定位圈提示中央凹和视盘的位置。</div></li>
 <li><strong>第 11 题　视锥细胞</strong><div><a href="https://commons.wikimedia.org/wiki/File:Rods_and_cones_of_the_primate_retina.jpg" target="_blank" rel="noopener noreferrer">Helga Kolb · Rods and cones of the primate retina</a>。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0（署名、相同方式共享）</a>。灵长类视网膜扫描电镜图保留原图着色，另用定位圈标出视锥细胞。</div></li>
@@ -1726,13 +1756,13 @@ function raster(parts,opts={}){
   let samples=[],R=sc*.090;
   for(let i=0;i<18;i++){
    let a=i*2.399963,r=1.4+R*(i/18)**1.65;
-   samples.push([Math.round(r*cos(a))+w*Math.round(r*sin(a)),r])
+   /*wx-model-v1*/const dx=Math.round(r*cos(a));samples.push([dx+w*Math.round(r*sin(a)),r,dx])
   }
   for(let j=0;j<size;j++){
    if(!pick[j])continue;
-   const z=depth[j];let ao=0;
+   const z=depth[j],wxCol=j%w;let ao=0;
    for(let i=0;i<18;i++){
-    let r=samples[i][1],v=depth[j+samples[i][0]]-z;
+    const sx=wxCol+samples[i][2];if(sx<0||sx>=w)continue;let r=samples[i][1],v=depth[j+samples[i][0]]-z;
     if(v>.35*r&&v<sc*.29)ao+=min(1,(v-.35*r)/r)*(1-v/(sc*.29))
    }
    let level=1-ao*.032,j4=j*4;
@@ -2482,13 +2512,13 @@ function raster(parts,opts={}){
   let samples=[],R=sc*.090;
   for(let i=0;i<18;i++){
    let a=i*2.399963,r=1.4+R*(i/18)**1.65;
-   samples.push([Math.round(r*cos(a))+w*Math.round(r*sin(a)),r])
+   /*wx-model-v1*/const dx=Math.round(r*cos(a));samples.push([dx+w*Math.round(r*sin(a)),r,dx])
   }
   for(let j=0;j<size;j++){
    if(!pick[j])continue;
-   const z=depth[j];let ao=0;
+   const z=depth[j],wxCol=j%w;let ao=0;
    for(let i=0;i<18;i++){
-    let r=samples[i][1],v=depth[j+samples[i][0]]-z;
+    const sx=wxCol+samples[i][2];if(sx<0||sx>=w)continue;let r=samples[i][1],v=depth[j+samples[i][0]]-z;
     if(v>.35*r&&v<sc*.29)ao+=min(1,(v-.35*r)/r)*(1-v/(sc*.29))
    }
    let level=1-ao*.032,j4=j*4;
@@ -7112,13 +7142,13 @@ function raster(parts,opts={}){
   let samples=[],R=sc*.090;
   for(let i=0;i<18;i++){
    let a=i*2.399963,r=1.4+R*(i/18)**1.65;
-   samples.push([Math.round(r*cos(a))+w*Math.round(r*sin(a)),r])
+   /*wx-model-v1*/const dx=Math.round(r*cos(a));samples.push([dx+w*Math.round(r*sin(a)),r,dx])
   }
   for(let j=0;j<size;j++){
    if(!pick[j])continue;
-   const z=depth[j];let ao=0;
+   const z=depth[j],wxCol=j%w;let ao=0;
    for(let i=0;i<18;i++){
-    let r=samples[i][1],v=depth[j+samples[i][0]]-z;
+    const sx=wxCol+samples[i][2];if(sx<0||sx>=w)continue;let r=samples[i][1],v=depth[j+samples[i][0]]-z;
     if(v>.35*r&&v<sc*.29)ao+=min(1,(v-.35*r)/r)*(1-v/(sc*.29))
    }
    let level=1-ao*.032,j4=j*4;

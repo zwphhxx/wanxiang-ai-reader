@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>脊髓与膝反射 · 影像辨认 · 万象</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#1d1d20;--line:#dfdfe3;--accent:#914436;--muted:#616167;--soft:#f5f5f7;--button:#914436}
+@media(prefers-color-scheme:dark){:root{--paper:#101011;--ink:#f5f5f7;--line:#343437;--muted:#b6b6bb;--soft:#272729;--accent:#efaa9b;--button:#934539}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;min-height:44px;background:none;border-radius:12px;color:inherit;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #2b89cb;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:3}
+header div{display:flex;align-items:center;justify-content:space-between;min-height:58px;max-width:1120px;margin:auto;padding:0 24px;gap:12px}
+#back{color:var(--accent);padding:0 4px;font-weight:540;font-size:16px}
+header strong{font-size:16px;font-weight:560}
+#progress{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:clamp(14px,5vh,54px) 24px 35px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);align-items:start;gap:5%}
+figure{margin:0;position:sticky;top:72px;background:var(--paper);z-index:2}
+#film{position:relative;display:grid;place-items:center;background:#0e1115;border-radius:18px;padding:30px;color:#e1e3e7}
+#film>span{font-size:13px;position:absolute;line-height:1}
+.north{top:9px}.south{bottom:9px}.west{left:10px}.east{right:10px}
+.blind-image{display:block;cursor:crosshair;width:100%;max-width:min(60vh,520px);aspect-ratio:1;border-radius:4px;touch-action:manipulation}
+.blind-image[aria-disabled=true]{cursor:default}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding:7px 0}
+section{padding:12px 0 24px}
+h1,p{margin:0}h1{font-size:clamp(23px,2.8vw,31px);line-height:1.4;margin:9px 0 10px;letter-spacing:-.02em}
+#topic{color:var(--accent);font-size:14px;font-weight:550}
+#help,#record,#notice,details{font-size:14px;color:var(--muted)}
+#feedback{font-size:16px;line-height:1.65}
+#feedback b{font-weight:620;display:block;margin:5px 0}
+.actions{display:flex;gap:10px;margin:20px 0 16px}
+.actions button{font-weight:550;background:var(--soft);padding:3px 15px;}
+#confirm,#next{flex:1;color:white;background:var(--button)}
+#record{border-top:1px solid var(--line);padding:14px 0 8px}
+details{margin:10px 0;}summary{cursor:pointer;min-height:40px;color:var(--ink)}
+details p+p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:740px) and (orientation:portrait){
+ header div{min-height:50px;padding:0 15px}main{display:block;padding:0 16px 24px}figure{top:51px;padding-top:12px}#film{padding:25px;border-radius:14px}
+ .north{top:6px}.south{bottom:6px}.east{right:7px}.west{left:7px}
+ .blind-image{max-width:min(43dvh,440px)}section{padding-top:9px}.actions{margin:12px 0}
+ figcaption{font-size:13px;padding:6px 0}#topic{font-size:13px}h1{margin:5px 0 6px}#record{padding:10px 0 5px}
+}
+@media(max-height:510px) and (orientation:landscape){header div{min-height:46px;padding:0 14px}main{padding:8px 14px 20px;gap:18px;grid-template-columns:minmax(0,1fr) minmax(250px,1fr)}
+ figure{top:54px}#film{padding:22px}.north{top:5px}.south{bottom:5px}.east{right:5px}.west{left:5px}
+ .blind-image{max-width:calc(100dvh - 148px)}figcaption{font-size:12px;gap:3px}section{padding-top:3px}h1{font-size:21px;margin:4px 0}.actions{margin:10px 0}}
+</style>
+</head>
+<body>
+<header><div><button id="back">‹ 课程</button><strong>影像辨认</strong><span id="progress"></span></div></header>
+<main>
+<figure>
+<div id="film"><span class="north">后</span><span class="west">右</span>
+<canvas class="blind-image" width="720" height="720" tabindex="0" aria-label="颈髓磁共振横断面，点选位置或用方向键移动，回车提交"></canvas>
+<span class="east">左</span><span class="south">前</span></div>
+<figcaption><span>磁共振 T2 加权像</span><span>从头端向足端看</span></figcaption>
+</figure>
+<section>
+<p id="topic">脊髓与膝反射</p>
+<h1 id="question"></h1>
+<p id="help">在图上点选一处。确认前可重新点选，或用方向键微调。</p>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="actions">
+<button id="clear" disabled>重新选点</button><button id="confirm" disabled>确认落点</button>
+<button id="overlay" hidden>只看原片</button><button id="next" hidden>下一题</button>
+</div>
+<p id="record"></p><p id="notice" hidden>当前无法保存到本机，本次作答仅保留到关页。</p>
+<details><summary>影像来源与判定范围</summary>
+<p>J. Cohen-Adad 等，Spine Generic 多受试者数据库，CC0。数据集存档 DOI 为 10.5281/zenodo.4299140。</p><p>脊髓采用 SCT 自动分割，根丝采用项目人工修订标注。按脊髓中线区分左右。每格约 0.8 毫米。原片经过裁切、调窗和放大。按同一层的标注像素判定，未扩大参考区。边缘可能有分割误差，仅供解剖学习。</p>
+<p id="scope"></p>
+</details>
+</section>
+</main>
+<script id="pack" type="application/json">{"id":"neuro-spinal-reflex","title":"脊髓与膝反射","n":48,"rev":"27693a1d00e7","items":[{"name":"脊髓","why":"先看外轮廓。脊髓周围的脑脊液在这幅 T2 加权像上较亮，脊髓呈较暗的椭圆形。","pixels":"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","bits":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAA/8AAAAAB/+AAAAAD//AAAAAD//gAAAAH//gAAAAH//gAAAAD//gAAAAB//AAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"name":"人体右侧的脊神经根丝","why":"从头端看，人体右侧在图左。顺着脊髓外缘，寻找穿过亮区的细暗线。","pixels":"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","bits":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAfwAAAAAAD8AAAAAAAPAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},{"name":"人体左侧的脊神经根丝","why":"人体左侧在图右。沿脊髓侧缘向外追踪细暗线。本层标注合并前后根丝。","pixels":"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","bits":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAYAAAAAAA8AAAAAABwAAAAAADgAAAAAADAAAAAAACAAAAAAAAAAAAAAAAEAAAAAAAMAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const config=JSON.parse($('pack').textContent);
+$('pack').remove();
+const {id,n,items}=config,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),unit=cv.width/n;
+const key='wanxiang:blind:v1:'+id+':'+config.rev;
+let record={first:[],round:[],i:0},point=null,visible=true;
+const binary=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0));
+for(const q of items){q.i=binary(q.pixels);q.mask=binary(q.bits)}
+const okPoint=p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isInteger(x)&&x>=0&&x<n);
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&Number.isInteger(saved.i)&&saved.i>=0&&saved.i<items.length&&[saved.first,saved.round].every(a=>Array.isArray(a)&&a.length<=items.length&&a.every(okPoint))&&saved.i<=saved.round.length)record=saved;
+}catch(e){$('notice').hidden=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(record))}catch(e){$('notice').hidden=false}}
+function back(){if(self!==parent)parent.postMessage({kind:'returnToCourse'},location.origin);else if(history.length>1)history.back();else $('back').textContent='可关闭本页'}
+$('back').onclick=back;
+const rawIndex=(x,y)=>y*n+n-1-x;
+function inside(q,i){return (q.mask[i>>3]>>(7-(i&7)))&1}
+function scored(p,j){return inside(items[j],rawIndex(...p))}
+function answered(){return Boolean(record.round[record.i])}
+function draw(){
+ const q=items[record.i],submitted=answered(),over=visible&&submitted;
+ const image=ctx.createImageData(n,n),out=image.data;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const ix=rawIndex(x,y),idx=(y*n+x)*4,g=q.i[ix];
+  const hit=over&&inside(q,ix);
+  out[idx]=hit?g*.35+15:g;out[idx+1]=hit?g*.35+150:g;out[idx+2]=hit?g*.35+122:g;out[idx+3]=255;
+ }
+ const buf=document.createElement('canvas');buf.width=buf.height=n;buf.getContext('2d').putImageData(image,0,0);
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(buf,0,0,cv.width,cv.height);
+ if(point&&(!submitted||over)){
+   const x=(point[0]+.5)*unit,y=(point[1]+.5)*unit;
+   ctx.beginPath();ctx.arc(x,y,14,0,Math.PI*2);
+   ctx.lineWidth=8;ctx.strokeStyle='#101012';ctx.stroke();
+   ctx.lineWidth=4;ctx.strokeStyle='#ffd271';ctx.stroke();
+   ctx.fillStyle='#ffd271';ctx.fillRect(x-3,y-3,6,6)
+ }
+ $('clear').disabled=$('confirm').disabled=!point||submitted;
+ cv.setAttribute('aria-disabled',String(submitted));
+}
+function display(){
+ const {i,first}=record,t=items[i],done=answered();
+ $('progress').textContent=(i+1)+' / '+items.length;
+ $('question').textContent='点出'+t.name+'。';
+ $('scope').textContent='本组采用颈髓影像，练习辨认脊髓与根丝。图中不能确定前后根的功能，也没有显示膝反射的腰髓中枢。';
+ $('help').hidden=done;
+ $('feedback').replaceChildren();
+ for(const x of ['confirm','clear'])$(x).hidden=done;
+ for(const x of ['overlay','next'])$(x).hidden=!done;
+ point=done?record.round[i]:null;visible=true;
+ $('overlay').textContent='只看原片';
+ $('next').textContent=i===items.length-1?'再练一轮':'下一题';
+ if(done){
+   const b=document.createElement('b');b.textContent=scored(point,i)?'落点在参考区内。':'落点在参考区外。';
+   $('feedback').append(b,document.createTextNode('青色为'+t.name+'的分割区，金圈是你的落点。'+t.why))
+ }
+ $('record').textContent=first.length?'首次作答已完成 '+first.length+' / '+items.length+'，其中 '+first.filter(scored).length+' 题落在参考区内。复练保留首次记录。':'提交后可对照分割结果。记录仅保存在此浏览器。';
+ draw()
+}
+const clamp=v=>Math.max(0,Math.min(n-1,v));
+cv.onclick=e=>{
+ if( answered())return;
+ const r=cv.getBoundingClientRect();
+ point=[clamp(Math.floor(n*(e.clientX-r.left)/r.width)),clamp(Math.floor(n*(e.clientY-r.top)/r.height))];draw()
+};
+cv.onkeydown=e=>{
+ if(answered())return;
+ if(e.key==='Enter'){e.preventDefault();$('confirm').click();return}
+ const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(!delta)return;e.preventDefault();
+ point=(point||[n/2,n/2]).map((v,k)=>clamp(v+delta[k]));draw()
+};
+$('clear').onclick=()=>{if(!answered()){point=null;draw();cv.focus({preventScroll:true})}};
+$('confirm').onclick=()=>{
+ if(!point||answered())return;
+ const k=record.i;
+ record.round[k]=point.slice();if(!record.first[k])record.first[k]=point.slice();
+ save();display()
+};
+$('overlay').onclick=()=>{visible=!visible;$('overlay').textContent=visible?'只看原片':'显示分割';draw()};
+$('next').onclick=()=>{
+ if(!answered())return;
+ if(++record.i>=items.length){record.i=0;record.round=[]}
+ save();display();window.scrollTo(0,0)
+};
+display()
+</script>
+</body>
+</html>

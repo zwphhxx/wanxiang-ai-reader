@@ -170,6 +170,36 @@ body details>summary::-webkit-details-marker{display:none}
 body details>summary::marker{content:""}
 body details>summary::after{content:"+";font:400 20px/1 var(--wx-font);color:var(--wx-dim)}
 body details[open]>summary::after{content:"−"}
+</style><style>:root{--wx-base:#fff;--wx-fg:#1d1d20;--wx-hair:#dfdfe3;--wx-active:#914436;--wx-dim:#616167;--wx-tint:#f5f5f7;--wx-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--wx-base:#101011;--wx-fg:#f5f5f7;--wx-hair:#343437;--wx-active:#efaa9b;--wx-dim:#b6b6bb;--wx-tint:#272729}}
+body>header:first-of-type,header#mast{background:var(--wx-base);color:var(--wx-fg);border-bottom:1px solid var(--wx-hair);font-family:var(--wx-font)}
+body>header>.nav,#mast>.bar{position:relative;display:flex;justify-content:space-between;align-items:center}
+body>header :is(.course,.running,#count){display:none!important}
+body>header .wxName{display:block;max-width:calc(100% - 156px);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:550 15px/1.5 var(--wx-font);color:var(--wx-fg);pointer-events:none}
+body>header :is(#menu,#contents,.brand){color:var(--wx-fg);font:500 15px/1.2 var(--wx-font);min-height:42px;min-width:44px;align-items:center}
+body>header #contents,body>header #menu{margin-inline-start:auto}
+#mast.atExercise .brand{display:none!important}
+#wxReading{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(to right,var(--wx-active) var(--pos),transparent var(--pos));pointer-events:none}
+body :focus-visible{outline:2px solid #2778b8;outline-offset:2px}
+body .wxStep{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;color:var(--wx-fg);background:var(--wx-tint);border-radius:12px;margin:2px}
+body .wxStep button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:43px;border:0;border-radius:12px;color:inherit;background:transparent;font:500 20px/1 var(--wx-font);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body .wxStep button:disabled{opacity:.35}
+body .wxStep button:active{background:var(--wx-hair)}
+body .wxStep output{display:inline-block;min-width:1.6em;text-align:center;font:500 14px/1.4 var(--wx-font);font-variant-numeric:tabular-nums}
+html body input[type=number]{display:none!important}
+@media(max-width:420px){body>header .wxName{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+body .wxStep output.wxSr{overflow:hidden;position:absolute;width:1px;height:1px;min-width:0;clip-path:inset(50%);white-space:nowrap}
+body .wxStep button+output+button{border-left:1px solid var(--wx-hair)}
+body>header .wxName.wxTools{display:flex;align-items:center;gap:9px;justify-content:center;pointer-events:auto;overflow:visible}
+body>header .wxTools>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body>header .wxTools button{font:500 14px/1.3 var(--wx-font);cursor:pointer;flex-shrink:0;border:none;padding-inline:2px;min-height:42px;color:var(--wx-active);background:none;display:inline-flex;align-items:center;gap:3px}
+body>header .wxTools button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round}
+body>header .wxTools button[hidden]{display:none!important}
+body :is(h1,h2,p)[tabindex="-1"]:focus{outline:none}
+@media(max-width:360px){body>header .wxName.wxTools{max-width:calc(100% - 130px);font-size:13px;gap:5px}}
+.wxNarrow{display:none}
+@media(max-width:490px){.wxWide{display:none}.wxNarrow{display:inline}}
 </style></head>
 <body>
 <header><div class="nav"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke-width="2.4"/><circle cx="16" cy="16" r="8.8" stroke-width="1.7"/><circle cx="16" cy="16" r="4.1" fill="currentColor" stroke="none"/><circle cx="23" cy="10.5" r="2.5" stroke="none" fill="currentColor"/></svg>万象</div><div class="course">人体解剖学<span>/</span><b>肾与尿路</b></div>
@@ -624,16 +654,16 @@ tube('segment',[[-9,-6,4,2.2],[4,0,4,1.8],[-2,14,4,1.43]],rd);
  for(let i=0;i<parts.length;i++)draw(parts[i],i);
  if(fine)detail();
  function detail(){
-  let offsets=[],radii=[],R=sc*6.5,N=20;
+  /*wx-model-v1*/let offsets=[],radii=[],dx=[],R=sc*6.5,N=20;
   for(let i=0;i<N;i++){
     let a=i*2.39996,r=1.7+R*((i+.5)/N)**1.87;
-    offsets.push(round(r*cos(a))+w*round(r*sin(a)));radii.push(r)
+    dx.push(round(r*cos(a)));offsets.push(dx[i]+w*round(r*sin(a)));radii.push(r)
   }
   for(let l=0;l<w*h;l++){
    let id=pick[l];if(!id)continue;
-   let z=depth[l],ao=0,idx=l*4;
+   let z=depth[l],ao=0,idx=l*4,wxCol=l%w;
    for(let i=0;i<N;i++){
-    const v=depth[l+offsets[i]]-z,r=radii[i];
+    if(wxCol+dx[i]<0||wxCol+dx[i]>=w)continue;const v=depth[l+offsets[i]]-z,r=radii[i];
     if(v>.39*r&&v<sc*18)ao+=min(1,(v-.39*r)/r)*(1-v/(sc*18))
    }
    let grain=Math.imul(l*18077^(l>>>4),178134427)/2147483648;
@@ -710,7 +740,7 @@ function mountModel(m,s,save,show){
    return '<path d="M'+x+' '+y+' L'+(.56*x+.44*x1)+' '+y1+' H'+x1+'" fill="none" stroke="var(--soft)" stroke-width="1.1"/><circle cx="'+x+'" cy="'+y+'" r="3.2" fill="var(--ruby)" stroke="var(--sheet)" stroke-width="1.8"/><text x="'+x0+'" y="'+(y1+font*.34)+'" font-size="'+font+'" text-anchor="'+(left?'start':'end')+'">'+label+'</text>'
  }
  function draw(fine){
-  if(!active||!area.clientWidth)return;
+  if(!active||!area.clientWidth||!area.clientHeight)return;
   const w=area.clientWidth,h=area.clientHeight;
   const scale=Math.min(fine?2.2:1.16,(fine?970:470)/Math.max(w,h));
   const zoom=m.detail&&!!s.zoom&&(!m.open||open>.95);
